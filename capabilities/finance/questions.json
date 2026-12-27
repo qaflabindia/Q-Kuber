@@ -1,0 +1,2157 @@
+{
+  "version": "0.1.0",
+  "purpose": "Target acceptance catalogue for progressive finance-agent delivery. Descriptions and examples are not proof of implemented functionality.",
+  "groups": [
+    "Investor",
+    "Business owner",
+    "Technology",
+    "Operations"
+  ],
+  "questions": [
+    {
+      "id": "INV-01",
+      "group": "Investor",
+      "question": "What revenue, profit and cash did the business report for the selected period?",
+      "entryStage": "monitor",
+      "what": "Published performance summary",
+      "why": "Assess performance on a consistent period and basis",
+      "where": "Published investor pack",
+      "how": "Resolve published pack; read period totals; reconcile statement references",
+      "when": "After each approved reporting release",
+      "who": "Investor relations and CFO",
+      "input": [
+        "Certified statements",
+        "publication scope",
+        "reporting period"
+      ],
+      "output": "Published performance summary",
+      "process": [
+        "Resolve published pack",
+        "read period totals",
+        "reconcile statement references"
+      ],
+      "example": "Revenue ₹120 lakh, profit ₹18 lakh and operating cash ₹12 lakh are separate measures.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "INV-02",
+      "group": "Investor",
+      "question": "Why did profit improve while operating cash declined?",
+      "entryStage": "monitor",
+      "what": "Explained profit-to-cash bridge",
+      "why": "Distinguish earnings from cash conversion",
+      "where": "Published cash-flow bridge",
+      "how": "Reconcile profit to operating cash; separate noncash and working-capital effects",
+      "when": "When profit and cash conversion diverge",
+      "who": "CFO and Financial Controller",
+      "input": [
+        "Profit",
+        "noncash charges",
+        "working-capital bridge"
+      ],
+      "output": "Explained profit-to-cash bridge",
+      "process": [
+        "Reconcile profit to operating cash",
+        "separate noncash and working-capital effects"
+      ],
+      "example": "Profit rises ₹5 lakh while receivables absorb ₹8 lakh; the bridge explains the difference.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "INV-03",
+      "group": "Investor",
+      "question": "Where can I find the evidence behind a published revenue figure?",
+      "entryStage": "monitor",
+      "what": "Authorized lineage or an access refusal",
+      "why": "Trace a disclosed figure without exposing private books",
+      "where": "Published pack and approved disclosures",
+      "how": "Follow disclosure references; enforce investor scope at every step",
+      "when": "When reviewing a material published figure",
+      "who": "Investor relations",
+      "input": [
+        "Published line references",
+        "approved disclosure permissions"
+      ],
+      "output": "Authorized lineage or an access refusal",
+      "process": [
+        "Follow disclosure references",
+        "enforce investor scope at every step"
+      ],
+      "example": "An investor sees a revenue note; private customer invoices remain restricted.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "INV-04",
+      "group": "Investor",
+      "question": "How much debt could mature before cash is available?",
+      "entryStage": "monitor",
+      "what": "Dated liquidity gap with missing inputs identified",
+      "why": "Assess disclosed refinancing exposure",
+      "where": "Published liquidity disclosures",
+      "how": "Align maturity buckets; distinguish restricted cash and undrawn facilities",
+      "when": "At each liquidity review and financing decision",
+      "who": "CFO and Treasury",
+      "input": [
+        "Debt maturity schedule",
+        "unrestricted cash",
+        "committed facilities"
+      ],
+      "output": "Dated liquidity gap with missing inputs identified",
+      "process": [
+        "Align maturity buckets",
+        "distinguish restricted cash and undrawn facilities"
+      ],
+      "example": "₹10 lakh matures in 30 days; only ₹6 lakh cash is disclosed as unrestricted.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "INV-05",
+      "group": "Investor",
+      "question": "When will the next certified financial update be available?",
+      "entryStage": "monitor",
+      "what": "Next due date and blocking dependencies",
+      "why": "Plan investment review around an owned reporting obligation",
+      "where": "Reporting calendar",
+      "how": "Inspect scheduled obligation; trace unmet close and approval requirements",
+      "when": "Before the reporting deadline and whenever a dependency slips",
+      "who": "CFO and Company Secretary",
+      "input": [
+        "Reporting timetable",
+        "close dependencies",
+        "accountable owner"
+      ],
+      "output": "Next due date and blocking dependencies",
+      "process": [
+        "Inspect scheduled obligation",
+        "trace unmet close and approval requirements"
+      ],
+      "example": "A 15 November update remains blocked by an unreconciled bank account.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "INV-06",
+      "group": "Investor",
+      "question": "Who approved the statements and their publication?",
+      "entryStage": "analyse",
+      "what": "Named approvals and release lineage",
+      "why": "Verify accountable certification and release",
+      "where": "Published certification history",
+      "how": "Verify certification; inspect independent approval; verify publication",
+      "when": "On each certification and publication",
+      "who": "Financial Controller and authorized publisher",
+      "input": [
+        "Snapshot hash",
+        "certification",
+        "approval identities",
+        "publication event"
+      ],
+      "output": "Named approvals and release lineage",
+      "process": [
+        "Verify certification",
+        "inspect independent approval",
+        "verify publication"
+      ],
+      "example": "Controller certifies a pack and an authorized publisher releases that exact hash.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "INV-07",
+      "group": "Investor",
+      "question": "Which inputs support the growth assumptions in the forecast?",
+      "entryStage": "analyse",
+      "what": "Assumption register with source dates",
+      "why": "Separate evidence from management assumptions",
+      "where": "Approved forecast disclosures",
+      "how": "Identify forecast version; trace drivers; label unverified assumptions",
+      "when": "Whenever a forecast or its assumptions change",
+      "who": "FP&A and CFO",
+      "input": [
+        "Approved forecast version",
+        "revenue drivers",
+        "scenario assumptions"
+      ],
+      "output": "Assumption register with source dates",
+      "process": [
+        "Identify forecast version",
+        "trace drivers",
+        "label unverified assumptions"
+      ],
+      "example": "A 12% growth assumption is management guidance, not a recorded sale.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "INV-08",
+      "group": "Investor",
+      "question": "Which outputs can I compare across entities and periods?",
+      "entryStage": "analyse",
+      "what": "Compatible comparison or a stated limitation",
+      "why": "Avoid comparing incompatible accounting measures",
+      "where": "Published comparative statements",
+      "how": "Check context compatibility; apply approved bridges; flag unavailable comparatives",
+      "when": "Before making a comparative investment assessment",
+      "who": "Financial Controller",
+      "input": [
+        "Entity perimeter",
+        "accounting basis",
+        "currency",
+        "periods"
+      ],
+      "output": "Compatible comparison or a stated limitation",
+      "process": [
+        "Check context compatibility",
+        "apply approved bridges",
+        "flag unavailable comparatives"
+      ],
+      "example": "Two subsidiaries use different year ends; disclose alignment before comparing margins.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "INV-09",
+      "group": "Investor",
+      "question": "What process prevents a preliminary pack being presented as certified?",
+      "entryStage": "analyse",
+      "what": "Certification gate result",
+      "why": "Protect reliance on financial reporting",
+      "where": "Statement certification and publication",
+      "how": "Resolve prerequisites; certify exact snapshot; publish only eligible output",
+      "when": "Before certifying and publishing a pack",
+      "who": "Financial Controller",
+      "input": [
+        "Reconciliations",
+        "close checklist",
+        "mapping approval",
+        "pack hash"
+      ],
+      "output": "Certification gate result",
+      "process": [
+        "Resolve prerequisites",
+        "certify exact snapshot",
+        "publish only eligible output"
+      ],
+      "example": "A pack with an unresolved ₹50,000 reconciliation difference remains preliminary.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "INV-10",
+      "group": "Investor",
+      "question": "How sensitive is the forecast to slower collections?",
+      "entryStage": "analyse",
+      "what": "Base and downside liquidity comparison",
+      "why": "Understand a disclosed downside rather than a point estimate",
+      "where": "Approved scenario pack",
+      "how": "Freeze baseline; vary collection timing; label hypothetical results",
+      "when": "During forecast review and a collections slowdown",
+      "who": "FP&A and Treasury",
+      "input": [
+        "Collection timing",
+        "scenario assumptions",
+        "cash commitments"
+      ],
+      "output": "Base and downside liquidity comparison",
+      "process": [
+        "Freeze baseline",
+        "vary collection timing",
+        "label hypothetical results"
+      ],
+      "example": "Moving ₹20 lakh receipts one month later changes projected cash, not the ledger.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "INV-11",
+      "group": "Investor",
+      "question": "Why did the reported margin change?",
+      "entryStage": "drill",
+      "what": "Reconciled margin explanation",
+      "why": "Separate operating drivers from accounting changes",
+      "where": "Published margin analysis",
+      "how": "Bridge comparable margins; identify price, volume, mix and one-offs",
+      "when": "At each comparative performance review",
+      "who": "FP&A and Controller",
+      "input": [
+        "Revenue",
+        "direct costs",
+        "mix and one-off disclosures"
+      ],
+      "output": "Reconciled margin explanation",
+      "process": [
+        "Bridge comparable margins",
+        "identify price, volume, mix and one-offs"
+      ],
+      "example": "A margin fall from 24% to 20% is reconciled to input costs and sales mix.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "INV-12",
+      "group": "Investor",
+      "question": "Where are related-party balances disclosed?",
+      "entryStage": "drill",
+      "what": "Scoped related-party disclosure",
+      "why": "Review disclosed concentration and conflicts",
+      "where": "Published related-party notes",
+      "how": "Resolve approved relationships; reconcile balances; restrict private details",
+      "when": "At each related-party disclosure update",
+      "who": "CFO and Company Secretary",
+      "input": [
+        "Related-party register",
+        "approved notes",
+        "publication permissions"
+      ],
+      "output": "Scoped related-party disclosure",
+      "process": [
+        "Resolve approved relationships",
+        "reconcile balances",
+        "restrict private details"
+      ],
+      "example": "₹7 lakh owed by a related party is shown in the published note.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "INV-13",
+      "group": "Investor",
+      "question": "How did capital expenditure affect returns and cash?",
+      "entryStage": "drill",
+      "what": "Capex-to-cash and return analysis",
+      "why": "Assess investment outcomes without confusing depreciation and cash",
+      "where": "Published capital allocation review",
+      "how": "Separate cash spend, capitalization and depreciation; compare approved outcomes",
+      "when": "At capital approval and post-investment review",
+      "who": "CFO and FP&A",
+      "input": [
+        "Capex",
+        "asset commissioning",
+        "depreciation",
+        "approved return assumptions"
+      ],
+      "output": "Capex-to-cash and return analysis",
+      "process": [
+        "Separate cash spend, capitalization and depreciation",
+        "compare approved outcomes"
+      ],
+      "example": "A ₹30 lakh machine purchase reduces cash; its ₹3 lakh annual depreciation affects profit separately.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "INV-14",
+      "group": "Investor",
+      "question": "What changed in a restated financial statement?",
+      "entryStage": "drill",
+      "what": "Line-by-line restatement bridge",
+      "why": "Understand corrections and superseded information",
+      "where": "Published version history",
+      "how": "Compare certified versions; reconcile differences; preserve supersession links",
+      "when": "Whenever a published pack is restated",
+      "who": "Financial Controller",
+      "input": [
+        "Original pack",
+        "replacement pack",
+        "reasons and approvals"
+      ],
+      "output": "Line-by-line restatement bridge",
+      "process": [
+        "Compare certified versions",
+        "reconcile differences",
+        "preserve supersession links"
+      ],
+      "example": "A late accrual reduces prior-period profit by ₹2 lakh in the replacement pack.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "INV-15",
+      "group": "Investor",
+      "question": "Who can answer an unresolved disclosure question, and by when?",
+      "entryStage": "drill",
+      "what": "Owned response or escalation",
+      "why": "Make investor questions accountable",
+      "where": "Investor query workflow",
+      "how": "Register query; assign authorized responder; retain approved response",
+      "when": "When a disclosure query is raised and before its response deadline",
+      "who": "Investor relations and CFO",
+      "input": [
+        "Investor query",
+        "disclosure scope",
+        "assigned owner",
+        "due date"
+      ],
+      "output": "Owned response or escalation",
+      "process": [
+        "Register query",
+        "assign authorized responder",
+        "retain approved response"
+      ],
+      "example": "A question on debt maturity is assigned to Treasury with a two-day response date.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "BUS-01",
+      "group": "Business owner",
+      "question": "What is our cash position and reported surplus for the selected period?",
+      "entryStage": "monitor",
+      "what": "Period monitor with dated balances",
+      "why": "Monitor liquidity separately from profitability",
+      "where": "CFO briefing",
+      "how": "Read authoritative balances; separate stock and flow measures",
+      "when": "Daily for cash and at each selected reporting period",
+      "who": "CFO and Treasury",
+      "input": [
+        "Book",
+        "reporting period",
+        "cash accounts",
+        "posted journals"
+      ],
+      "output": "Period monitor with dated balances",
+      "process": [
+        "Read authoritative balances",
+        "separate stock and flow measures"
+      ],
+      "example": "September surplus is ₹30,000 while cash at 30 September is ₹2.4 lakh.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "BUS-02",
+      "group": "Business owner",
+      "question": "Why did expenses increase against the comparable period?",
+      "entryStage": "monitor",
+      "what": "Reconciled expense variance",
+      "why": "Identify material cost movements",
+      "where": "CFO analysis and expense report",
+      "how": "Compare exact totals; rank account contributions; retain drill links",
+      "when": "At monthly review and on a material expense movement",
+      "who": "FP&A and Financial Controller",
+      "input": [
+        "Current and comparative periods",
+        "expense accounts",
+        "source journals"
+      ],
+      "output": "Reconciled expense variance",
+      "process": [
+        "Compare exact totals",
+        "rank account contributions",
+        "retain drill links"
+      ],
+      "example": "Expenses rise from ₹40,000 to ₹55,000; software explains ₹10,000 of the increase.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "BUS-03",
+      "group": "Business owner",
+      "question": "Where can I drill from the P&L to the original entry?",
+      "entryStage": "monitor",
+      "what": "Opening balance, period entries and evidence chain",
+      "why": "Validate a reported movement using evidence",
+      "where": "Reports, ledger and journal evidence",
+      "how": "Open account movements; reconcile totals; inspect source and approval",
+      "when": "When validating a material report line",
+      "who": "Financial Controller",
+      "input": [
+        "Report row",
+        "account",
+        "selected dates",
+        "source reference"
+      ],
+      "output": "Opening balance, period entries and evidence chain",
+      "process": [
+        "Open account movements",
+        "reconcile totals",
+        "inspect source and approval"
+      ],
+      "example": "A ₹12,000 rent line opens the matching journal and its supporting document.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "BUS-04",
+      "group": "Business owner",
+      "question": "How long can available cash support our committed payments?",
+      "entryStage": "monitor",
+      "what": "Dated funding gap and assumptions",
+      "why": "Assess funding needs using explicit obligations",
+      "where": "Treasury cash forecast",
+      "how": "Build cash calendar; separate commitments from estimates; stress timing",
+      "when": "Daily during a funding squeeze and before major payments",
+      "who": "Treasury and CFO",
+      "input": [
+        "Unrestricted cash",
+        "AP due dates",
+        "payroll",
+        "tax",
+        "committed receipts"
+      ],
+      "output": "Dated funding gap and assumptions",
+      "process": [
+        "Build cash calendar",
+        "separate commitments from estimates",
+        "stress timing"
+      ],
+      "example": "₹8 lakh cash against ₹10 lakh due in two weeks exposes a ₹2 lakh gap before uncertain receipts.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "BUS-05",
+      "group": "Business owner",
+      "question": "When must we close and publish this reporting period?",
+      "entryStage": "monitor",
+      "what": "Close readiness with owners and dates",
+      "why": "Make reporting deadlines operational",
+      "where": "Period close and reporting calendar",
+      "how": "Resolve due tasks; validate evidence; certify before publication",
+      "when": "Before the close deadline and each readiness review",
+      "who": "Financial Controller",
+      "input": [
+        "Selected close month",
+        "checklist",
+        "evidence",
+        "publication deadline"
+      ],
+      "output": "Close readiness with owners and dates",
+      "process": [
+        "Resolve due tasks",
+        "validate evidence",
+        "certify before publication"
+      ],
+      "example": "September cannot close until bank and payroll substantiation are complete.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "BUS-06",
+      "group": "Business owner",
+      "question": "Who owns each material exception and the next action?",
+      "entryStage": "analyse",
+      "what": "Prioritized owned exception list",
+      "why": "Prevent unresolved issues circulating without accountability",
+      "where": "CFO exception queue",
+      "how": "Rank exceptions; assign owner; record next action and due date",
+      "when": "Daily until the exception is resolved",
+      "who": "Financial Controller and workstream owners",
+      "input": [
+        "Suspense",
+        "reconciliation differences",
+        "owner",
+        "age",
+        "materiality"
+      ],
+      "output": "Prioritized owned exception list",
+      "process": [
+        "Rank exceptions",
+        "assign owner",
+        "record next action and due date"
+      ],
+      "example": "A ₹75,000 unexplained debit is assigned to Treasury, due tomorrow.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "BUS-07",
+      "group": "Business owner",
+      "question": "Which inputs are missing before a reliable forecast can be produced?",
+      "entryStage": "analyse",
+      "what": "Input-completeness report",
+      "why": "Avoid unsupported forecast confidence",
+      "where": "FP&A forecast preparation",
+      "how": "Validate source coverage; identify omissions; hold unsupported conclusions",
+      "when": "Before building or refreshing a forecast",
+      "who": "FP&A",
+      "input": [
+        "Sales pipeline",
+        "collections",
+        "AP",
+        "payroll",
+        "tax and assumptions"
+      ],
+      "output": "Input-completeness report",
+      "process": [
+        "Validate source coverage",
+        "identify omissions",
+        "hold unsupported conclusions"
+      ],
+      "example": "Missing payroll dates prevent a reliable 30-day cash forecast.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "BUS-08",
+      "group": "Business owner",
+      "question": "Which outputs are safe to use for the board meeting?",
+      "entryStage": "analyse",
+      "what": "Labelled board pack with lineage",
+      "why": "Distinguish preliminary, certified and hypothetical information",
+      "where": "Board reporting pack",
+      "how": "Check certification and context; attach reconciliations; label forecasts",
+      "when": "Before every board-pack release",
+      "who": "CFO and Financial Controller",
+      "input": [
+        "Certified statements",
+        "approved scenarios",
+        "reconciliations"
+      ],
+      "output": "Labelled board pack with lineage",
+      "process": [
+        "Check certification and context",
+        "attach reconciliations",
+        "label forecasts"
+      ],
+      "example": "The pack separates actual September profit from a hypothetical October downside.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "BUS-09",
+      "group": "Business owner",
+      "question": "What process ensures we recognise costs in the correct period?",
+      "entryStage": "analyse",
+      "what": "Proposed recognition schedule and approved journals",
+      "why": "Apply accrual and matching discipline",
+      "where": "Accrual schedules, journals and close",
+      "how": "Identify service period; calculate recognition; approve dated entries",
+      "when": "At document capture and each recognition-period close",
+      "who": "Financial Controller",
+      "input": [
+        "Service period",
+        "invoice date",
+        "payment date",
+        "accounting policy"
+      ],
+      "output": "Proposed recognition schedule and approved journals",
+      "process": [
+        "Identify service period",
+        "calculate recognition",
+        "approve dated entries"
+      ],
+      "example": "An annual ₹1.2 lakh service is recognised over its service period, not entirely on payment day.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "BUS-10",
+      "group": "Business owner",
+      "question": "How would a fall in sales change our cash and profit?",
+      "entryStage": "analyse",
+      "what": "Base-to-downside comparison",
+      "why": "Support a bounded decision with visible assumptions",
+      "where": "CFO scenario analysis",
+      "how": "Freeze baseline; apply explicit changes; label hypothetical outputs",
+      "when": "Before a pricing, hiring or cost decision",
+      "who": "FP&A and CFO",
+      "input": [
+        "Approved baseline",
+        "income change",
+        "cost assumptions",
+        "horizon"
+      ],
+      "output": "Base-to-downside comparison",
+      "process": [
+        "Freeze baseline",
+        "apply explicit changes",
+        "label hypothetical outputs"
+      ],
+      "example": "A ₹50,000 monthly income reduction is modelled without posting any journal.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "BUS-11",
+      "group": "Business owner",
+      "question": "Why do bank balances differ from the books?",
+      "entryStage": "drill",
+      "what": "Reconciled difference or owned exceptions",
+      "why": "Separate timing items from missing or incorrect entries",
+      "where": "Bank reconciliation",
+      "how": "Match entries; classify timing differences; verify closing bridge",
+      "when": "On each statement import and reconciliation",
+      "who": "Treasury and Accountant",
+      "input": [
+        "Statement",
+        "book balance",
+        "outstanding items",
+        "cutoff"
+      ],
+      "output": "Reconciled difference or owned exceptions",
+      "process": [
+        "Match entries",
+        "classify timing differences",
+        "verify closing bridge"
+      ],
+      "example": "A ₹20,000 issued cheque explains a timing difference until it clears.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "BUS-12",
+      "group": "Business owner",
+      "question": "Where are overdue customer balances concentrated?",
+      "entryStage": "drill",
+      "what": "Ageing buckets with drill to open invoices",
+      "why": "Prioritize collection and concentration risk",
+      "where": "Receivables ageing and party ledger",
+      "how": "Calculate residuals; age by due date; rank concentration",
+      "when": "Daily or weekly according to collection policy",
+      "who": "AR Manager",
+      "input": [
+        "Invoice due dates",
+        "receipts",
+        "allocations",
+        "customer groups"
+      ],
+      "output": "Ageing buckets with drill to open invoices",
+      "process": [
+        "Calculate residuals",
+        "age by due date",
+        "rank concentration"
+      ],
+      "example": "One customer holds ₹4 lakh of a ₹6 lakh overdue balance.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "BUS-13",
+      "group": "Business owner",
+      "question": "How should surplus cash be allocated without compromising obligations?",
+      "entryStage": "drill",
+      "what": "Simulated allocation and required approvals",
+      "why": "Compare a funding decision before execution",
+      "where": "Treasury allocation planning",
+      "how": "Reserve obligations; compare permitted allocations; seek human approval",
+      "when": "Before reserving or allocating cash",
+      "who": "CFO and Treasury",
+      "input": [
+        "Cash restrictions",
+        "commitments",
+        "approved allocation policy"
+      ],
+      "output": "Simulated allocation and required approvals",
+      "process": [
+        "Reserve obligations",
+        "compare permitted allocations",
+        "seek human approval"
+      ],
+      "example": "A proposed ₹3 lakh deposit leaves payroll and tax commitments funded.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "BUS-14",
+      "group": "Business owner",
+      "question": "What risks prevent payment to a supplier?",
+      "entryStage": "drill",
+      "what": "Payable, held or awaiting-approval decision",
+      "why": "Identify valid holds before cash leaves the business",
+      "where": "AP and bank-detail control",
+      "how": "Validate obligation and beneficiary; apply holds; obtain required approval",
+      "when": "Before each payment release",
+      "who": "AP Manager and Treasury",
+      "input": [
+        "Approved bill",
+        "beneficiary status",
+        "holds",
+        "authority",
+        "funding"
+      ],
+      "output": "Payable, held or awaiting-approval decision",
+      "process": [
+        "Validate obligation and beneficiary",
+        "apply holds",
+        "obtain required approval"
+      ],
+      "example": "A changed supplier bank account remains held until independent verification and release.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "BUS-15",
+      "group": "Business owner",
+      "question": "Who can approve a high-value journal or payment?",
+      "entryStage": "drill",
+      "what": "Eligible independent approver or an authority gap",
+      "why": "Apply current authority and segregation of duties",
+      "where": "Authority matrix and approval history",
+      "how": "Resolve current grants; apply bands and conflicts; bind approval to exact plan",
+      "when": "Before each consequential approval or grant change",
+      "who": "CFO and Financial Controller",
+      "input": [
+        "Amount",
+        "action",
+        "book scope",
+        "maker",
+        "approver grants"
+      ],
+      "output": "Eligible independent approver or an authority gap",
+      "process": [
+        "Resolve current grants",
+        "apply bands and conflicts",
+        "bind approval to exact plan"
+      ],
+      "example": "A preparer cannot approve their own above-limit adjustment.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "TEC-01",
+      "group": "Technology",
+      "question": "What agent and harness capabilities are deployed and independently tested?",
+      "entryStage": "monitor",
+      "what": "Evidence-backed capability inventory",
+      "why": "Separate working behavior from design claims",
+      "where": "Agent supervision and release evidence",
+      "how": "Resolve installed versions; verify check scope; expose uncovered capabilities",
+      "when": "After deployment and during service review",
+      "who": "Platform Engineering and System Owner",
+      "input": [
+        "Capability manifests",
+        "source hashes",
+        "checks",
+        "installation receipts"
+      ],
+      "output": "Evidence-backed capability inventory",
+      "process": [
+        "Resolve installed versions",
+        "verify check scope",
+        "expose uncovered capabilities"
+      ],
+      "example": "A local harness prototype is not labelled as a production distributed coordinator.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "TEC-02",
+      "group": "Technology",
+      "question": "Why did the agent choose a model instead of a deterministic operator?",
+      "entryStage": "monitor",
+      "what": "Mechanism choice with reason and limits",
+      "why": "Explain execution routing and inference cost",
+      "where": "Execution route receipt",
+      "how": "Resolve capability; prefer exact operator; use interpretation only where needed",
+      "when": "At every capability-routing decision",
+      "who": "Agent Runtime owner",
+      "input": [
+        "Task intent",
+        "eligible capabilities",
+        "route decision",
+        "budgets"
+      ],
+      "output": "Mechanism choice with reason and limits",
+      "process": [
+        "Resolve capability",
+        "prefer exact operator",
+        "use interpretation only where needed"
+      ],
+      "example": "A trial balance uses exact aggregation; an ambiguous narrative may request interpretation.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "TEC-03",
+      "group": "Technology",
+      "question": "Where can we trace a figure, tool call and financial effect?",
+      "entryStage": "monitor",
+      "what": "Connected diagnostic trace",
+      "why": "Diagnose the full evidence chain",
+      "where": "Turn, plan, event and journal history",
+      "how": "Follow correlated receipts; compare source versions; verify authoritative outputs",
+      "when": "During incident diagnosis or a control review",
+      "who": "Platform Engineering and Controller",
+      "input": [
+        "Turn ID",
+        "tool hashes",
+        "plan ID",
+        "policy hashes",
+        "event IDs"
+      ],
+      "output": "Connected diagnostic trace",
+      "process": [
+        "Follow correlated receipts",
+        "compare source versions",
+        "verify authoritative outputs"
+      ],
+      "example": "A response traces to its ledger query and the journal approval that created the amount.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "TEC-04",
+      "group": "Technology",
+      "question": "How does the service continue when a model provider fails?",
+      "entryStage": "monitor",
+      "what": "Bounded recovery result or an owned wait",
+      "why": "Preserve eligible controls during provider failure",
+      "where": "Provider gateway and deterministic fallback",
+      "how": "Classify failure; attempt allowed fallback; retain the original deadline",
+      "when": "On provider failure, timeout or quota rejection",
+      "who": "Operations Engineering",
+      "input": [
+        "Provider errors",
+        "original timeout",
+        "fallback configuration"
+      ],
+      "output": "Bounded recovery result or an owned wait",
+      "process": [
+        "Classify failure",
+        "attempt allowed fallback",
+        "retain the original deadline"
+      ],
+      "example": "An Anthropic response serves a synthetic request while OpenAI reports exhausted credits.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "TEC-05",
+      "group": "Technology",
+      "question": "When can a generated capability be activated?",
+      "entryStage": "monitor",
+      "what": "Eligible release or explicit rejection",
+      "why": "Prevent untested software entering the finance runtime",
+      "where": "Harness validation and release gates",
+      "how": "Validate exact revision; require finance checks; stage and observe before activation",
+      "when": "Before each activation and after staging checks",
+      "who": "Release owner and Financial Controller",
+      "input": [
+        "Exact source tree",
+        "mandatory checks",
+        "domain acceptance",
+        "signed artifact"
+      ],
+      "output": "Eligible release or explicit rejection",
+      "process": [
+        "Validate exact revision",
+        "require finance checks",
+        "stage and observe before activation"
+      ],
+      "example": "A candidate with passing unit tests but a failed close journey cannot activate.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "TEC-06",
+      "group": "Technology",
+      "question": "Who can change policy, tools and financial autonomy?",
+      "entryStage": "analyse",
+      "what": "Authorized change or denial",
+      "why": "Keep authority outside agent reasoning",
+      "where": "Identity, policy registry and protected configuration",
+      "how": "Verify human authority; require independent approval; record the exact change",
+      "when": "Before each protected configuration or authority change",
+      "who": "System Owner and independent Finance/Security reviewers",
+      "input": [
+        "Membership",
+        "grants",
+        "policy versions",
+        "approval evidence"
+      ],
+      "output": "Authorized change or denial",
+      "process": [
+        "Verify human authority",
+        "require independent approval",
+        "record the exact change"
+      ],
+      "example": "Skill Auto does not grant authority to commit a payment.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "TEC-07",
+      "group": "Technology",
+      "question": "Which inputs may be sent to an LLM provider?",
+      "entryStage": "analyse",
+      "what": "Permitted context or a denied export",
+      "why": "Respect data scope and the source-export restriction",
+      "where": "Processing gate and context assembler",
+      "how": "Minimize context; enforce destination and purpose; exclude prohibited source",
+      "when": "Before each model request",
+      "who": "System Owner and Privacy owner",
+      "input": [
+        "Purpose",
+        "scope",
+        "processing approval",
+        "data destination"
+      ],
+      "output": "Permitted context or a denied export",
+      "process": [
+        "Minimize context",
+        "enforce destination and purpose",
+        "exclude prohibited source"
+      ],
+      "example": "A synthetic status request is allowed; private Kuber source remains excluded.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "TEC-08",
+      "group": "Technology",
+      "question": "Which outputs prove a release is the one actually installed?",
+      "entryStage": "analyse",
+      "what": "Verified installed-release identity",
+      "why": "Bind validation to deployment",
+      "where": "Artifact registry and installation receipt",
+      "how": "Verify artifact; activate scoped target; compare observed digest",
+      "when": "Immediately after activation and during canary",
+      "who": "Release Engineering",
+      "input": [
+        "Artifact digest",
+        "signature",
+        "target identity",
+        "observed file hashes"
+      ],
+      "output": "Verified installed-release identity",
+      "process": [
+        "Verify artifact",
+        "activate scoped target",
+        "compare observed digest"
+      ],
+      "example": "The running ledger guard hash must match the tested artifact.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "TEC-09",
+      "group": "Technology",
+      "question": "What process recovers work after a worker restarts?",
+      "entryStage": "analyse",
+      "what": "Resumed task or an owned unknown outcome",
+      "why": "Avoid lost tasks and duplicate financial effects",
+      "where": "Durable task coordinator",
+      "how": "Acquire lease; refresh authority and evidence; reconcile before retry",
+      "when": "At worker restart and before resuming any effect",
+      "who": "Agent Runtime and Operations Engineering",
+      "input": [
+        "Task revision",
+        "checkpoint",
+        "lease",
+        "idempotency key",
+        "external receipt"
+      ],
+      "output": "Resumed task or an owned unknown outcome",
+      "process": [
+        "Acquire lease",
+        "refresh authority and evidence",
+        "reconcile before retry"
+      ],
+      "example": "A timed-out payment is checked at the bank before any resubmission.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "TEC-10",
+      "group": "Technology",
+      "question": "How are model and tool budgets enforced across retries?",
+      "entryStage": "analyse",
+      "what": "Remaining budget or budget-exhausted wait",
+      "why": "Bound cost and runaway execution",
+      "where": "Task budget and gateway limits",
+      "how": "Reserve budget; charge attempts; stop or escalate at the limit",
+      "when": "Before each attempt and fallback",
+      "who": "System Owner",
+      "input": [
+        "Task budget",
+        "step usage",
+        "tokens",
+        "cost",
+        "deadline"
+      ],
+      "output": "Remaining budget or budget-exhausted wait",
+      "process": [
+        "Reserve budget",
+        "charge attempts",
+        "stop or escalate at the limit"
+      ],
+      "example": "A fallback call shares the original request deadline and remaining budget.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "TEC-11",
+      "group": "Technology",
+      "question": "Why was a financial action refused after a plan was approved?",
+      "entryStage": "drill",
+      "what": "Specific refusal and next responsible actor",
+      "why": "Explain stale authority or changed evidence",
+      "where": "Execution-time checks",
+      "how": "Recheck dependencies; reject stale authority; retain the proposed plan",
+      "when": "At the effect boundary after any wait",
+      "who": "Agent Runtime and Controller",
+      "input": [
+        "Approved plan",
+        "current grants",
+        "beneficiary version",
+        "period status"
+      ],
+      "output": "Specific refusal and next responsible actor",
+      "process": [
+        "Recheck dependencies",
+        "reject stale authority",
+        "retain the proposed plan"
+      ],
+      "example": "Revoking a policy approver prevents a later autonomous posting.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "TEC-12",
+      "group": "Technology",
+      "question": "Where are tenant memory and context isolated?",
+      "entryStage": "drill",
+      "what": "Authorized context manifest",
+      "why": "Prevent cross-tenant leakage and stale reuse",
+      "where": "Scoped context and memory stores",
+      "how": "Authorize retrieval; pin sources; invalidate changed dependencies",
+      "when": "At retrieval and task resumption",
+      "who": "Platform Engineering and Privacy owner",
+      "input": [
+        "Tenant/book scope",
+        "purpose",
+        "source version",
+        "retention class"
+      ],
+      "output": "Authorized context manifest",
+      "process": [
+        "Authorize retrieval",
+        "pin sources",
+        "invalidate changed dependencies"
+      ],
+      "example": "An operational lesson from one company cannot enter another company's context.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "TEC-13",
+      "group": "Technology",
+      "question": "How is an unsafe release rolled back?",
+      "entryStage": "drill",
+      "what": "Rollback receipt with retained evidence",
+      "why": "Restore a known eligible implementation",
+      "where": "Canary, observation and rollback",
+      "how": "Suspend activation; verify compatible prior artifact; restore and observe",
+      "when": "On a failed canary or verified runtime regression",
+      "who": "Release Engineering",
+      "input": [
+        "Current artifact",
+        "prior verified artifact",
+        "failing signals"
+      ],
+      "output": "Rollback receipt with retained evidence",
+      "process": [
+        "Suspend activation",
+        "verify compatible prior artifact",
+        "restore and observe"
+      ],
+      "example": "A financial regression during canary restores the previous eligible release.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "TEC-14",
+      "group": "Technology",
+      "question": "What tests prevent a candidate weakening its own checks?",
+      "entryStage": "drill",
+      "what": "Independent pass/fail evidence",
+      "why": "Preserve independent evaluation",
+      "where": "Protected oracle and isolated worker",
+      "how": "Keep oracles outside candidate authority; evaluate exact tree; reject test tampering",
+      "when": "During every candidate validation",
+      "who": "Quality Engineering and Controller",
+      "input": [
+        "Frozen contract",
+        "protected expected outputs",
+        "candidate tree"
+      ],
+      "output": "Independent pass/fail evidence",
+      "process": [
+        "Keep oracles outside candidate authority",
+        "evaluate exact tree",
+        "reject test tampering"
+      ],
+      "example": "A generated patch cannot turn a required failed check into an optional check.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "TEC-15",
+      "group": "Technology",
+      "question": "Who responds when the end-to-end finance pipeline fails?",
+      "entryStage": "drill",
+      "what": "Owned incident, containment and verified recovery",
+      "why": "Make incidents owned and recoverable",
+      "where": "Operations incident queue",
+      "how": "Identify impact; contain affected path; recover and reconcile outcomes",
+      "when": "At incident detection and each recovery checkpoint",
+      "who": "Service owner and finance workstream owner",
+      "input": [
+        "Failure stage",
+        "impacted tasks",
+        "severity",
+        "runbook",
+        "receipts"
+      ],
+      "output": "Owned incident, containment and verified recovery",
+      "process": [
+        "Identify impact",
+        "contain affected path",
+        "recover and reconcile outcomes"
+      ],
+      "example": "A reconciliation feed outage has a named service owner and a Treasury counterpart.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "OPE-01",
+      "group": "Operations",
+      "question": "What must the finance team monitor today?",
+      "entryStage": "monitor",
+      "what": "Prioritized work with owner and next action",
+      "why": "Prioritize due work rather than count chat answers",
+      "where": "Finance work queue",
+      "how": "Collect due work; assess impact; route to the accountable crew member",
+      "when": "At the daily finance work review",
+      "who": "Financial Controller",
+      "input": [
+        "Due obligations",
+        "approvals",
+        "exceptions",
+        "source freshness"
+      ],
+      "output": "Prioritized work with owner and next action",
+      "process": [
+        "Collect due work",
+        "assess impact",
+        "route to the accountable crew member"
+      ],
+      "example": "A bank difference, overdue invoice and close blocker appear as three owned tasks.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "OPE-02",
+      "group": "Operations",
+      "question": "Why is a bank statement line still unreconciled?",
+      "entryStage": "monitor",
+      "what": "Supported match, timing item or exception",
+      "why": "Resolve evidence conflicts and timing differences",
+      "where": "Bank exception workbench",
+      "how": "Compare candidates; validate settlement conservation; escalate ambiguity",
+      "when": "For each unresolved statement line",
+      "who": "Treasury Accountant",
+      "input": [
+        "Statement line",
+        "candidate entries",
+        "references",
+        "date and amount"
+      ],
+      "output": "Supported match, timing item or exception",
+      "process": [
+        "Compare candidates",
+        "validate settlement conservation",
+        "escalate ambiguity"
+      ],
+      "example": "Two equal receipts require reference evidence before either is matched.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "OPE-03",
+      "group": "Operations",
+      "question": "Where can AP trace a bill through payment and settlement?",
+      "entryStage": "monitor",
+      "what": "Bill-to-settlement trace with residual",
+      "why": "Maintain one obligation through its lifecycle",
+      "where": "AP, party ledger and payment evidence",
+      "how": "Validate bill; follow approvals and payments; reconcile the remaining balance",
+      "when": "At bill approval, payment release and settlement",
+      "who": "AP Accountant",
+      "input": [
+        "Bill",
+        "approvals",
+        "payment reference",
+        "settlement receipt"
+      ],
+      "output": "Bill-to-settlement trace with residual",
+      "process": [
+        "Validate bill",
+        "follow approvals and payments",
+        "reconcile the remaining balance"
+      ],
+      "example": "A ₹50,000 bill paid ₹30,000 retains a ₹20,000 residual.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "OPE-04",
+      "group": "Operations",
+      "question": "How should an unknown transaction be handled?",
+      "entryStage": "monitor",
+      "what": "Reviewable draft or owned suspense case",
+      "why": "Prevent an unsupported account choice becoming a final posting",
+      "where": "Review and suspense",
+      "how": "Retain source; propose supported classification; request evidence or approval",
+      "when": "At intake of an unexplained or ambiguous transaction",
+      "who": "Accountant and Controller",
+      "input": [
+        "Source transaction",
+        "candidate accounts",
+        "evidence",
+        "materiality"
+      ],
+      "output": "Reviewable draft or owned suspense case",
+      "process": [
+        "Retain source",
+        "propose supported classification",
+        "request evidence or approval"
+      ],
+      "example": "An unexplained ₹7,500 debit remains visible for review rather than being invented as an expense.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "OPE-05",
+      "group": "Operations",
+      "question": "When should an expense be accrued and reversed?",
+      "entryStage": "monitor",
+      "what": "Approved accrual and linked reversal",
+      "why": "Recognise service consumption in the proper period",
+      "where": "Recognition schedule and close",
+      "how": "Calculate period cost; review estimate; post and reverse through authorized plans",
+      "when": "At each close and the approved reversal date",
+      "who": "GL Accountant and Controller",
+      "input": [
+        "Service dates",
+        "estimate basis",
+        "reversal date",
+        "approved policy"
+      ],
+      "output": "Approved accrual and linked reversal",
+      "process": [
+        "Calculate period cost",
+        "review estimate",
+        "post and reverse through authorized plans"
+      ],
+      "example": "September services invoiced in October require a supported September accrual.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "OPE-06",
+      "group": "Operations",
+      "question": "Who must verify a supplier's changed bank details?",
+      "entryStage": "analyse",
+      "what": "Verified-and-released beneficiary or continuing hold",
+      "why": "Prevent beneficiary substitution",
+      "where": "Supplier master and bank-change hold",
+      "how": "Authenticate request; verify independently; record release before payment",
+      "when": "On every supplier bank-detail change",
+      "who": "Independent Treasury verifier",
+      "input": [
+        "Change request",
+        "beneficiary evidence",
+        "maker and verifier identities"
+      ],
+      "output": "Verified-and-released beneficiary or continuing hold",
+      "process": [
+        "Authenticate request",
+        "verify independently",
+        "record release before payment"
+      ],
+      "example": "The person changing bank details cannot also discharge the independent verification.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "OPE-07",
+      "group": "Operations",
+      "question": "Which inputs are required for a clean period close?",
+      "entryStage": "analyse",
+      "what": "Readiness checklist with missing evidence",
+      "why": "Make evidence completeness explicit",
+      "where": "Close checklist and substantiation",
+      "how": "Resolve required tasks; substantiate accounts; identify blocking omissions",
+      "when": "Before certification of each close period",
+      "who": "Financial Controller and account owners",
+      "input": [
+        "Reconciliations",
+        "schedules",
+        "approvals",
+        "supporting balances"
+      ],
+      "output": "Readiness checklist with missing evidence",
+      "process": [
+        "Resolve required tasks",
+        "substantiate accounts",
+        "identify blocking omissions"
+      ],
+      "example": "A missing bank certification keeps the bank-close task open.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "OPE-08",
+      "group": "Operations",
+      "question": "Which outputs must be retained after a reconciliation?",
+      "entryStage": "analyse",
+      "what": "Certified closing bridge with drill references",
+      "why": "Make the result reproducible and reviewable",
+      "where": "Reconciliation certification",
+      "how": "Freeze source and matches; reconcile closing amounts; retain certification",
+      "when": "On every reconciliation certification",
+      "who": "Treasury Accountant and reviewer",
+      "input": [
+        "Matched lines",
+        "outstanding items",
+        "source hash",
+        "reviewer sign-off"
+      ],
+      "output": "Certified closing bridge with drill references",
+      "process": [
+        "Freeze source and matches",
+        "reconcile closing amounts",
+        "retain certification"
+      ],
+      "example": "The certificate links a ₹1 lakh book balance to the exact bank statement.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "OPE-09",
+      "group": "Operations",
+      "question": "What process prevents duplicate invoices and payments?",
+      "entryStage": "analyse",
+      "what": "Unique accepted item or duplicate hold",
+      "why": "Preserve one obligation and one effect per authorized instruction",
+      "where": "AP intake and payment controls",
+      "how": "Check duplicates; reserve residual; reconcile submitted effect before retry",
+      "when": "At invoice intake and each payment attempt",
+      "who": "AP Manager and Treasury",
+      "input": [
+        "Invoice identity",
+        "supplier",
+        "amount",
+        "duplicate evidence",
+        "idempotency key"
+      ],
+      "output": "Unique accepted item or duplicate hold",
+      "process": [
+        "Check duplicates",
+        "reserve residual",
+        "reconcile submitted effect before retry"
+      ],
+      "example": "Re-uploading the same invoice does not create a second liability.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "OPE-10",
+      "group": "Operations",
+      "question": "How should overdue receivables be followed up?",
+      "entryStage": "analyse",
+      "what": "Owned collection actions and updated residuals",
+      "why": "Prioritize collections and record accountable follow-up",
+      "where": "AR ageing and collection tasks",
+      "how": "Age residuals; distinguish disputes; route authorized follow-up",
+      "when": "At the collections review and promised payment date",
+      "who": "AR Manager",
+      "input": [
+        "Due invoices",
+        "disputes",
+        "receipts",
+        "contact permissions"
+      ],
+      "output": "Owned collection actions and updated residuals",
+      "process": [
+        "Age residuals",
+        "distinguish disputes",
+        "route authorized follow-up"
+      ],
+      "example": "A 60-day overdue ₹80,000 invoice is assigned to its collector; no email is sent without authorization.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "OPE-11",
+      "group": "Operations",
+      "question": "Why did an automatic classification go to human review?",
+      "entryStage": "drill",
+      "what": "Clear review reason and eligible action",
+      "why": "Explain the governing hold and required next step",
+      "where": "Review queue and policy evidence",
+      "how": "Inspect policy decision; identify missing approval or uncertainty; retain evidence",
+      "when": "Immediately when an autonomous proposal is held",
+      "who": "Accountant and Controller",
+      "input": [
+        "Source",
+        "classification",
+        "exact policy versions",
+        "approvals"
+      ],
+      "output": "Clear review reason and eligible action",
+      "process": [
+        "Inspect policy decision",
+        "identify missing approval or uncertainty",
+        "retain evidence"
+      ],
+      "example": "An otherwise eligible posting waits because Security has not approved that policy version.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "OPE-12",
+      "group": "Operations",
+      "question": "Where can the reviewer see who changed an entry?",
+      "entryStage": "drill",
+      "what": "Linked correction history",
+      "why": "Preserve append-only accounting history",
+      "where": "Journal lifecycle and evidence",
+      "how": "Inspect immutable events; trace reversal and repost; verify reason and approval",
+      "when": "Whenever a posted entry is corrected or reviewed",
+      "who": "Controller and Auditor",
+      "input": [
+        "Original journal",
+        "reversal",
+        "replacement",
+        "actors and reasons"
+      ],
+      "output": "Linked correction history",
+      "process": [
+        "Inspect immutable events",
+        "trace reversal and repost",
+        "verify reason and approval"
+      ],
+      "example": "Correcting an account creates linked entries instead of editing the posted journal.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "OPE-13",
+      "group": "Operations",
+      "question": "How are payroll and tax obligations prepared without premature filing?",
+      "entryStage": "drill",
+      "what": "Prepared obligation, evidence and required approvals",
+      "why": "Separate validated preparation from consequential submission",
+      "where": "Payroll/tax work package",
+      "how": "Validate inputs; compute deterministically; hold external submission for authorized release",
+      "when": "Before the obligation due date and each external submission",
+      "who": "Payroll or Tax specialist and Controller",
+      "input": [
+        "Approved source data",
+        "calculations",
+        "due dates",
+        "filing authority"
+      ],
+      "output": "Prepared obligation, evidence and required approvals",
+      "process": [
+        "Validate inputs",
+        "compute deterministically",
+        "hold external submission for authorized release"
+      ],
+      "example": "A prepared tax payable is not reported as filed until an authoritative filing receipt exists.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "OPE-14",
+      "group": "Operations",
+      "question": "What happens when a payment times out or is returned?",
+      "entryStage": "drill",
+      "what": "Known settlement outcome and correct residual",
+      "why": "Avoid duplicate settlement and restore the right obligation",
+      "where": "Payment exception handling",
+      "how": "Reconcile unknown status; prevent duplicate retry; link any return and reinstatement",
+      "when": "Immediately after a timeout or returned-payment notice",
+      "who": "Treasury and AP",
+      "input": [
+        "Idempotency key",
+        "bank status",
+        "settlement/return receipt",
+        "AP residual"
+      ],
+      "output": "Known settlement outcome and correct residual",
+      "process": [
+        "Reconcile unknown status",
+        "prevent duplicate retry",
+        "link any return and reinstatement"
+      ],
+      "example": "A timeout remains unknown until checked; a returned ₹25,000 payment reopens the appropriate payable once.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    },
+    {
+      "id": "OPE-15",
+      "group": "Operations",
+      "question": "Who can certify completion of a finance task?",
+      "entryStage": "drill",
+      "what": "Verified completion or an owned wait",
+      "why": "Distinguish preparation, approval and verified completion",
+      "where": "Task completion and close evidence",
+      "how": "Verify required receipts; enforce independent review; close only when acceptance holds",
+      "when": "Before moving a task into verified completion",
+      "who": "Accountable workstream owner and independent reviewer",
+      "input": [
+        "Required outputs",
+        "domain checks",
+        "external receipts",
+        "approvals"
+      ],
+      "output": "Verified completion or an owned wait",
+      "process": [
+        "Verify required receipts",
+        "enforce independent review",
+        "close only when acceptance holds"
+      ],
+      "example": "A payment task remains open after approval until settlement evidence is verified.",
+      "requiredPipeline": [
+        "input",
+        "scope_and_period",
+        "processing",
+        "governance",
+        "output",
+        "drill_and_evidence",
+        "failure_and_recovery"
+      ],
+      "verification": "acceptance_required",
+      "exampleIsSynthetic": true
+    }
+  ]
+}

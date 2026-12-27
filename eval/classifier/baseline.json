@@ -1,0 +1,30 @@
+{
+  "dataset": {
+    "sha256": "75cbc3fe4d45b5e1cd8a3ed6b07eaa8c51f24ea4978bcda4e4dc4e1c692b2c0b",
+    "cases": 110
+  },
+  "overall": {
+    "coverage": 0.6909,
+    "accuracy": 1,
+    "endToEnd": 0.6909
+  },
+  "byEntityType": {
+    "company": {
+      "coverage": 0.6957,
+      "accuracy": 1,
+      "endToEnd": 0.6957
+    },
+    "freelancer": {
+      "coverage": 0.6346,
+      "accuracy": 1,
+      "endToEnd": 0.6346
+    },
+    "individual": {
+      "coverage": 0.7714,
+      "accuracy": 1,
+      "endToEnd": 0.7714
+    }
+  },
+  "hardSliceWrong": 0,
+  "confidentWrong": 0
+}

@@ -1,0 +1,106 @@
+{
+  "id": "illustrated",
+  "name": "Q-Kuber illustrated",
+  "description": "The original colourful Q-Kuber illustrations.",
+  "icons": {
+    "home": {
+      "src": "/icons/growth.png"
+    },
+    "today": {
+      "src": "/icons/target.png"
+    },
+    "edit": {
+      "src": "/icons/edit.png"
+    },
+    "review": {
+      "src": "/icons/bill.png"
+    },
+    "confirm": {
+      "src": "/icons/card.png"
+    },
+    "list": {
+      "src": "/icons/swap.png"
+    },
+    "ledger": {
+      "src": "/icons/coins.png"
+    },
+    "members": {
+      "src": "/icons/profile.png"
+    },
+    "import": {
+      "src": "/icons/download.png"
+    },
+    "upload": {
+      "src": "/icons/upload.png"
+    },
+    "bank": {
+      "src": "/icons/bank.png"
+    },
+    "calendar": {
+      "src": "/icons/calendar.png"
+    },
+    "book": {
+      "src": "/icons/report.png"
+    },
+    "reports": {
+      "src": "/icons/bars.png"
+    },
+    "scale": {
+      "src": "/icons/pie.png"
+    },
+    "doc": {
+      "src": "/icons/statement.png"
+    },
+    "shield": {
+      "src": "/icons/security.png"
+    },
+    "key": {
+      "src": "/icons/security.png"
+    },
+    "spark": {
+      "src": "/icons/support.png"
+    },
+    "help": {
+      "src": "/icons/umbrella.png"
+    },
+    "compass": {
+      "src": "/icons/gift.png"
+    },
+    "search": {
+      "src": "/icons/search.png"
+    },
+    "send": {
+      "src": "/icons/send.png"
+    },
+    "signout": {
+      "src": "/icons/logout.png"
+    },
+    "arrowRight": {
+      "path": "M5 12h14m-5-5 5 5-5 5"
+    },
+    "check": {
+      "path": "M5 12l4 4 10-10"
+    },
+    "x": {
+      "path": "M6 6l12 12M18 6 6 18"
+    },
+    "menu": {
+      "path": "M4 7h16M4 12h16M4 17h16"
+    },
+    "panel": {
+      "path": "M4 5h16v14H4V5Zm5 0v14"
+    },
+    "chevron": {
+      "path": "M9 6l6 6-6 6"
+    },
+    "alert": {
+      "path": "M12 8v5m0 3h.01M10.3 4.3 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0Z"
+    },
+    "expand": {
+      "path": "M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"
+    },
+    "paperclip": {
+      "path": "m21 11-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4L15.5 7"
+    }
+  }
+}

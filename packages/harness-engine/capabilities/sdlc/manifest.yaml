@@ -1,0 +1,28 @@
+schema_version: "1"
+id: platform.sdlc
+version: "0.1.0"
+status: proposed
+owner: null
+requirements: [ENG-SDLC-01, ENG-SDLC-02, ENG-SDLC-03, ENG-SDLC-04]
+artifacts:
+  specification: SPEC.md
+  schemas: [schemas/input.schema.json, schemas/output.schema.json]
+  fixtures: tests.yaml
+  instructions: INSTRUCTIONS.md
+  generation: INSTALL.md
+  verification: VERIFY.md
+execution:
+  implementation: generated
+  planning: llm_orchestrated
+  provider: null
+  runtime_code_generation: isolated_candidate
+authority:
+  class: restricted
+  operations: []
+  effects: []
+  data_scope: authorized_development_job
+release:
+  source_commit: null
+  lockfile: null
+  evidence: null
+  approved_by: []

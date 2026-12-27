@@ -1,0 +1,12 @@
+{
+  "version": "0.1.0",
+  "cases": [
+    {"input":{"input":{},"today":"2026-10-27","startMonth":4},"output":{"from":"2026-04-01","to":"2026-10-27","asOf":"2026-10-27","postingDate":"2026-10-27"}},
+    {"input":{"input":{},"today":"2026-10-27","startMonth":1},"output":{"from":"2026-01-01","to":"2026-10-27","asOf":"2026-10-27","postingDate":"2026-10-27"}},
+    {"input":{"input":{"preset":"last_month"},"today":"2024-03-05","startMonth":4},"output":{"from":"2024-02-01","to":"2024-02-29","asOf":"2024-02-29","postingDate":"2024-03-05"}},
+    {"input":{"input":{"preset":"qtd"},"today":"2026-01-15","startMonth":2},"output":{"from":"2025-11-01","to":"2026-01-15","asOf":"2026-01-15","postingDate":"2026-01-15"}},
+    {"input":{"input":{"preset":"last_quarter"},"today":"2026-02-10","startMonth":2},"output":{"from":"2025-11-01","to":"2026-01-31","asOf":"2026-01-31","postingDate":"2026-02-10"}},
+    {"input":{"input":{"preset":"last_fy"},"today":"2026-07-01","startMonth":7},"output":{"from":"2025-07-01","to":"2026-06-30","asOf":"2026-06-30","postingDate":"2026-07-01"}},
+    {"input":{"input":{"from":"2026-09-01","to":"2026-09-30","postingDate":"2026-10-27"},"today":"2026-10-27","startMonth":4},"output":{"from":"2026-09-01","to":"2026-09-30","asOf":"2026-09-30","postingDate":"2026-10-27"}}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@kuber/auth",
+  "license": "CC-BY-NC-4.0",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./valkey": "./src/valkey.ts",
+    "./device": "./src/device.ts",
+    "./workspace-id": "./src/workspace-id.ts",
+    "./rate-limit": "./src/rate-limit.ts"
+  }
+}

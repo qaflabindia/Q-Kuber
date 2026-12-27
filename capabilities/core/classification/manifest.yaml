@@ -1,0 +1,34 @@
+schema_version: "1"
+id: core.classification.category_account
+version: "0.1.0"
+status: draft
+owner: null
+requirements: [QA-ACC-01, QA-ACC-02, CAP-01]
+artifacts:
+  specification: SPEC.md
+  schemas: [schemas/input.schema.json, schemas/output.schema.json]
+  fixtures: tests.yaml
+  instructions: ../../../packages/harness-engine/templates/capability/INSTRUCTIONS.md
+  generation: ../../../packages/harness-engine/templates/capability/INSTALL.md
+  verification: ../../../packages/harness-engine/templates/capability/VERIFY.md
+  evolution: evolution.yaml
+  refactoring: refactoring.json
+execution:
+  implementation: existing
+  reference: modules/agent/src/classify.ts::categoryAccount
+  model_required: false
+  runtime_code_generation: isolated_candidate
+harness:
+  interface_version: "1"
+  parent: null
+  editable_seams: [prepare_context, plan, explain_result]
+authority:
+  class: read
+  effects: []
+  network_destinations: []
+  data_scope: caller_authorized_context
+release:
+  source_commit: null
+  lockfile: null
+  evidence: null
+  approved_by: []

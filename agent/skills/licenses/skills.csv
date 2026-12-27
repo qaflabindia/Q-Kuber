@@ -1,0 +1,982 @@
+skill,source_path,upstream,licence,copyright,evidence,licence_files
+ab-testing,skills/ab-testing/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+accessibility-review,desktop-app/plugins/design/skills/accessibility-review/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+account-context,desktop-app/plugins/sales/skills/account-context/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+account-plan,desktop-app/plugins/sales/skills/account-plan/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+account-research,desktop-app/plugins/sales/skills/account-research/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+account-tiering,desktop-app/plugins/sales/skills/account-tiering/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+ad-creative,skills/ad-creative/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+ad-manager,desktop-app/plugins/small-business/skills/ad-manager/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+ads,skills/ads/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+advisory-council,desktop-app/plugins/council/advisory-council/SKILL.md,nzanepro (advisory-council plugin),MIT,Copyright (c) 2026 nzanepro,LICENSE in the installed plugin,nzanepro-advisory-council.txt
+aecc,skills/agent-ecosystem-command-centre/aecc/SKILL.md,QAF Lab India,repository licence,QAF Lab India,exact file in qaflabindia/acc-skills,
+agent-browser,skills/agent-browser/SKILL.md,vercel-labs/agent-browser,Apache-2.0,Copyright 2025 Vercel Inc.,exact file in upstream repo,vercel-labs-agent-browser.txt
+agentic-adversarial-thinking-centre,skills/agentic-adversarial-thinking-centre/atc/SKILL.md,QAF Lab India,repository licence,QAF Lab India,exact file in qaflabindia/acc-skills,
+agentic-knowledge-centre,skills/agentic-knowledge-centre/akc/SKILL.md,QAF Lab India,repository licence,QAF Lab India,exact file in qaflabindia/acc-skills,
+agentic-learning-command-centre,skills/agentic-learning-command-centre/alcc/SKILL.md,QAF Lab India,repository licence,QAF Lab India,exact file in qaflabindia/acc-skills,
+agentic-logistics-command-centre,skills/agentic-logistics-command-centre/algcc/SKILL.md,QAF Lab India,repository licence,QAF Lab India,exact file in qaflabindia/acc-skills,
+agentic-reasoning-centre,skills/agentic-reasoning-centre/arc/SKILL.md,QAF Lab India,repository licence,QAF Lab India,exact file in qaflabindia/acc-skills,
+agentic-workflow-command-centre,skills/agentic-workflow-command-centre/aawdfc/SKILL.md,QAF Lab India,repository licence,QAF Lab India,exact file in qaflabindia/acc-skills,
+ai-seo,skills/ai-seo/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+ai-tools-setup,desktop-app/plugins/desktop-commander/skills/ai-tools-setup/SKILL.md,wonderwhy-er/DesktopCommanderMCP,MIT,Copyright (c) 2024-2025 Eduard Ruzga and Desktop Commander Contributors,edited version of the upstream file,wonderwhy-er-DesktopCommanderMCP.txt
+aitcc,skills/it-command-centre/aicc/SKILL.md,QAF Lab India,repository licence,QAF Lab India,exact file in qaflabindia/acc-skills,
+algorithmic-art,desktop-app/skills/algorithmic-art/SKILL.md,anthropics/skills,Apache-2.0,"Copyright 2026 Anthropic, PBC.",edited version of the upstream file,anthropics-skills.txt anthropics-skills.THIRD_PARTY_NOTICES.md
+algorithmic-art,skills/algorithmic-art/SKILL.md,anthropics/skills,Apache-2.0,"Copyright 2026 Anthropic, PBC.",exact file in upstream repo,anthropics-skills.txt anthropics-skills.THIRD_PARTY_NOTICES.md
+alts-brief,desktop-app/plugins/claude-for-financial-advisors/skills/alts-brief/SKILL.md,anthropics/claude-for-financial-advisors,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-claude-for-financial-advisors.txt
+analytics,skills/analytics/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+analytics-dashboard,skills/analytics-dashboard/SKILL.md,charlie947/social-media-skills,MIT,Copyright (c) 2026 Charlie Hills,exact file in upstream history,charlie947-social-media-skills.txt
+analyze,desktop-app/plugins/data/skills/analyze/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+animation-vocabulary,skills/animation-vocabulary/SKILL.md,emilkowalski/skills,MIT,Copyright (c) 2026 Emil Kowalski,exact file in upstream repo,emilkowalski-skills.txt
+ap-processor,desktop-app/plugins/small-business/skills/ap-processor/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+apple-design,skills/apple-design/SKILL.md,emilkowalski/skills,MIT,Copyright (c) 2026 Emil Kowalski,exact file in upstream repo,emilkowalski-skills.txt
+architecture,desktop-app/plugins/engineering/skills/architecture/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+aso,skills/aso/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+attribution,skills/attribution/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+audit-support,desktop-app/plugins/finance/skills/audit-support/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+autoplan,skills/autoplan/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+autoplan,skills/gstack/.agents/skills/gstack-autoplan/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+autoplan,skills/gstack/.cursor/skills/gstack-autoplan/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+autoplan,skills/gstack/.factory/skills/gstack-autoplan/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+autoplan,skills/gstack/.gbrain/skills/gstack-autoplan/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+autoplan,skills/gstack/.hermes/skills/gstack-autoplan/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+autoplan,skills/gstack/.kiro/skills/gstack-autoplan/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+autoplan,skills/gstack/.openclaw/skills/gstack-autoplan/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+autoplan,skills/gstack/.opencode/skills/gstack-autoplan/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+autoplan,skills/gstack/.slate/skills/gstack-autoplan/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+banner-design,skills/banner-design/SKILL.md,nextlevelbuilder/ui-ux-pro-max-skill,MIT (ui-styling folder: Apache-2.0),Copyright (c) 2024 Next Level Builder,exact file in upstream repo,nextlevelbuilder-ui-ux-pro-max-skill.txt nextlevelbuilder-ui-ux-pro-max-skill.ui-styling.txt
+benchmark,skills/benchmark/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+benchmark,skills/gstack/.agents/skills/gstack-benchmark/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+benchmark,skills/gstack/.cursor/skills/gstack-benchmark/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+benchmark,skills/gstack/.factory/skills/gstack-benchmark/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+benchmark,skills/gstack/.gbrain/skills/gstack-benchmark/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+benchmark,skills/gstack/.hermes/skills/gstack-benchmark/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+benchmark,skills/gstack/.kiro/skills/gstack-benchmark/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+benchmark,skills/gstack/.openclaw/skills/gstack-benchmark/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+benchmark,skills/gstack/.opencode/skills/gstack-benchmark/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+benchmark,skills/gstack/.slate/skills/gstack-benchmark/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+benchmark-models,skills/benchmark-models/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+benchmark-models,skills/gstack/.agents/skills/gstack-benchmark-models/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+benchmark-models,skills/gstack/.cursor/skills/gstack-benchmark-models/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+benchmark-models,skills/gstack/.factory/skills/gstack-benchmark-models/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+benchmark-models,skills/gstack/.gbrain/skills/gstack-benchmark-models/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+benchmark-models,skills/gstack/.hermes/skills/gstack-benchmark-models/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+benchmark-models,skills/gstack/.kiro/skills/gstack-benchmark-models/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+benchmark-models,skills/gstack/.openclaw/skills/gstack-benchmark-models/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+benchmark-models,skills/gstack/.opencode/skills/gstack-benchmark-models/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+benchmark-models,skills/gstack/.slate/skills/gstack-benchmark-models/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+brainstorming,skills/brainstorming/SKILL.md,obra/superpowers,MIT,Copyright (c) 2025 Jesse Vincent,exact file in upstream repo,obra-superpowers.txt
+brand,skills/brand/SKILL.md,nextlevelbuilder/ui-ux-pro-max-skill,MIT (ui-styling folder: Apache-2.0),Copyright (c) 2024 Next Level Builder,exact file in upstream repo,nextlevelbuilder-ui-ux-pro-max-skill.txt nextlevelbuilder-ui-ux-pro-max-skill.ui-styling.txt
+brand-guidelines,desktop-app/skills/brand-guidelines/SKILL.md,anthropics/skills,Apache-2.0,"Copyright 2026 Anthropic, PBC.",exact file in upstream repo,anthropics-skills.txt anthropics-skills.THIRD_PARTY_NOTICES.md
+brand-review,desktop-app/plugins/marketing/skills/brand-review/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+brand-style,desktop-app/plugins/small-business/skills/brand-style/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+brand-voice-enforcement,desktop-app/plugins/brand-voice/skills/brand-voice-enforcement/SKILL.md,anthropics/knowledge-work-plugins partner-built/brand-voice,MIT,Copyright (c) 2025 Tribe AI,edited version of the upstream file,anthropics-knowledge-work-plugins.brand-voice.txt
+brandkit,skills/brandkit/SKILL.md,Leonxlnx/taste-skill,MIT,Copyright (c) 2026 Leonxlnx,exact file in upstream repo,Leonxlnx-taste-skill.txt
+brief,desktop-app/plugins/legal/skills/brief/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+browse,skills/browse/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+browse,skills/gstack/.agents/skills/gstack-browse/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+browse,skills/gstack/.cursor/skills/gstack-browse/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+browse,skills/gstack/.factory/skills/gstack-browse/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+browse,skills/gstack/.gbrain/skills/gstack-browse/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+browse,skills/gstack/.hermes/skills/gstack-browse/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+browse,skills/gstack/.kiro/skills/gstack-browse/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+browse,skills/gstack/.openclaw/skills/gstack-browse/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+browse,skills/gstack/.opencode/skills/gstack-browse/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+browse,skills/gstack/.slate/skills/gstack-browse/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+build-agent,desktop-app/plugins/small-business/skills/build-agent/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+build-connector,desktop-app/plugins/small-business/skills/build-connector/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+build-dashboard,desktop-app/plugins/data/skills/build-dashboard/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+build-zoom-bot,desktop-app/plugins/zoom-plugin/skills/build-zoom-bot/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",exact file in upstream repo,zoom-zoom-plugin.txt
+build-zoom-contact-center-app,desktop-app/plugins/zoom-plugin/skills/contact-center/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+build-zoom-meeting-app,desktop-app/plugins/zoom-plugin/skills/build-zoom-meeting-app/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",exact file in upstream repo,zoom-zoom-plugin.txt
+build-zoom-meeting-sdk-app,desktop-app/plugins/zoom-plugin/skills/meeting-sdk/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+build-zoom-phone-integration,desktop-app/plugins/zoom-plugin/skills/phone/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+build-zoom-rest-api-app,desktop-app/plugins/zoom-plugin/skills/rest-api/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+build-zoom-team-chat-app,desktop-app/plugins/zoom-plugin/skills/team-chat/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+build-zoom-video-sdk-app,desktop-app/plugins/zoom-plugin/skills/video-sdk/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+build-zoom-virtual-agent,desktop-app/plugins/zoom-plugin/skills/virtual-agent/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+business-pulse,desktop-app/plugins/small-business/skills/business-pulse/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+call-list,desktop-app/plugins/small-business/skills/call-list/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+call-prep,desktop-app/plugins/sales/skills/call-prep/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+call-summary,desktop-app/plugins/sales/skills/call-summary/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+campaign-plan,desktop-app/plugins/marketing/skills/campaign-plan/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+canary,skills/canary/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+canary,skills/gstack/.agents/skills/gstack-canary/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+canary,skills/gstack/.cursor/skills/gstack-canary/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+canary,skills/gstack/.factory/skills/gstack-canary/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+canary,skills/gstack/.gbrain/skills/gstack-canary/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+canary,skills/gstack/.hermes/skills/gstack-canary/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+canary,skills/gstack/.kiro/skills/gstack-canary/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+canary,skills/gstack/.openclaw/skills/gstack-canary/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+canary,skills/gstack/.opencode/skills/gstack-canary/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+canary,skills/gstack/.slate/skills/gstack-canary/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+canva-creator,desktop-app/plugins/small-business/skills/canva-creator/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+canvas-design,desktop-app/skills/canvas-design/SKILL.md,anthropics/skills,Apache-2.0,"Copyright 2026 Anthropic, PBC.",edited version of the upstream file,anthropics-skills.txt anthropics-skills.THIRD_PARTY_NOTICES.md
+canvas-design,skills/canvas-design/SKILL.md,anthropics/skills,Apache-2.0,"Copyright 2026 Anthropic, PBC.",exact file in upstream repo,anthropics-skills.txt anthropics-skills.THIRD_PARTY_NOTICES.md
+capacity-plan,desktop-app/plugins/operations/skills/capacity-plan/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+careful,skills/careful/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+careful,skills/gstack/.agents/skills/gstack-careful/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+careful,skills/gstack/.factory/skills/gstack-careful/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+careful,skills/gstack/.gbrain/skills/gstack-careful/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+careful,skills/gstack/.openclaw/skills/gstack-careful/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+cash-flow-snapshot,desktop-app/plugins/small-business/skills/cash-flow-snapshot/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+caveman,skills/caveman/SKILL.md,JuliusBrussee/caveman,MIT (the version used here; later versions are Apache-2.0),Copyright (c) 2026 Julius Brussee,exact file in upstream history,JuliusBrussee-caveman.txt
+change-request,desktop-app/plugins/operations/skills/change-request/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+choose-zoom-approach,desktop-app/plugins/zoom-plugin/skills/choose-zoom-approach/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",exact file in upstream repo,zoom-zoom-plugin.txt
+churn-prevention,skills/churn-prevention/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+claude,skills/gstack/.agents/skills/gstack-claude/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+claude,skills/gstack/.cursor/skills/gstack-claude/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+claude,skills/gstack/.factory/skills/gstack-claude/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+claude,skills/gstack/.gbrain/skills/gstack-claude/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+claude,skills/gstack/.hermes/skills/gstack-claude/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+claude,skills/gstack/.kiro/skills/gstack-claude/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+claude,skills/gstack/.openclaw/skills/gstack-claude/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+claude,skills/gstack/.opencode/skills/gstack-claude/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+claude,skills/gstack/.slate/skills/gstack-claude/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+claude-api,skills/claude-api/SKILL.md,anthropics/skills,Apache-2.0,"Copyright 2026 Anthropic, PBC.",exact file in upstream repo,anthropics-skills.txt anthropics-skills.THIRD_PARTY_NOTICES.md
+close-management,desktop-app/plugins/finance/skills/close-management/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+close-month,desktop-app/plugins/small-business/skills/close-month/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+close-plan,desktop-app/plugins/sales/skills/close-plan/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+co-marketing,skills/co-marketing/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+code-review,desktop-app/plugins/engineering/skills/code-review/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+codex,skills/codex/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+codex-cli-runtime,skills/codex-cli-runtime/SKILL.md,openai/codex-plugin-cc,Apache-2.0,Copyright 2026 OpenAI,exact file in upstream repo,openai-codex-plugin-cc.txt openai-codex-plugin-cc.NOTICE.txt
+codex-result-handling,skills/codex-result-handling/SKILL.md,openai/codex-plugin-cc,Apache-2.0,Copyright 2026 OpenAI,exact file in upstream repo,openai-codex-plugin-cc.txt openai-codex-plugin-cc.NOTICE.txt
+cold-email,skills/cold-email/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+community-marketing,skills/community-marketing/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+comp-analysis,desktop-app/plugins/human-resources/skills/comp-analysis/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+competitive-brief,desktop-app/plugins/marketing/skills/competitive-brief/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+competitive-brief,desktop-app/plugins/product-management/skills/competitive-brief/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+competitive-intelligence,desktop-app/plugins/sales/skills/competitive-intelligence/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+competitor-profiling,skills/competitor-profiling/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+competitors,skills/competitors/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+compliance,desktop-app/plugins/claude-for-financial-advisors/skills/compliance/SKILL.md,anthropics/claude-for-financial-advisors,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-claude-for-financial-advisors.txt
+compliance-check,desktop-app/plugins/legal/skills/compliance-check/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+compliance-tracking,desktop-app/plugins/operations/skills/compliance-tracking/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+computer-health-check,desktop-app/plugins/desktop-commander/skills/computer-health-check/SKILL.md,wonderwhy-er/DesktopCommanderMCP,MIT,Copyright (c) 2024-2025 Eduard Ruzga and Desktop Commander Contributors,edited version of the upstream file,wonderwhy-er-DesktopCommanderMCP.txt
+contact-center-android,desktop-app/plugins/zoom-plugin/skills/contact-center/android/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+contact-center-ios,desktop-app/plugins/zoom-plugin/skills/contact-center/ios/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+contact-center-web,desktop-app/plugins/zoom-plugin/skills/contact-center/web/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+content-creation,desktop-app/plugins/marketing/skills/content-creation/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+content-matrix,skills/content-matrix/SKILL.md,charlie947/social-media-skills,MIT,Copyright (c) 2026 Charlie Hills,exact file in upstream history,charlie947-social-media-skills.txt
+content-strategy,desktop-app/plugins/small-business/skills/content-strategy/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+content-strategy,skills/content-strategy/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+context-restore,skills/context-restore/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+context-restore,skills/gstack/.agents/skills/gstack-context-restore/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+context-restore,skills/gstack/.cursor/skills/gstack-context-restore/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+context-restore,skills/gstack/.factory/skills/gstack-context-restore/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+context-restore,skills/gstack/.gbrain/skills/gstack-context-restore/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+context-restore,skills/gstack/.hermes/skills/gstack-context-restore/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+context-restore,skills/gstack/.kiro/skills/gstack-context-restore/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+context-restore,skills/gstack/.openclaw/skills/gstack-context-restore/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+context-restore,skills/gstack/.opencode/skills/gstack-context-restore/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+context-restore,skills/gstack/.slate/skills/gstack-context-restore/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+context-save,skills/context-save/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+context-save,skills/gstack/.agents/skills/gstack-context-save/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+context-save,skills/gstack/.cursor/skills/gstack-context-save/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+context-save,skills/gstack/.factory/skills/gstack-context-save/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+context-save,skills/gstack/.gbrain/skills/gstack-context-save/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+context-save,skills/gstack/.hermes/skills/gstack-context-save/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+context-save,skills/gstack/.kiro/skills/gstack-context-save/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+context-save,skills/gstack/.openclaw/skills/gstack-context-save/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+context-save,skills/gstack/.opencode/skills/gstack-context-save/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+context-save,skills/gstack/.slate/skills/gstack-context-save/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+contract-review,desktop-app/plugins/small-business/skills/contract-review/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+copy-editing,skills/copy-editing/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+copywriting,skills/copywriting/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+cowork-plugin-customizer,desktop-app/plugins/cowork-plugin-management/skills/cowork-plugin-customizer/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+create-an-asset,desktop-app/plugins/sales/skills/create-an-asset/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+create-cowork-plugin,desktop-app/plugins/cowork-plugin-management/skills/create-cowork-plugin/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+create-viz,desktop-app/plugins/data/skills/create-viz/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+crm-autopilot,desktop-app/plugins/small-business/skills/crm-autopilot/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+crm-hygiene-check,desktop-app/plugins/sales/skills/crm-hygiene-check/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+cro,skills/cro/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+cso,skills/cso/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+cso,skills/gstack/.agents/skills/gstack-cso/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+cso,skills/gstack/.cursor/skills/gstack-cso/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+cso,skills/gstack/.factory/skills/gstack-cso/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+cso,skills/gstack/.gbrain/skills/gstack-cso/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+cso,skills/gstack/.hermes/skills/gstack-cso/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+cso,skills/gstack/.kiro/skills/gstack-cso/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+cso,skills/gstack/.openclaw/skills/gstack-cso/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+cso,skills/gstack/.opencode/skills/gstack-cso/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+cso,skills/gstack/.slate/skills/gstack-cso/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+customer-escalation,desktop-app/plugins/customer-support/skills/customer-escalation/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+customer-health,desktop-app/plugins/sales/skills/customer-health/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+customer-research,desktop-app/plugins/customer-support/skills/customer-research/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+customer-research,skills/customer-research/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+customer-voice,desktop-app/plugins/sales/skills/customer-voice/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+daily-briefing,desktop-app/plugins/sales/skills/daily-briefing/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+data-context-extractor,desktop-app/plugins/data/skills/data-context-extractor/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+data-visualization,desktop-app/plugins/data/skills/data-visualization/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+deal-advance-gap,desktop-app/plugins/sales/skills/deal-advance-gap/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+deal-review,desktop-app/plugins/sales/skills/deal-review/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+deal-signals,desktop-app/plugins/sales/skills/deal-signals/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+deal-slip-scenario,desktop-app/plugins/sales/skills/deal-slip-scenario/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+debug,desktop-app/plugins/engineering/skills/debug/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+debug-zoom,desktop-app/plugins/zoom-plugin/skills/debug-zoom/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",exact file in upstream repo,zoom-zoom-plugin.txt
+debug-zoom-integration,desktop-app/plugins/zoom-plugin/skills/debug-zoom-integration/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",exact file in upstream repo,zoom-zoom-plugin.txt
+deploy-checklist,desktop-app/plugins/engineering/skills/deploy-checklist/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+design,skills/design/SKILL.md,nextlevelbuilder/ui-ux-pro-max-skill,MIT (ui-styling folder: Apache-2.0),Copyright (c) 2024 Next Level Builder,exact file in upstream repo,nextlevelbuilder-ui-ux-pro-max-skill.txt nextlevelbuilder-ui-ux-pro-max-skill.ui-styling.txt
+design-consultation,skills/design-consultation/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+design-consultation,skills/gstack/.agents/skills/gstack-design-consultation/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-consultation,skills/gstack/.cursor/skills/gstack-design-consultation/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-consultation,skills/gstack/.factory/skills/gstack-design-consultation/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-consultation,skills/gstack/.gbrain/skills/gstack-design-consultation/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-consultation,skills/gstack/.hermes/skills/gstack-design-consultation/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-consultation,skills/gstack/.kiro/skills/gstack-design-consultation/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-consultation,skills/gstack/.openclaw/skills/gstack-design-consultation/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-consultation,skills/gstack/.opencode/skills/gstack-design-consultation/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-consultation,skills/gstack/.slate/skills/gstack-design-consultation/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-critique,desktop-app/plugins/design/skills/design-critique/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+design-handoff,desktop-app/plugins/design/skills/design-handoff/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+design-html,skills/design-html/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+design-html,skills/gstack/.agents/skills/gstack-design-html/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-html,skills/gstack/.cursor/skills/gstack-design-html/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-html,skills/gstack/.factory/skills/gstack-design-html/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-html,skills/gstack/.gbrain/skills/gstack-design-html/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-html,skills/gstack/.hermes/skills/gstack-design-html/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-html,skills/gstack/.kiro/skills/gstack-design-html/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-html,skills/gstack/.openclaw/skills/gstack-design-html/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-html,skills/gstack/.opencode/skills/gstack-design-html/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-html,skills/gstack/.slate/skills/gstack-design-html/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-mcp-workflow,desktop-app/plugins/zoom-plugin/skills/design-mcp-workflow/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",exact file in upstream repo,zoom-zoom-plugin.txt
+design-review,skills/design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+design-review,skills/gstack/.agents/skills/gstack-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-review,skills/gstack/.cursor/skills/gstack-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-review,skills/gstack/.factory/skills/gstack-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-review,skills/gstack/.gbrain/skills/gstack-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-review,skills/gstack/.hermes/skills/gstack-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-review,skills/gstack/.kiro/skills/gstack-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-review,skills/gstack/.openclaw/skills/gstack-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-review,skills/gstack/.opencode/skills/gstack-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-review,skills/gstack/.slate/skills/gstack-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-shotgun,skills/design-shotgun/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+design-shotgun,skills/gstack/.agents/skills/gstack-design-shotgun/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-shotgun,skills/gstack/.cursor/skills/gstack-design-shotgun/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-shotgun,skills/gstack/.factory/skills/gstack-design-shotgun/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-shotgun,skills/gstack/.gbrain/skills/gstack-design-shotgun/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-shotgun,skills/gstack/.hermes/skills/gstack-design-shotgun/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-shotgun,skills/gstack/.kiro/skills/gstack-design-shotgun/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-shotgun,skills/gstack/.openclaw/skills/gstack-design-shotgun/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-shotgun,skills/gstack/.opencode/skills/gstack-design-shotgun/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-shotgun,skills/gstack/.slate/skills/gstack-design-shotgun/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+design-system,desktop-app/plugins/design/skills/design-system/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+design-system,skills/design-system/SKILL.md,nextlevelbuilder/ui-ux-pro-max-skill,MIT (ui-styling folder: Apache-2.0),Copyright (c) 2024 Next Level Builder,exact file in upstream repo,nextlevelbuilder-ui-ux-pro-max-skill.txt nextlevelbuilder-ui-ux-pro-max-skill.ui-styling.txt
+design-taste-frontend,desktop-app/skills/design-taste-frontend/SKILL.md,Leonxlnx/taste-skill,MIT,Copyright (c) 2026 Leonxlnx,same body as the upstream file,Leonxlnx-taste-skill.txt
+design-taste-frontend,skills/taste-skill/SKILL.md,Leonxlnx/taste-skill,MIT,Copyright (c) 2026 Leonxlnx,exact file in upstream repo,Leonxlnx-taste-skill.txt
+design-taste-frontend-v1,skills/taste-skill-v1/SKILL.md,Leonxlnx/taste-skill,MIT,Copyright (c) 2026 Leonxlnx,exact file in upstream repo,Leonxlnx-taste-skill.txt
+desktop-commander-overview,desktop-app/plugins/desktop-commander/skills/desktop-commander-overview/SKILL.md,wonderwhy-er/DesktopCommanderMCP,MIT,Copyright (c) 2024-2025 Eduard Ruzga and Desktop Commander Contributors,edited version of the upstream file,wonderwhy-er-DesktopCommanderMCP.txt
+devex-review,skills/devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+devex-review,skills/gstack/.agents/skills/gstack-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+devex-review,skills/gstack/.cursor/skills/gstack-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+devex-review,skills/gstack/.factory/skills/gstack-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+devex-review,skills/gstack/.gbrain/skills/gstack-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+devex-review,skills/gstack/.hermes/skills/gstack-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+devex-review,skills/gstack/.kiro/skills/gstack-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+devex-review,skills/gstack/.openclaw/skills/gstack-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+devex-review,skills/gstack/.opencode/skills/gstack-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+devex-review,skills/gstack/.slate/skills/gstack-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+diagram,skills/diagram/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+diagram,skills/gstack/.agents/skills/gstack-diagram/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+diagram,skills/gstack/.cursor/skills/gstack-diagram/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+diagram,skills/gstack/.factory/skills/gstack-diagram/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+diagram,skills/gstack/.gbrain/skills/gstack-diagram/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+diagram,skills/gstack/.hermes/skills/gstack-diagram/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+diagram,skills/gstack/.kiro/skills/gstack-diagram/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+diagram,skills/gstack/.openclaw/skills/gstack-diagram/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+diagram,skills/gstack/.opencode/skills/gstack-diagram/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+diagram,skills/gstack/.slate/skills/gstack-diagram/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+digest,desktop-app/plugins/enterprise-search/skills/digest/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+directory-submissions,skills/directory-submissions/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+discover-brand,desktop-app/plugins/brand-voice/skills/discover-brand/SKILL.md,anthropics/knowledge-work-plugins partner-built/brand-voice,MIT,Copyright (c) 2025 Tribe AI,edited version of the upstream file,anthropics-knowledge-work-plugins.brand-voice.txt
+dispatching-parallel-agents,skills/dispatching-parallel-agents/SKILL.md,obra/superpowers,MIT,Copyright (c) 2025 Jesse Vincent,exact file in upstream repo,obra-superpowers.txt
+document-release,skills/document-release/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+document-release,skills/gstack/.agents/skills/gstack-document-release/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+document-release,skills/gstack/.cursor/skills/gstack-document-release/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+document-release,skills/gstack/.factory/skills/gstack-document-release/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+document-release,skills/gstack/.gbrain/skills/gstack-document-release/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+document-release,skills/gstack/.hermes/skills/gstack-document-release/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+document-release,skills/gstack/.kiro/skills/gstack-document-release/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+document-release,skills/gstack/.openclaw/skills/gstack-document-release/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+document-release,skills/gstack/.opencode/skills/gstack-document-release/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+document-release,skills/gstack/.slate/skills/gstack-document-release/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+documentation,desktop-app/plugins/engineering/skills/documentation/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+draft-content,desktop-app/plugins/marketing/skills/draft-content/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+draft-offer,desktop-app/plugins/human-resources/skills/draft-offer/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+draft-outreach,desktop-app/plugins/sales/skills/draft-outreach/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+draft-response,desktop-app/plugins/customer-support/skills/draft-response/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+email-sequence,desktop-app/plugins/marketing/skills/email-sequence/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+emails,skills/emails/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+embedded-captions,skills/embedded-captions/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+emil-design-eng,skills/emil-design-eng/SKILL.md,emilkowalski/skills,MIT,Copyright (c) 2026 Emil Kowalski,exact file in upstream repo,emilkowalski-skills.txt
+end-of-day,desktop-app/plugins/sales/skills/end-of-day/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+estate-and-tax-brief,desktop-app/plugins/claude-for-financial-advisors/skills/estate-and-tax-brief/SKILL.md,anthropics/claude-for-financial-advisors,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-claude-for-financial-advisors.txt
+executing-plans,skills/executing-plans/SKILL.md,obra/superpowers,MIT,Copyright (c) 2025 Jesse Vincent,exact file in upstream repo,obra-superpowers.txt
+expansion-whitespace,desktop-app/plugins/sales/skills/expansion-whitespace/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+explore-data,desktop-app/plugins/data/skills/explore-data/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+faceless-explainer,skills/faceless-explainer/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+figma,skills/figma/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+finance-command-centre,skills/finance-command-centre/afcc/SKILL.md,QAF Lab India,repository licence,QAF Lab India,exact file in qaflabindia/acc-skills,
+financial-statements,desktop-app/plugins/finance/skills/financial-statements/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+find-animation-opportunities,skills/find-animation-opportunities/SKILL.md,emilkowalski/skills,MIT,Copyright (c) 2026 Emil Kowalski,exact file in upstream repo,emilkowalski-skills.txt
+find-skills,skills/find-skills/SKILL.md,vercel-labs/skills,MIT,"Copyright (c) 2026 Vercel, Inc.",exact file in upstream repo,vercel-labs-skills.txt vercel-labs-skills.ThirdPartyNoticeText.txt
+finishing-a-development-branch,skills/finishing-a-development-branch/SKILL.md,obra/superpowers,MIT,Copyright (c) 2025 Jesse Vincent,exact file in upstream repo,obra-superpowers.txt
+forecast,desktop-app/plugins/sales/skills/forecast/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+free-tools,skills/free-tools/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+freeze,skills/freeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+freeze,skills/gstack/.agents/skills/gstack-freeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+freeze,skills/gstack/.cursor/skills/gstack-freeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+freeze,skills/gstack/.factory/skills/gstack-freeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+freeze,skills/gstack/.gbrain/skills/gstack-freeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+freeze,skills/gstack/.hermes/skills/gstack-freeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+freeze,skills/gstack/.kiro/skills/gstack-freeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+freeze,skills/gstack/.openclaw/skills/gstack-freeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+freeze,skills/gstack/.opencode/skills/gstack-freeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+freeze,skills/gstack/.slate/skills/gstack-freeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+frontend-design,skills/frontend-design/SKILL.md,anthropics/skills,Apache-2.0,"Copyright 2026 Anthropic, PBC.",exact file in upstream repo,anthropics-skills.txt anthropics-skills.THIRD_PARTY_NOTICES.md
+full-output-enforcement,skills/output-skill/SKILL.md,Leonxlnx/taste-skill,MIT,Copyright (c) 2026 Leonxlnx,exact file in upstream repo,Leonxlnx-taste-skill.txt
+gemini-carousel,skills/gemini-carousel/SKILL.md,charlie947/social-media-skills,MIT,Copyright (c) 2026 Charlie Hills,exact file in upstream history,charlie947-social-media-skills.txt
+gemini-infographic,skills/gemini-infographic/SKILL.md,charlie947/social-media-skills,MIT,Copyright (c) 2026 Charlie Hills,exact file in upstream history,charlie947-social-media-skills.txt
+general-video,skills/general-video/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+godaddy-nodejs-hosting,skills/godaddy-nodejs-hosting/SKILL.md,godaddy/nodejs-hosting-agent-skill,MIT,"Copyright (c) 2026 GoDaddy Operating Company, LLC.",edited or older version; the file names this repo,godaddy-nodejs-hosting-agent-skill.txt
+governance-command-centre,skills/governance-command-centre/agcc/SKILL.md,QAF Lab India,repository licence,QAF Lab India,exact file in qaflabindia/acc-skills,
+gpt-5-4-prompting,skills/gpt-5-4-prompting/SKILL.md,openai/codex-plugin-cc,Apache-2.0,Copyright 2026 OpenAI,exact file in upstream repo,openai-codex-plugin-cc.txt openai-codex-plugin-cc.NOTICE.txt
+gpt-taste,skills/gpt-tasteskill/SKILL.md,Leonxlnx/taste-skill,MIT,Copyright (c) 2026 Leonxlnx,exact file in upstream repo,Leonxlnx-taste-skill.txt
+grant-rfp-writer,desktop-app/plugins/small-business/skills/grant-rfp-writer/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+graphic-designer,skills/graphic-designer/SKILL.md,charlie947/social-media-skills,MIT,Copyright (c) 2026 Charlie Hills,exact file in upstream history,charlie947-social-media-skills.txt
+graphify,skills/graphify/SKILL.md,Graphify-Labs/graphify,"Apache-2.0, earlier parts MIT",Copyright 2026 Safi Shamsi and the Graphify contributors.,exact file in upstream repo,Graphify-Labs-graphify.txt Graphify-Labs-graphify.LICENSE-MIT.txt Graphify-Labs-graphify.NOTICE.txt
+grow-pipeline,desktop-app/plugins/small-business/skills/grow-pipeline/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+growth-pulse,desktop-app/plugins/small-business/skills/growth-pulse/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+gsap-core,skills/gsap-core/SKILL.md,greensock/gsap-skills,MIT,Copyright (c) 2026 GreenSock,exact file in upstream repo,greensock-gsap-skills.txt
+gsap-frameworks,skills/gsap-frameworks/SKILL.md,greensock/gsap-skills,MIT,Copyright (c) 2026 GreenSock,exact file in upstream repo,greensock-gsap-skills.txt
+gsap-performance,skills/gsap-performance/SKILL.md,greensock/gsap-skills,MIT,Copyright (c) 2026 GreenSock,exact file in upstream repo,greensock-gsap-skills.txt
+gsap-plugins,skills/gsap-plugins/SKILL.md,greensock/gsap-skills,MIT,Copyright (c) 2026 GreenSock,exact file in upstream repo,greensock-gsap-skills.txt
+gsap-react,skills/gsap-react/SKILL.md,greensock/gsap-skills,MIT,Copyright (c) 2026 GreenSock,exact file in upstream repo,greensock-gsap-skills.txt
+gsap-scrolltrigger,skills/gsap-scrolltrigger/SKILL.md,greensock/gsap-skills,MIT,Copyright (c) 2026 GreenSock,exact file in upstream repo,greensock-gsap-skills.txt
+gsap-timeline,skills/gsap-timeline/SKILL.md,greensock/gsap-skills,MIT,Copyright (c) 2026 GreenSock,exact file in upstream repo,greensock-gsap-skills.txt
+gsap-utils,skills/gsap-utils/SKILL.md,greensock/gsap-skills,MIT,Copyright (c) 2026 GreenSock,exact file in upstream repo,greensock-gsap-skills.txt
+gstack,skills/_gstack-command/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+gstack,skills/gstack/.agents/skills/gstack/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+gstack,skills/gstack/.cursor/skills/gstack/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+gstack,skills/gstack/.factory/skills/gstack/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+gstack,skills/gstack/.gbrain/skills/gstack/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+gstack,skills/gstack/.hermes/skills/gstack/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+gstack,skills/gstack/.kiro/skills/gstack/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+gstack,skills/gstack/.openclaw/skills/gstack/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+gstack,skills/gstack/.opencode/skills/gstack/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+gstack,skills/gstack/.slate/skills/gstack/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+gstack-openclaw-ceo-review,skills/gstack/openclaw/skills/gstack-openclaw-ceo-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+gstack-openclaw-investigate,skills/gstack/openclaw/skills/gstack-openclaw-investigate/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+gstack-openclaw-office-hours,skills/gstack/openclaw/skills/gstack-openclaw-office-hours/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+gstack-openclaw-retro,skills/gstack/openclaw/skills/gstack-openclaw-retro/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+gstack-upgrade,skills/gstack/.agents/skills/gstack-upgrade/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+gstack-upgrade,skills/gstack/.cursor/skills/gstack-upgrade/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+gstack-upgrade,skills/gstack/.factory/skills/gstack-upgrade/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+gstack-upgrade,skills/gstack/.gbrain/skills/gstack-upgrade/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+gstack-upgrade,skills/gstack/.hermes/skills/gstack-upgrade/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+gstack-upgrade,skills/gstack/.kiro/skills/gstack-upgrade/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+gstack-upgrade,skills/gstack/.openclaw/skills/gstack-upgrade/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+gstack-upgrade,skills/gstack/.opencode/skills/gstack-upgrade/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+gstack-upgrade,skills/gstack/.slate/skills/gstack-upgrade/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+gstack-upgrade,skills/gstack/gstack-upgrade/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+guard,skills/gstack/.agents/skills/gstack-guard/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+guard,skills/gstack/.cursor/skills/gstack-guard/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+guard,skills/gstack/.factory/skills/gstack-guard/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+guard,skills/gstack/.gbrain/skills/gstack-guard/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+guard,skills/gstack/.hermes/skills/gstack-guard/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+guard,skills/gstack/.kiro/skills/gstack-guard/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+guard,skills/gstack/.openclaw/skills/gstack-guard/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+guard,skills/gstack/.opencode/skills/gstack-guard/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+guard,skills/gstack/.slate/skills/gstack-guard/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+guard,skills/gstack/guard/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+guideline-generation,desktop-app/plugins/brand-voice/skills/guideline-generation/SKILL.md,anthropics/knowledge-work-plugins partner-built/brand-voice,MIT,Copyright (c) 2025 Tribe AI,edited version of the upstream file,anthropics-knowledge-work-plugins.brand-voice.txt
+hackernews-frontpage,skills/gstack/browser-skills/hackernews-frontpage/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+handle-objection,desktop-app/plugins/sales/skills/handle-objection/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+health,skills/gstack/.agents/skills/gstack-health/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+health,skills/gstack/.cursor/skills/gstack-health/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+health,skills/gstack/.factory/skills/gstack-health/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+health,skills/gstack/.gbrain/skills/gstack-health/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+health,skills/gstack/.hermes/skills/gstack-health/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+health,skills/gstack/.kiro/skills/gstack-health/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+health,skills/gstack/.openclaw/skills/gstack-health/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+health,skills/gstack/.opencode/skills/gstack-health/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+health,skills/gstack/.slate/skills/gstack-health/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+health,skills/gstack/health/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+high-end-visual-design,skills/soft-skill/SKILL.md,Leonxlnx/taste-skill,MIT,Copyright (c) 2026 Leonxlnx,exact file in upstream repo,Leonxlnx-taste-skill.txt
+hiring-screener,desktop-app/plugins/small-business/skills/hiring-screener/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+hook-generator,skills/hook-generator/SKILL.md,charlie947/social-media-skills,MIT,Copyright (c) 2026 Charlie Hills,exact file in upstream history,charlie947-social-media-skills.txt
+hr-command-centre,skills/hr-command-centre/hrcc/SKILL.md,QAF Lab India,repository licence,QAF Lab India,exact file in qaflabindia/acc-skills,
+humanizer,skills/humanizer/SKILL.md,blader/humanizer,MIT,Copyright (c) 2025 Siqi Chen,exact file in upstream repo,blader-humanizer.txt
+hyperframes,skills/hyperframes/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+hyperframes-animation,skills/hyperframes-animation/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+hyperframes-cli,skills/hyperframes-cli/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+hyperframes-core,skills/hyperframes-core/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+hyperframes-creative,skills/hyperframes-creative/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+hyperframes-keyframes,skills/hyperframes-keyframes/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+hyperframes-registry,skills/hyperframes-registry/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+i-have-adhd,skills/i-have-adhd/SKILL.md,ayghri/i-have-adhd,MIT,Copyright (c) 2026 Ayoub Ghriss,exact file in upstream repo,ayghri-i-have-adhd.txt
+image,skills/image/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+image-to-code,skills/image-to-code-skill/SKILL.md,Leonxlnx/taste-skill,MIT,Copyright (c) 2026 Leonxlnx,exact file in upstream repo,Leonxlnx-taste-skill.txt
+imagegen-frontend-mobile,skills/imagegen-frontend-mobile/SKILL.md,Leonxlnx/taste-skill,MIT,Copyright (c) 2026 Leonxlnx,exact file in upstream repo,Leonxlnx-taste-skill.txt
+imagegen-frontend-web,skills/imagegen-frontend-web/SKILL.md,Leonxlnx/taste-skill,MIT,Copyright (c) 2026 Leonxlnx,exact file in upstream repo,Leonxlnx-taste-skill.txt
+impeccable,skills/impeccable/SKILL.md,pbakaus/impeccable,Apache-2.0,Copyright 2025 Paul Bakaus,exact file in upstream repo,pbakaus-impeccable.txt pbakaus-impeccable.NOTICE.md
+improve-animations,skills/improve-animations/SKILL.md,emilkowalski/skills,MIT,Copyright (c) 2026 Emil Kowalski,exact file in upstream repo,emilkowalski-skills.txt
+inbox-manager,desktop-app/plugins/small-business/skills/inbox-manager/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+inbox-sweep,desktop-app/plugins/sales/skills/inbox-sweep/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+incident-response,desktop-app/plugins/engineering/skills/incident-response/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+industrial-brutalist-ui,skills/brutalist-skill/SKILL.md,Leonxlnx/taste-skill,MIT,Copyright (c) 2026 Leonxlnx,exact file in upstream repo,Leonxlnx-taste-skill.txt
+influencer-marketing,skills/influencer-marketing/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+instrument-data-to-allotrope,desktop-app/plugins/bio-research/skills/instrument-data-to-allotrope/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+internal-comms,desktop-app/skills/internal-comms/SKILL.md,anthropics/skills,Apache-2.0,"Copyright 2026 Anthropic, PBC.",exact file in upstream repo,anthropics-skills.txt anthropics-skills.THIRD_PARTY_NOTICES.md
+interview-prep,desktop-app/plugins/human-resources/skills/interview-prep/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+inventory-planner,desktop-app/plugins/small-business/skills/inventory-planner/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+investigate,skills/gstack/.agents/skills/gstack-investigate/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+investigate,skills/gstack/.cursor/skills/gstack-investigate/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+investigate,skills/gstack/.factory/skills/gstack-investigate/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+investigate,skills/gstack/.gbrain/skills/gstack-investigate/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+investigate,skills/gstack/.hermes/skills/gstack-investigate/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+investigate,skills/gstack/.kiro/skills/gstack-investigate/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+investigate,skills/gstack/.openclaw/skills/gstack-investigate/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+investigate,skills/gstack/.opencode/skills/gstack-investigate/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+investigate,skills/gstack/.slate/skills/gstack-investigate/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+investigate,skills/gstack/investigate/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+invoice-chase,desktop-app/plugins/small-business/skills/invoice-chase/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+ios-clean,skills/gstack/.agents/skills/gstack-ios-clean/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-clean,skills/gstack/.cursor/skills/gstack-ios-clean/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-clean,skills/gstack/.factory/skills/gstack-ios-clean/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-clean,skills/gstack/.gbrain/skills/gstack-ios-clean/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-clean,skills/gstack/.hermes/skills/gstack-ios-clean/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-clean,skills/gstack/.kiro/skills/gstack-ios-clean/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-clean,skills/gstack/.openclaw/skills/gstack-ios-clean/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-clean,skills/gstack/.opencode/skills/gstack-ios-clean/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-clean,skills/gstack/.slate/skills/gstack-ios-clean/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-clean,skills/gstack/ios-clean/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+ios-design-review,skills/gstack/.agents/skills/gstack-ios-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-design-review,skills/gstack/.cursor/skills/gstack-ios-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-design-review,skills/gstack/.factory/skills/gstack-ios-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-design-review,skills/gstack/.gbrain/skills/gstack-ios-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-design-review,skills/gstack/.hermes/skills/gstack-ios-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-design-review,skills/gstack/.kiro/skills/gstack-ios-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-design-review,skills/gstack/.openclaw/skills/gstack-ios-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-design-review,skills/gstack/.opencode/skills/gstack-ios-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-design-review,skills/gstack/.slate/skills/gstack-ios-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-design-review,skills/gstack/ios-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+ios-fix,skills/gstack/.agents/skills/gstack-ios-fix/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-fix,skills/gstack/.cursor/skills/gstack-ios-fix/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-fix,skills/gstack/.factory/skills/gstack-ios-fix/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-fix,skills/gstack/.gbrain/skills/gstack-ios-fix/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-fix,skills/gstack/.hermes/skills/gstack-ios-fix/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-fix,skills/gstack/.kiro/skills/gstack-ios-fix/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-fix,skills/gstack/.openclaw/skills/gstack-ios-fix/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-fix,skills/gstack/.opencode/skills/gstack-ios-fix/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-fix,skills/gstack/.slate/skills/gstack-ios-fix/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-fix,skills/gstack/ios-fix/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+ios-qa,skills/gstack/.agents/skills/gstack-ios-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-qa,skills/gstack/.cursor/skills/gstack-ios-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-qa,skills/gstack/.factory/skills/gstack-ios-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-qa,skills/gstack/.gbrain/skills/gstack-ios-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-qa,skills/gstack/.hermes/skills/gstack-ios-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-qa,skills/gstack/.kiro/skills/gstack-ios-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-qa,skills/gstack/.openclaw/skills/gstack-ios-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-qa,skills/gstack/.opencode/skills/gstack-ios-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-qa,skills/gstack/.slate/skills/gstack-ios-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-qa,skills/gstack/ios-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+ios-sync,skills/gstack/.agents/skills/gstack-ios-sync/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-sync,skills/gstack/.cursor/skills/gstack-ios-sync/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-sync,skills/gstack/.factory/skills/gstack-ios-sync/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-sync,skills/gstack/.gbrain/skills/gstack-ios-sync/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-sync,skills/gstack/.hermes/skills/gstack-ios-sync/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-sync,skills/gstack/.kiro/skills/gstack-ios-sync/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-sync,skills/gstack/.openclaw/skills/gstack-ios-sync/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-sync,skills/gstack/.opencode/skills/gstack-ios-sync/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-sync,skills/gstack/.slate/skills/gstack-ios-sync/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ios-sync,skills/gstack/ios-sync/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+jev,desktop-app/plugins/claude-jev/skills/jev/SKILL.md,OpenJev (claude-jev plugin),MIT,Copyright (c) 2026 OpenJev Contributors,LICENSE in the installed plugin,OpenJev-claude-jev.txt
+job-post-builder,desktop-app/plugins/small-business/skills/job-post-builder/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+journal-entry,desktop-app/plugins/finance/skills/journal-entry/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+journal-entry-prep,desktop-app/plugins/finance/skills/journal-entry-prep/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+kb-article,desktop-app/plugins/customer-support/skills/kb-article/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+knowledge-base,desktop-app/plugins/desktop-commander/skills/knowledge-base/SKILL.md,wonderwhy-er/DesktopCommanderMCP,MIT,Copyright (c) 2024-2025 Eduard Ruzga and Desktop Commander Contributors,edited version of the upstream file,wonderwhy-er-DesktopCommanderMCP.txt
+knowledge-synthesis,desktop-app/plugins/enterprise-search/skills/knowledge-synthesis/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+land-and-deploy,skills/gstack/.agents/skills/gstack-land-and-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+land-and-deploy,skills/gstack/.cursor/skills/gstack-land-and-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+land-and-deploy,skills/gstack/.factory/skills/gstack-land-and-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+land-and-deploy,skills/gstack/.gbrain/skills/gstack-land-and-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+land-and-deploy,skills/gstack/.hermes/skills/gstack-land-and-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+land-and-deploy,skills/gstack/.kiro/skills/gstack-land-and-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+land-and-deploy,skills/gstack/.openclaw/skills/gstack-land-and-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+land-and-deploy,skills/gstack/.opencode/skills/gstack-land-and-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+land-and-deploy,skills/gstack/.slate/skills/gstack-land-and-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+land-and-deploy,skills/gstack/land-and-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+landing-report,skills/gstack/.agents/skills/gstack-landing-report/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+landing-report,skills/gstack/.cursor/skills/gstack-landing-report/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+landing-report,skills/gstack/.factory/skills/gstack-landing-report/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+landing-report,skills/gstack/.gbrain/skills/gstack-landing-report/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+landing-report,skills/gstack/.hermes/skills/gstack-landing-report/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+landing-report,skills/gstack/.kiro/skills/gstack-landing-report/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+landing-report,skills/gstack/.openclaw/skills/gstack-landing-report/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+landing-report,skills/gstack/.opencode/skills/gstack-landing-report/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+landing-report,skills/gstack/.slate/skills/gstack-landing-report/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+landing-report,skills/gstack/landing-report/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+last30days,skills/last30days/SKILL.md,mvanhorn/last30days-skill,MIT,Copyright (c) 2026 Matt Van Horn,exact file in upstream repo,mvanhorn-last30days-skill.txt
+launch,skills/launch/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+lead-finder,desktop-app/plugins/small-business/skills/lead-finder/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+lead-magnets,skills/lead-magnets/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+lead-triage,desktop-app/plugins/sales/skills/lead-triage/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+lead-triage,desktop-app/plugins/small-business/skills/lead-triage/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+learn,desktop-app/skills/learn/SKILL.md,anthropics/skills,Apache-2.0,"Copyright 2026 Anthropic, PBC.",LICENSE.txt (Apache-2.0) in the installed skill folder,anthropics-skills.txt anthropics-skills.THIRD_PARTY_NOTICES.md
+learn,skills/gstack/.agents/skills/gstack-learn/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+learn,skills/gstack/.cursor/skills/gstack-learn/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+learn,skills/gstack/.factory/skills/gstack-learn/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+learn,skills/gstack/.gbrain/skills/gstack-learn/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+learn,skills/gstack/.hermes/skills/gstack-learn/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+learn,skills/gstack/.kiro/skills/gstack-learn/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+learn,skills/gstack/.openclaw/skills/gstack-learn/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+learn,skills/gstack/.opencode/skills/gstack-learn/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+learn,skills/gstack/.slate/skills/gstack-learn/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+learn,skills/gstack/learn/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+legal-response,desktop-app/plugins/legal/skills/legal-response/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+legal-risk-assessment,desktop-app/plugins/legal/skills/legal-risk-assessment/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+log-activity,desktop-app/plugins/sales/skills/log-activity/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+make-pdf,skills/gstack/.agents/skills/gstack-make-pdf/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+make-pdf,skills/gstack/.cursor/skills/gstack-make-pdf/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+make-pdf,skills/gstack/.factory/skills/gstack-make-pdf/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+make-pdf,skills/gstack/.gbrain/skills/gstack-make-pdf/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+make-pdf,skills/gstack/.hermes/skills/gstack-make-pdf/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+make-pdf,skills/gstack/.kiro/skills/gstack-make-pdf/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+make-pdf,skills/gstack/.openclaw/skills/gstack-make-pdf/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+make-pdf,skills/gstack/.opencode/skills/gstack-make-pdf/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+make-pdf,skills/gstack/.slate/skills/gstack-make-pdf/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+make-pdf,skills/gstack/make-pdf/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+marketing-council,skills/marketing-council/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+marketing-ideas,skills/marketing-ideas/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+marketing-loops,skills/marketing-loops/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+marketing-monday,desktop-app/plugins/small-business/skills/marketing-monday/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+marketing-plan,skills/marketing-plan/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+marketing-psychology,skills/marketing-psychology/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+mcp-builder,desktop-app/skills/mcp-builder/SKILL.md,anthropics/skills,Apache-2.0,"Copyright 2026 Anthropic, PBC.",exact file in upstream repo,anthropics-skills.txt anthropics-skills.THIRD_PARTY_NOTICES.md
+media-use,skills/media-use/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+meeting-briefing,desktop-app/plugins/legal/skills/meeting-briefing/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+meeting-sdk-linux,desktop-app/plugins/zoom-plugin/skills/meeting-sdk/linux/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+memory-management,desktop-app/plugins/productivity/skills/memory-management/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+metrics-review,desktop-app/plugins/product-management/skills/metrics-review/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+minimalist-ui,skills/minimalist-skill/SKILL.md,Leonxlnx/taste-skill,MIT,Copyright (c) 2026 Leonxlnx,exact file in upstream repo,Leonxlnx-taste-skill.txt
+monday-brief,desktop-app/plugins/small-business/skills/monday-brief/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+month-end-prep,desktop-app/plugins/small-business/skills/month-end-prep/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+motion-graphics,skills/motion-graphics/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+music-to-video,skills/music-to-video/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+newsletter-voice,skills/newsletter-voice/SKILL.md,charlie947/social-media-skills,MIT,Copyright (c) 2026 Charlie Hills,exact file in upstream history,charlie947-social-media-skills.txt
+nextflow-development,desktop-app/plugins/bio-research/skills/nextflow-development/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+niche-research,skills/niche-research/SKILL.md,charlie947/social-media-skills,MIT,Copyright (c) 2026 Charlie Hills,exact file in upstream history,charlie947-social-media-skills.txt
+obsidian-vault,desktop-app/plugins/desktop-commander/skills/obsidian-vault/SKILL.md,wonderwhy-er/DesktopCommanderMCP,MIT,Copyright (c) 2024-2025 Eduard Ruzga and Desktop Commander Contributors,edited version of the upstream file,wonderwhy-er-DesktopCommanderMCP.txt
+offers,skills/offers/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+office-hours,skills/gstack/.agents/skills/gstack-office-hours/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+office-hours,skills/gstack/.cursor/skills/gstack-office-hours/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+office-hours,skills/gstack/.factory/skills/gstack-office-hours/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+office-hours,skills/gstack/.gbrain/skills/gstack-office-hours/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+office-hours,skills/gstack/.hermes/skills/gstack-office-hours/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+office-hours,skills/gstack/.kiro/skills/gstack-office-hours/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+office-hours,skills/gstack/.openclaw/skills/gstack-office-hours/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+office-hours,skills/gstack/.opencode/skills/gstack-office-hours/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+office-hours,skills/gstack/.slate/skills/gstack-office-hours/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+office-hours,skills/gstack/office-hours/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+onboarding,desktop-app/plugins/claude-for-financial-advisors/skills/onboarding/SKILL.md,anthropics/claude-for-financial-advisors,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-claude-for-financial-advisors.txt
+onboarding,desktop-app/plugins/human-resources/skills/onboarding/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+onboarding,skills/onboarding/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+open-gstack-browser,skills/connect-chrome/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+open-gstack-browser,skills/gstack/.agents/skills/gstack-open-gstack-browser/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+open-gstack-browser,skills/gstack/.cursor/skills/gstack-open-gstack-browser/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+open-gstack-browser,skills/gstack/.factory/skills/gstack-open-gstack-browser/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+open-gstack-browser,skills/gstack/.gbrain/skills/gstack-open-gstack-browser/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+open-gstack-browser,skills/gstack/.hermes/skills/gstack-open-gstack-browser/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+open-gstack-browser,skills/gstack/.kiro/skills/gstack-open-gstack-browser/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+open-gstack-browser,skills/gstack/.openclaw/skills/gstack-open-gstack-browser/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+open-gstack-browser,skills/gstack/.opencode/skills/gstack-open-gstack-browser/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+open-gstack-browser,skills/gstack/.slate/skills/gstack-open-gstack-browser/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+org-planning,desktop-app/plugins/human-resources/skills/org-planning/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+outreach-composer,desktop-app/plugins/small-business/skills/outreach-composer/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+pair-agent,skills/gstack/.agents/skills/gstack-pair-agent/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+pair-agent,skills/gstack/.cursor/skills/gstack-pair-agent/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+pair-agent,skills/gstack/.factory/skills/gstack-pair-agent/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+pair-agent,skills/gstack/.gbrain/skills/gstack-pair-agent/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+pair-agent,skills/gstack/.hermes/skills/gstack-pair-agent/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+pair-agent,skills/gstack/.kiro/skills/gstack-pair-agent/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+pair-agent,skills/gstack/.openclaw/skills/gstack-pair-agent/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+pair-agent,skills/gstack/.opencode/skills/gstack-pair-agent/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+pair-agent,skills/gstack/.slate/skills/gstack-pair-agent/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+pair-agent,skills/gstack/pair-agent/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+pay-the-bills,desktop-app/plugins/small-business/skills/pay-the-bills/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+payroll-prep,desktop-app/plugins/small-business/skills/payroll-prep/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+paywalls,skills/paywalls/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+people-report,desktop-app/plugins/human-resources/skills/people-report/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+performance-report,desktop-app/plugins/marketing/skills/performance-report/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+performance-review,desktop-app/plugins/human-resources/skills/performance-review/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+pick-ui-library,skills/pick-ui-library/SKILL.md,emilkowalski/skills,MIT,Copyright (c) 2026 Emil Kowalski,exact file in upstream repo,emilkowalski-skills.txt
+pinned-comment,skills/pinned-comment/SKILL.md,charlie947/social-media-skills,MIT,Copyright (c) 2026 Charlie Hills,exact file in upstream history,charlie947-social-media-skills.txt
+pipeline-review,desktop-app/plugins/sales/skills/pipeline-review/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+plan-ceo-review,skills/gstack/.agents/skills/gstack-plan-ceo-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-ceo-review,skills/gstack/.cursor/skills/gstack-plan-ceo-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-ceo-review,skills/gstack/.factory/skills/gstack-plan-ceo-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-ceo-review,skills/gstack/.gbrain/skills/gstack-plan-ceo-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-ceo-review,skills/gstack/.hermes/skills/gstack-plan-ceo-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-ceo-review,skills/gstack/.kiro/skills/gstack-plan-ceo-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-ceo-review,skills/gstack/.openclaw/skills/gstack-plan-ceo-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-ceo-review,skills/gstack/.opencode/skills/gstack-plan-ceo-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-ceo-review,skills/gstack/.slate/skills/gstack-plan-ceo-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-ceo-review,skills/gstack/plan-ceo-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+plan-design-review,skills/gstack/.agents/skills/gstack-plan-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-design-review,skills/gstack/.cursor/skills/gstack-plan-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-design-review,skills/gstack/.factory/skills/gstack-plan-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-design-review,skills/gstack/.gbrain/skills/gstack-plan-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-design-review,skills/gstack/.hermes/skills/gstack-plan-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-design-review,skills/gstack/.kiro/skills/gstack-plan-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-design-review,skills/gstack/.openclaw/skills/gstack-plan-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-design-review,skills/gstack/.opencode/skills/gstack-plan-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-design-review,skills/gstack/.slate/skills/gstack-plan-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-design-review,skills/gstack/plan-design-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+plan-devex-review,skills/gstack/.agents/skills/gstack-plan-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-devex-review,skills/gstack/.cursor/skills/gstack-plan-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-devex-review,skills/gstack/.factory/skills/gstack-plan-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-devex-review,skills/gstack/.gbrain/skills/gstack-plan-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-devex-review,skills/gstack/.hermes/skills/gstack-plan-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-devex-review,skills/gstack/.kiro/skills/gstack-plan-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-devex-review,skills/gstack/.openclaw/skills/gstack-plan-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-devex-review,skills/gstack/.opencode/skills/gstack-plan-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-devex-review,skills/gstack/.slate/skills/gstack-plan-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-devex-review,skills/gstack/plan-devex-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+plan-eng-review,skills/gstack/.agents/skills/gstack-plan-eng-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-eng-review,skills/gstack/.cursor/skills/gstack-plan-eng-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-eng-review,skills/gstack/.factory/skills/gstack-plan-eng-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-eng-review,skills/gstack/.gbrain/skills/gstack-plan-eng-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-eng-review,skills/gstack/.hermes/skills/gstack-plan-eng-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-eng-review,skills/gstack/.kiro/skills/gstack-plan-eng-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-eng-review,skills/gstack/.openclaw/skills/gstack-plan-eng-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-eng-review,skills/gstack/.opencode/skills/gstack-plan-eng-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-eng-review,skills/gstack/.slate/skills/gstack-plan-eng-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-eng-review,skills/gstack/plan-eng-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+plan-payroll,desktop-app/plugins/small-business/skills/plan-payroll/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+plan-tune,skills/gstack/.agents/skills/gstack-plan-tune/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-tune,skills/gstack/.cursor/skills/gstack-plan-tune/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-tune,skills/gstack/.factory/skills/gstack-plan-tune/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-tune,skills/gstack/.gbrain/skills/gstack-plan-tune/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-tune,skills/gstack/.hermes/skills/gstack-plan-tune/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-tune,skills/gstack/.kiro/skills/gstack-plan-tune/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-tune,skills/gstack/.openclaw/skills/gstack-plan-tune/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-tune,skills/gstack/.opencode/skills/gstack-plan-tune/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-tune,skills/gstack/.slate/skills/gstack-plan-tune/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+plan-tune,skills/gstack/plan-tune/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+plan-zoom-integration,desktop-app/plugins/zoom-plugin/skills/plan-zoom-integration/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",exact file in upstream repo,zoom-zoom-plugin.txt
+plan-zoom-product,desktop-app/plugins/zoom-plugin/skills/plan-zoom-product/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",exact file in upstream repo,zoom-zoom-plugin.txt
+policy-lookup,desktop-app/plugins/human-resources/skills/policy-lookup/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+ponytail,skills/ponytail/SKILL.md,DietrichGebert/ponytail,MIT,Copyright (c) 2026 DietrichGebert,exact file in upstream repo,DietrichGebert-ponytail.txt
+ponytail-audit,skills/ponytail-audit/SKILL.md,DietrichGebert/ponytail,MIT,Copyright (c) 2026 DietrichGebert,exact file in upstream repo,DietrichGebert-ponytail.txt
+ponytail-debt,skills/ponytail-debt/SKILL.md,DietrichGebert/ponytail,MIT,Copyright (c) 2026 DietrichGebert,exact file in upstream repo,DietrichGebert-ponytail.txt
+ponytail-gain,skills/ponytail-gain/SKILL.md,DietrichGebert/ponytail,MIT,Copyright (c) 2026 DietrichGebert,exact file in upstream repo,DietrichGebert-ponytail.txt
+ponytail-help,skills/ponytail-help/SKILL.md,DietrichGebert/ponytail,MIT,Copyright (c) 2026 DietrichGebert,exact file in upstream repo,DietrichGebert-ponytail.txt
+ponytail-review,skills/ponytail-review/SKILL.md,DietrichGebert/ponytail,MIT,Copyright (c) 2026 DietrichGebert,exact file in upstream repo,DietrichGebert-ponytail.txt
+popups,skills/popups/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+portfolio-rebalance-review,desktop-app/plugins/claude-for-financial-advisors/skills/portfolio-rebalance-review/SKILL.md,anthropics/claude-for-financial-advisors,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-claude-for-financial-advisors.txt
+post-formatter,skills/post-formatter/SKILL.md,charlie947/social-media-skills,MIT,Copyright (c) 2026 Charlie Hills,exact file in upstream history,charlie947-social-media-skills.txt
+post-meeting,desktop-app/plugins/claude-for-financial-advisors/skills/post-meeting/SKILL.md,anthropics/claude-for-financial-advisors,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-claude-for-financial-advisors.txt
+post-scorer,skills/post-scorer/SKILL.md,charlie947/social-media-skills,MIT,Copyright (c) 2026 Charlie Hills,exact file in upstream history,charlie947-social-media-skills.txt
+post-writer,skills/post-writer/SKILL.md,charlie947/social-media-skills,MIT,Copyright (c) 2026 Charlie Hills,exact file in upstream history,charlie947-social-media-skills.txt
+pr-to-video,skills/pr-to-video/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+pre-meeting,desktop-app/plugins/claude-for-financial-advisors/skills/pre-meeting/SKILL.md,anthropics/claude-for-financial-advisors,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-claude-for-financial-advisors.txt
+pricing,skills/pricing/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+probe-sdk,desktop-app/plugins/zoom-plugin/skills/probe-sdk/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+process-doc,desktop-app/plugins/operations/skills/process-doc/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+process-optimization,desktop-app/plugins/operations/skills/process-optimization/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+product-brainstorming,desktop-app/plugins/product-management/skills/product-brainstorming/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+product-launch-video,skills/product-launch-video/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+product-marketing,skills/product-marketing/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+profile-optimizer,skills/profile-optimizer/SKILL.md,charlie947/social-media-skills,MIT,Copyright (c) 2026 Charlie Hills,exact file in upstream history,charlie947-social-media-skills.txt
+programmatic-seo,skills/programmatic-seo/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+proposal-builder,desktop-app/plugins/small-business/skills/proposal-builder/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+prospect-intake,desktop-app/plugins/claude-for-financial-advisors/skills/prospect-intake/SKILL.md,anthropics/claude-for-financial-advisors,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-claude-for-financial-advisors.txt
+prospecting,skills/prospecting/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+prototype,skills/prototype/SKILL.md,emilkowalski/skills,MIT,Copyright (c) 2026 Emil Kowalski,exact file in upstream repo,emilkowalski-skills.txt
+public-relations,skills/public-relations/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+qa,skills/gstack/.agents/skills/gstack-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+qa,skills/gstack/.cursor/skills/gstack-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+qa,skills/gstack/.factory/skills/gstack-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+qa,skills/gstack/.gbrain/skills/gstack-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+qa,skills/gstack/.hermes/skills/gstack-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+qa,skills/gstack/.kiro/skills/gstack-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+qa,skills/gstack/.openclaw/skills/gstack-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+qa,skills/gstack/.opencode/skills/gstack-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+qa,skills/gstack/.slate/skills/gstack-qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+qa,skills/gstack/qa/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+qa-only,skills/gstack/.agents/skills/gstack-qa-only/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+qa-only,skills/gstack/.cursor/skills/gstack-qa-only/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+qa-only,skills/gstack/.factory/skills/gstack-qa-only/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+qa-only,skills/gstack/.gbrain/skills/gstack-qa-only/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+qa-only,skills/gstack/.hermes/skills/gstack-qa-only/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+qa-only,skills/gstack/.kiro/skills/gstack-qa-only/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+qa-only,skills/gstack/.openclaw/skills/gstack-qa-only/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+qa-only,skills/gstack/.opencode/skills/gstack-qa-only/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+qa-only,skills/gstack/.slate/skills/gstack-qa-only/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+qa-only,skills/gstack/qa-only/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+quote-post,skills/quote-post/SKILL.md,charlie947/social-media-skills,MIT,Copyright (c) 2026 Charlie Hills,exact file in upstream history,charlie947-social-media-skills.txt
+reactivate,desktop-app/plugins/small-business/skills/reactivate/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+receiving-code-review,skills/receiving-code-review/SKILL.md,obra/superpowers,MIT,Copyright (c) 2025 Jesse Vincent,exact file in upstream repo,obra-superpowers.txt
+reconciliation,desktop-app/plugins/finance/skills/reconciliation/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+recruiting-pipeline,desktop-app/plugins/human-resources/skills/recruiting-pipeline/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+redesign-existing-projects,skills/redesign-skill/SKILL.md,Leonxlnx/taste-skill,MIT,Copyright (c) 2026 Leonxlnx,exact file in upstream repo,Leonxlnx-taste-skill.txt
+reels-scripting,skills/reels-scripting/SKILL.md,charlie947/social-media-skills,MIT,Copyright (c) 2026 Charlie Hills,exact file in upstream history,charlie947-social-media-skills.txt
+referrals,skills/referrals/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+relationship-command-centre,skills/governance-command-centre/arcc/SKILL.md,QAF Lab India,repository licence,QAF Lab India,exact file in qaflabindia/acc-skills,
+remotion-to-hyperframes,skills/remotion-to-hyperframes/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+renewal-radar,desktop-app/plugins/sales/skills/renewal-radar/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+rep-context,desktop-app/plugins/sales/skills/rep-context/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+report-builder,desktop-app/plugins/small-business/skills/report-builder/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+report-pack,desktop-app/plugins/small-business/skills/report-pack/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+requesting-code-review,skills/requesting-code-review/SKILL.md,obra/superpowers,MIT,Copyright (c) 2025 Jesse Vincent,exact file in upstream repo,obra-superpowers.txt
+research-synthesis,desktop-app/plugins/design/skills/research-synthesis/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+restock,desktop-app/plugins/small-business/skills/restock/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+retro,skills/gstack/.agents/skills/gstack-retro/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+retro,skills/gstack/.cursor/skills/gstack-retro/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+retro,skills/gstack/.factory/skills/gstack-retro/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+retro,skills/gstack/.gbrain/skills/gstack-retro/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+retro,skills/gstack/.hermes/skills/gstack-retro/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+retro,skills/gstack/.kiro/skills/gstack-retro/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+retro,skills/gstack/.openclaw/skills/gstack-retro/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+retro,skills/gstack/.opencode/skills/gstack-retro/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+retro,skills/gstack/.slate/skills/gstack-retro/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+retro,skills/gstack/retro/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+review,skills/gstack/.agents/skills/gstack-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+review,skills/gstack/.cursor/skills/gstack-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+review,skills/gstack/.factory/skills/gstack-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+review,skills/gstack/.gbrain/skills/gstack-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+review,skills/gstack/.hermes/skills/gstack-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+review,skills/gstack/.kiro/skills/gstack-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+review,skills/gstack/.openclaw/skills/gstack-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+review,skills/gstack/.opencode/skills/gstack-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+review,skills/gstack/.slate/skills/gstack-review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+review,skills/gstack/review/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+review-animations,skills/review-animations/SKILL.md,emilkowalski/skills,MIT,Copyright (c) 2026 Emil Kowalski,exact file in upstream repo,emilkowalski-skills.txt
+review-contract,desktop-app/plugins/legal/skills/review-contract/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+review-reputation,desktop-app/plugins/small-business/skills/review-reputation/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+revops,skills/revops/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+risk-assessment,desktop-app/plugins/operations/skills/risk-assessment/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+rivet-sdk,desktop-app/plugins/zoom-plugin/skills/rivet-sdk/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+roadmap-update,desktop-app/plugins/product-management/skills/roadmap-update/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+route-lead,desktop-app/plugins/sales/skills/route-lead/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+runbook,desktop-app/plugins/operations/skills/runbook/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+sales-enablement,skills/sales-enablement/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+schedule-meeting,desktop-app/plugins/sales/skills/schedule-meeting/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+schema,skills/schema/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+scientific-problem-selection,desktop-app/plugins/bio-research/skills/scientific-problem-selection/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+scrape,skills/gstack/.agents/skills/gstack-scrape/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+scrape,skills/gstack/.cursor/skills/gstack-scrape/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+scrape,skills/gstack/.factory/skills/gstack-scrape/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+scrape,skills/gstack/.gbrain/skills/gstack-scrape/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+scrape,skills/gstack/.hermes/skills/gstack-scrape/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+scrape,skills/gstack/.kiro/skills/gstack-scrape/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+scrape,skills/gstack/.openclaw/skills/gstack-scrape/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+scrape,skills/gstack/.opencode/skills/gstack-scrape/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+scrape,skills/gstack/.slate/skills/gstack-scrape/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+scrape,skills/gstack/scrape/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+scribe,desktop-app/plugins/zoom-plugin/skills/scribe/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+scvi-tools,desktop-app/plugins/bio-research/skills/scvi-tools/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+search,desktop-app/plugins/enterprise-search/skills/search/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+search-strategy,desktop-app/plugins/enterprise-search/skills/search-strategy/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+seo-ai-visibility,desktop-app/plugins/small-business/skills/seo-ai-visibility/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+seo-audit,desktop-app/plugins/marketing/skills/seo-audit/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+seo-audit,skills/seo-audit/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+setup,desktop-app/plugins/sales/skills/setup/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+setup-browser-cookies,skills/gstack/.agents/skills/gstack-setup-browser-cookies/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-browser-cookies,skills/gstack/.cursor/skills/gstack-setup-browser-cookies/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-browser-cookies,skills/gstack/.factory/skills/gstack-setup-browser-cookies/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-browser-cookies,skills/gstack/.gbrain/skills/gstack-setup-browser-cookies/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-browser-cookies,skills/gstack/.hermes/skills/gstack-setup-browser-cookies/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-browser-cookies,skills/gstack/.kiro/skills/gstack-setup-browser-cookies/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-browser-cookies,skills/gstack/.openclaw/skills/gstack-setup-browser-cookies/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-browser-cookies,skills/gstack/.opencode/skills/gstack-setup-browser-cookies/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-browser-cookies,skills/gstack/.slate/skills/gstack-setup-browser-cookies/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-browser-cookies,skills/gstack/setup-browser-cookies/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+setup-deploy,skills/gstack/.agents/skills/gstack-setup-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-deploy,skills/gstack/.cursor/skills/gstack-setup-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-deploy,skills/gstack/.factory/skills/gstack-setup-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-deploy,skills/gstack/.gbrain/skills/gstack-setup-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-deploy,skills/gstack/.hermes/skills/gstack-setup-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-deploy,skills/gstack/.kiro/skills/gstack-setup-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-deploy,skills/gstack/.openclaw/skills/gstack-setup-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-deploy,skills/gstack/.opencode/skills/gstack-setup-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-deploy,skills/gstack/.slate/skills/gstack-setup-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-deploy,skills/gstack/setup-deploy/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+setup-gbrain,skills/gstack/.agents/skills/gstack-setup-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-gbrain,skills/gstack/.cursor/skills/gstack-setup-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-gbrain,skills/gstack/.factory/skills/gstack-setup-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-gbrain,skills/gstack/.gbrain/skills/gstack-setup-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-gbrain,skills/gstack/.hermes/skills/gstack-setup-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-gbrain,skills/gstack/.kiro/skills/gstack-setup-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-gbrain,skills/gstack/.openclaw/skills/gstack-setup-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-gbrain,skills/gstack/.opencode/skills/gstack-setup-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-gbrain,skills/gstack/.slate/skills/gstack-setup-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+setup-gbrain,skills/gstack/setup-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+setup-zoom-mcp,desktop-app/plugins/zoom-plugin/skills/setup-zoom-mcp/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",exact file in upstream repo,zoom-zoom-plugin.txt
+setup-zoom-oauth,desktop-app/plugins/zoom-plugin/skills/setup-zoom-oauth/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",exact file in upstream repo,zoom-zoom-plugin.txt
+setup-zoom-webhooks,desktop-app/plugins/zoom-plugin/skills/webhooks/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+setup-zoom-websockets,desktop-app/plugins/zoom-plugin/skills/websockets/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+ship,skills/gstack/.agents/skills/gstack-ship/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+ship,skills/gstack/.cursor/skills/gstack-ship/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ship,skills/gstack/.factory/skills/gstack-ship/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+ship,skills/gstack/.gbrain/skills/gstack-ship/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ship,skills/gstack/.hermes/skills/gstack-ship/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ship,skills/gstack/.kiro/skills/gstack-ship/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ship,skills/gstack/.openclaw/skills/gstack-ship/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ship,skills/gstack/.opencode/skills/gstack-ship/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ship,skills/gstack/.slate/skills/gstack-ship/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+ship,skills/gstack/ship/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+signature-request,desktop-app/plugins/legal/skills/signature-request/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+signup,skills/signup/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+single-cell-rna-qc,desktop-app/plugins/bio-research/skills/single-cell-rna-qc/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+site-architecture,skills/site-architecture/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+skill-creator,desktop-app/skills/skill-creator/SKILL.md,anthropics/skills,Apache-2.0,"Copyright 2026 Anthropic, PBC.",edited version of the upstream file,anthropics-skills.txt anthropics-skills.THIRD_PARTY_NOTICES.md
+skill-creator,skills/skill-creator/SKILL.md,anthropics/skills,Apache-2.0,"Copyright 2026 Anthropic, PBC.",exact file in upstream repo,anthropics-skills.txt anthropics-skills.THIRD_PARTY_NOTICES.md
+skillify,skills/gstack/.agents/skills/gstack-skillify/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+skillify,skills/gstack/.cursor/skills/gstack-skillify/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+skillify,skills/gstack/.factory/skills/gstack-skillify/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+skillify,skills/gstack/.gbrain/skills/gstack-skillify/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+skillify,skills/gstack/.hermes/skills/gstack-skillify/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+skillify,skills/gstack/.kiro/skills/gstack-skillify/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+skillify,skills/gstack/.openclaw/skills/gstack-skillify/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+skillify,skills/gstack/.opencode/skills/gstack-skillify/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+skillify,skills/gstack/.slate/skills/gstack-skillify/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+skillify,skills/gstack/skillify/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+slack-gif-creator,desktop-app/skills/slack-gif-creator/SKILL.md,anthropics/skills,Apache-2.0,"Copyright 2026 Anthropic, PBC.",exact file in upstream repo,anthropics-skills.txt anthropics-skills.THIRD_PARTY_NOTICES.md
+slack-messaging,desktop-app/plugins/slack-by-salesforce/skills/slack-messaging/SKILL.md,anthropics/knowledge-work-plugins partner-built/slack,MIT,"Copyright (c) 2020- Slack Technologies, LLC",exact file in upstream repo,anthropics-knowledge-work-plugins.slack.txt
+slack-search,desktop-app/plugins/slack-by-salesforce/skills/slack-search/SKILL.md,anthropics/knowledge-work-plugins partner-built/slack,MIT,"Copyright (c) 2020- Slack Technologies, LLC",exact file in upstream repo,anthropics-knowledge-work-plugins.slack.txt
+slides,skills/slides/SKILL.md,nextlevelbuilder/ui-ux-pro-max-skill,MIT (ui-styling folder: Apache-2.0),Copyright (c) 2024 Next Level Builder,exact file in upstream repo,nextlevelbuilder-ui-ux-pro-max-skill.txt nextlevelbuilder-ui-ux-pro-max-skill.ui-styling.txt
+slideshow,skills/slideshow/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+smb-onboard,desktop-app/plugins/small-business/skills/smb-onboard/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+smb-router,desktop-app/plugins/small-business/skills/smb-router/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+sms,skills/sms/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+social,skills/social/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+social-content-engine,desktop-app/plugins/small-business/skills/social-content-engine/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+source-management,desktop-app/plugins/enterprise-search/skills/source-management/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+sox-testing,desktop-app/plugins/finance/skills/sox-testing/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+spec,skills/gstack/.agents/skills/gstack-spec/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+spec,skills/gstack/.cursor/skills/gstack-spec/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+spec,skills/gstack/.factory/skills/gstack-spec/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+spec,skills/gstack/.gbrain/skills/gstack-spec/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+spec,skills/gstack/.hermes/skills/gstack-spec/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+spec,skills/gstack/.kiro/skills/gstack-spec/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+spec,skills/gstack/.openclaw/skills/gstack-spec/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+spec,skills/gstack/.opencode/skills/gstack-spec/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+spec,skills/gstack/.slate/skills/gstack-spec/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+spec,skills/gstack/spec/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+speed-to-lead,desktop-app/plugins/small-business/skills/speed-to-lead/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+sprint-planning,desktop-app/plugins/product-management/skills/sprint-planning/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+sql-queries,desktop-app/plugins/data/skills/sql-queries/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+stakeholder-map,desktop-app/plugins/sales/skills/stakeholder-map/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+stakeholder-update,desktop-app/plugins/product-management/skills/stakeholder-update/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+standup,desktop-app/plugins/engineering/skills/standup/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+start,desktop-app/plugins/bio-research/skills/start/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+start,desktop-app/plugins/productivity/skills/start/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+start,desktop-app/plugins/zoom-plugin/skills/start/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",exact file in upstream repo,zoom-zoom-plugin.txt
+statistical-analysis,desktop-app/plugins/data/skills/statistical-analysis/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+status-report,desktop-app/plugins/operations/skills/status-report/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+stitch-design-taste,skills/stitch-skill/SKILL.md,Leonxlnx/taste-skill,MIT,Copyright (c) 2026 Leonxlnx,exact file in upstream repo,Leonxlnx-taste-skill.txt
+subagent-driven-development,skills/subagent-driven-development/SKILL.md,obra/superpowers,MIT,Copyright (c) 2025 Jesse Vincent,exact file in upstream repo,obra-superpowers.txt
+sync-gbrain,skills/gstack/.agents/skills/gstack-sync-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+sync-gbrain,skills/gstack/.cursor/skills/gstack-sync-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+sync-gbrain,skills/gstack/.factory/skills/gstack-sync-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+sync-gbrain,skills/gstack/.gbrain/skills/gstack-sync-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+sync-gbrain,skills/gstack/.hermes/skills/gstack-sync-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+sync-gbrain,skills/gstack/.kiro/skills/gstack-sync-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+sync-gbrain,skills/gstack/.openclaw/skills/gstack-sync-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+sync-gbrain,skills/gstack/.opencode/skills/gstack-sync-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+sync-gbrain,skills/gstack/.slate/skills/gstack-sync-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+sync-gbrain,skills/gstack/sync-gbrain/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+synthesize-research,desktop-app/plugins/product-management/skills/synthesize-research/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+system-design,desktop-app/plugins/engineering/skills/system-design/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+systematic-debugging,skills/systematic-debugging/SKILL.md,obra/superpowers,MIT,Copyright (c) 2025 Jesse Vincent,exact file in upstream repo,obra-superpowers.txt
+talent-acquisition-intelligence,skills/talent-acquisition-intelligence/taic/SKILL.md,QAF Lab India,repository licence,QAF Lab India,exact file in qaflabindia/acc-skills,
+talking-head-recut,skills/talking-head-recut/SKILL.md,heygen-com/hyperframes,Apache-2.0,"Copyright 2026 HeyGen, Inc.; talking-head-recut also Copyright (c) 2026 leeoxiang (MIT)",exact file in upstream repo,heygen-com-hyperframes.txt heygen-com-hyperframes.CREDITS.md heygen-com-hyperframes.talking-head-recut.NOTICE.md
+task-management,desktop-app/plugins/productivity/skills/task-management/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+tax-prep,desktop-app/plugins/small-business/skills/tax-prep/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+tax-season-organizer,desktop-app/plugins/small-business/skills/tax-season-organizer/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+team-pipeline,desktop-app/plugins/sales/skills/team-pipeline/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+tech-debt,desktop-app/plugins/engineering/skills/tech-debt/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+terminal,desktop-app/plugins/desktop-commander/skills/terminal/SKILL.md,wonderwhy-er/DesktopCommanderMCP,MIT,Copyright (c) 2024-2025 Eduard Ruzga and Desktop Commander Contributors,edited version of the upstream file,wonderwhy-er-DesktopCommanderMCP.txt
+test-driven-development,skills/test-driven-development/SKILL.md,obra/superpowers,MIT,Copyright (c) 2025 Jesse Vincent,exact file in upstream repo,obra-superpowers.txt
+testing-strategy,desktop-app/plugins/engineering/skills/testing-strategy/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+theme-factory,desktop-app/skills/theme-factory/SKILL.md,anthropics/skills,Apache-2.0,"Copyright 2026 Anthropic, PBC.",exact file in upstream repo,anthropics-skills.txt anthropics-skills.THIRD_PARTY_NOTICES.md
+third-eye,skills/third-eye/SKILL.md,QAF Lab India,repository licence,QAF Lab India,recorded source qaflabindia/Claude-third-eye,
+third-eye,skills/third-eye/conscience_research/third-eye/SKILL.md,QAF Lab India,repository licence,QAF Lab India,recorded source qaflabindia/Claude-third-eye,
+ticket-deflector,desktop-app/plugins/small-business/skills/ticket-deflector/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+ticket-triage,desktop-app/plugins/customer-support/skills/ticket-triage/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+triage-nda,desktop-app/plugins/legal/skills/triage-nda/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+ui-styling,skills/ui-styling/SKILL.md,nextlevelbuilder/ui-ux-pro-max-skill,MIT (ui-styling folder: Apache-2.0),Copyright (c) 2024 Next Level Builder,exact file in upstream repo,nextlevelbuilder-ui-ux-pro-max-skill.txt nextlevelbuilder-ui-ux-pro-max-skill.ui-styling.txt
+ui-toolkit-web,desktop-app/plugins/zoom-plugin/skills/ui-toolkit/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+understand,skills/understand/SKILL.md,KnowifyLab/Understand-Anything,MIT,Copyright (c) 2026 Yuxiang Lin,edited or older version of the upstream file,KnowifyLab-Understand-Anything.txt
+understand-chat,skills/understand-chat/SKILL.md,KnowifyLab/Understand-Anything,MIT,Copyright (c) 2026 Yuxiang Lin,exact file in upstream history,KnowifyLab-Understand-Anything.txt
+understand-dashboard,skills/understand-dashboard/SKILL.md,KnowifyLab/Understand-Anything,MIT,Copyright (c) 2026 Yuxiang Lin,exact file in upstream history,KnowifyLab-Understand-Anything.txt
+understand-diff,skills/understand-diff/SKILL.md,KnowifyLab/Understand-Anything,MIT,Copyright (c) 2026 Yuxiang Lin,exact file in upstream history,KnowifyLab-Understand-Anything.txt
+understand-domain,skills/understand-domain/SKILL.md,KnowifyLab/Understand-Anything,MIT,Copyright (c) 2026 Yuxiang Lin,exact file in upstream history,KnowifyLab-Understand-Anything.txt
+understand-explain,skills/understand-explain/SKILL.md,KnowifyLab/Understand-Anything,MIT,Copyright (c) 2026 Yuxiang Lin,exact file in upstream history,KnowifyLab-Understand-Anything.txt
+understand-knowledge,skills/understand-knowledge/SKILL.md,KnowifyLab/Understand-Anything,MIT,Copyright (c) 2026 Yuxiang Lin,exact file in upstream history,KnowifyLab-Understand-Anything.txt
+understand-onboard,skills/understand-onboard/SKILL.md,KnowifyLab/Understand-Anything,MIT,Copyright (c) 2026 Yuxiang Lin,exact file in upstream history,KnowifyLab-Understand-Anything.txt
+unfreeze,skills/gstack/.agents/skills/gstack-unfreeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+unfreeze,skills/gstack/.cursor/skills/gstack-unfreeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+unfreeze,skills/gstack/.factory/skills/gstack-unfreeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+unfreeze,skills/gstack/.gbrain/skills/gstack-unfreeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+unfreeze,skills/gstack/.hermes/skills/gstack-unfreeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+unfreeze,skills/gstack/.kiro/skills/gstack-unfreeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+unfreeze,skills/gstack/.openclaw/skills/gstack-unfreeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+unfreeze,skills/gstack/.opencode/skills/gstack-unfreeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+unfreeze,skills/gstack/.slate/skills/gstack-unfreeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,copy installed from the gstack repo with its LICENSE,garrytan-gstack.txt
+unfreeze,skills/gstack/unfreeze/SKILL.md,garrytan/gstack,MIT,Copyright (c) 2026 Garry Tan,exact file in upstream repo,garrytan-gstack.txt
+update,desktop-app/plugins/productivity/skills/update/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+update-opportunity,desktop-app/plugins/sales/skills/update-opportunity/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+user-research,desktop-app/plugins/design/skills/user-research/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+using-git-worktrees,skills/using-git-worktrees/SKILL.md,obra/superpowers,MIT,Copyright (c) 2025 Jesse Vincent,exact file in upstream repo,obra-superpowers.txt
+using-superpowers,skills/using-superpowers/SKILL.md,obra/superpowers,MIT,Copyright (c) 2025 Jesse Vincent,exact file in upstream repo,obra-superpowers.txt
+ux-copy,desktop-app/plugins/design/skills/ux-copy/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+validate-data,desktop-app/plugins/data/skills/validate-data/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+variance-analysis,desktop-app/plugins/finance/skills/variance-analysis/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+vendor-check,desktop-app/plugins/legal/skills/vendor-check/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+vendor-review,desktop-app/plugins/operations/skills/vendor-review/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+verification-before-completion,skills/verification-before-completion/SKILL.md,obra/superpowers,MIT,Copyright (c) 2025 Jesse Vincent,exact file in upstream repo,obra-superpowers.txt
+video,skills/video/SKILL.md,coreyhaines31/marketingskills,MIT,Copyright (c) 2025 Corey Haines,exact file in upstream repo,coreyhaines31-marketingskills.txt
+video-sdk-linux,desktop-app/plugins/zoom-plugin/skills/video-sdk/linux/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",exact file in upstream repo,zoom-zoom-plugin.txt
+video-sdk-web,desktop-app/plugins/zoom-plugin/skills/video-sdk/web/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+video-sdk-windows,desktop-app/plugins/zoom-plugin/skills/video-sdk/windows/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+view-pdf,desktop-app/plugins/pdf-viewer/skills/view-pdf/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+virtual-agent-android,desktop-app/plugins/zoom-plugin/skills/virtual-agent/android/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+virtual-agent-ios,desktop-app/plugins/zoom-plugin/skills/virtual-agent/ios/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+virtual-agent-web,desktop-app/plugins/zoom-plugin/skills/virtual-agent/web/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+voice-builder,skills/voice-builder/SKILL.md,charlie947/social-media-skills,MIT,Copyright (c) 2026 Charlie Hills,exact file in upstream history,charlie947-social-media-skills.txt
+web-artifacts-builder,desktop-app/skills/web-artifacts-builder/SKILL.md,anthropics/skills,Apache-2.0,"Copyright 2026 Anthropic, PBC.",exact file in upstream repo,anthropics-skills.txt anthropics-skills.THIRD_PARTY_NOTICES.md
+webapp-testing,skills/webapp-testing/SKILL.md,anthropics/skills,Apache-2.0,"Copyright 2026 Anthropic, PBC.",exact file in upstream repo,anthropics-skills.txt anthropics-skills.THIRD_PARTY_NOTICES.md
+weekly-wrap,desktop-app/plugins/sales/skills/weekly-wrap/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+win-loss-review,desktop-app/plugins/sales/skills/win-loss-review/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,edited version of the upstream file,anthropics-knowledge-work-plugins.txt
+write-query,desktop-app/plugins/data/skills/write-query/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+write-spec,desktop-app/plugins/product-management/skills/write-spec/SKILL.md,anthropics/knowledge-work-plugins,Apache-2.0,no name filled in upstream; author Anthropic,exact file in upstream repo,anthropics-knowledge-work-plugins.txt
+writing-plans,skills/writing-plans/SKILL.md,obra/superpowers,MIT,Copyright (c) 2025 Jesse Vincent,exact file in upstream repo,obra-superpowers.txt
+writing-skills,skills/writing-skills/SKILL.md,obra/superpowers,MIT,Copyright (c) 2025 Jesse Vincent,exact file in upstream repo,obra-superpowers.txt
+youtube-thumbnail,skills/youtube-thumbnail/SKILL.md,charlie947/social-media-skills,MIT,Copyright (c) 2026 Charlie Hills,exact file in upstream history,charlie947-social-media-skills.txt
+zoom-apps-sdk,desktop-app/plugins/zoom-plugin/skills/zoom-apps-sdk/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-cobrowse-sdk,desktop-app/plugins/zoom-plugin/skills/cobrowse-sdk/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-general,desktop-app/plugins/zoom-plugin/skills/general/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-mcp,desktop-app/plugins/zoom-plugin/skills/zoom-mcp/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-mcp-whiteboard,desktop-app/plugins/zoom-plugin/skills/zoom-mcp/whiteboard/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-meeting-sdk-android,desktop-app/plugins/zoom-plugin/skills/meeting-sdk/android/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-meeting-sdk-electron,desktop-app/plugins/zoom-plugin/skills/meeting-sdk/electron/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-meeting-sdk-ios,desktop-app/plugins/zoom-plugin/skills/meeting-sdk/ios/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-meeting-sdk-macos,desktop-app/plugins/zoom-plugin/skills/meeting-sdk/macos/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-meeting-sdk-react-native,desktop-app/plugins/zoom-plugin/skills/meeting-sdk/react-native/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-meeting-sdk-unreal,desktop-app/plugins/zoom-plugin/skills/meeting-sdk/unreal/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-meeting-sdk-web,desktop-app/plugins/zoom-plugin/skills/meeting-sdk/web/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-meeting-sdk-web-client-view,desktop-app/plugins/zoom-plugin/skills/meeting-sdk/web/client-view/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-meeting-sdk-web-component-view,desktop-app/plugins/zoom-plugin/skills/meeting-sdk/web/component-view/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-meeting-sdk-windows,desktop-app/plugins/zoom-plugin/skills/meeting-sdk/windows/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-oauth,desktop-app/plugins/zoom-plugin/skills/oauth/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-rtms,desktop-app/plugins/zoom-plugin/skills/rtms/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-video-sdk-android,desktop-app/plugins/zoom-plugin/skills/video-sdk/android/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-video-sdk-flutter,desktop-app/plugins/zoom-plugin/skills/video-sdk/flutter/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-video-sdk-ios,desktop-app/plugins/zoom-plugin/skills/video-sdk/ios/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-video-sdk-macos,desktop-app/plugins/zoom-plugin/skills/video-sdk/macos/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-video-sdk-react-native,desktop-app/plugins/zoom-plugin/skills/video-sdk/react-native/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt
+zoom-video-sdk-unity,desktop-app/plugins/zoom-plugin/skills/video-sdk/unity/SKILL.md,zoom/zoom-plugin,MIT,"Copyright (c) 2025 Zoom Video Communications, Inc.",edited version of the upstream file,zoom-zoom-plugin.txt

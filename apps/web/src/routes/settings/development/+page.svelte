@@ -1,0 +1,33 @@
+<script lang="ts">
+  import { useT } from "$lib/i18n";
+  const t = useT();
+ import {enhance} from '$app/forms';
+ import {invalidateAll} from '$app/navigation';
+ import {onMount} from 'svelte';
+ let {data,form}=$props();
+ onMount(()=>{const timer=setInterval(()=>{if(data.status?.requests.some(r=>['queued','coding'].includes(r.status)))void invalidateAll();},3000);return ()=>clearInterval(timer);});
+ const label=(text:string)=>text.startsWith('Approve Q-Kuber development ')?'Approve development scope':text.startsWith('Deny Q-Kuber development ')?'Deny development':text;
+</script>
+<svelte:head><title>{t("Q-Kuber development — Q-Kuber")}</title></svelte:head>
+<section class="block"><p class="eyebrow">{t("Q-Kuber agent")}</p><h1>{t("Component development")}</h1>
+<p>{t("Q-Kuber shows available features, prepares component specifications and records your decision.")}</p>
+<form method="GET" class="book"><label for="book">{t("Book identifier")}</label><input id="book" name="book" value={data.book} required /><button class="btn">{t("Load requests")}</button></form>
+{#if !data.status}<p>{t("Choose the book whose component requirements you want to review.")}</p>{:else}
+{#if data.status.executor.ready}<p role="status">Docker coding runtime ready · {data.status.executor.model}. Available tools: {data.status.executor.tools?.join(', ')}.</p><p class="faint">{Object.entries(data.status.executor.stack??{}).map(([key,value])=>`${key}: ${value}`).join(' · ')}</p>{:else}<p class="blocked" role="status">{t("A Docker coding dependency is unavailable. Approval is retained; no unverified component will be released.")}</p>{/if}
+<p class="faint">{t("Source submission is disabled. Development approval grants no financial authority. Release and configuration require their own validated controls.")}</p>
+<form method="POST" action={`?/ask&book=${encodeURIComponent(data.book)}`} use:enhance><input type="hidden" name="book" value={data.book} /><label for="request">{t("Ask Q-Kuber")}</label><textarea id="request" name="text" placeholder={t("Introduce cost centres and profit centres")} required maxlength="2000"></textarea><button class="btn primary">{t("Ask Q-Kuber")}</button></form>
+<div class="choices">{#each ['Introduce cost centres','Introduce profit centres','Show Q-Kuber development requests'] as text}<form method="POST" action={`?/ask&book=${encodeURIComponent(data.book)}`} use:enhance><input type="hidden" name="book" value={data.book}/><button class="btn" name="text" value={text}>{text}</button></form>{/each}</div>
+{/if}
+{#if form?.message}<p role="alert">{form.message}</p>{/if}
+{#if form?.answer}<section class="answer" aria-label={t("Q-Kuber response")}><h2>{t("Q-Kuber")}</h2><p class="reply">{form.answer.reply}</p><div class="choices">{#each form.answer.suggestions??[] as text}<form method="POST" action={`?/ask&book=${encodeURIComponent(data.book)}`} use:enhance><input type="hidden" name="book" value={data.book}/><button class="btn" name="text" value={text}>{label(text)}</button></form>{/each}</div></section>{/if}
+</section>
+{#if data.status}<section class="block"><h2>{t("Requests for this book")}</h2>{#if !data.status.requests.length}<p>{t("No development requests.")}</p>{/if}{#each data.status.requests as r}<article class="panel request"><h3>{r.title}</h3><p><strong>{r.status.replaceAll('_',' ')}</strong>{#if r.blocker} · {r.blocker.replaceAll('_',' ')}{/if}</p><p class="faint">Requested by {r.requestedBy}{#if r.decidedBy} · Decided by {r.decidedBy}{/if}</p><details><summary>{t("Review specification and acceptance checks")}</summary><pre>{JSON.stringify(JSON.parse(r.contract),null,2)}</pre><p class="digest">SHA-256 {r.contractHash}</p></details>{#if r.job?.error}<p role="alert">{r.job.error}</p>{/if}
+{#if r.job}<p class="faint">Local model calls: {r.job.modelCalls??0} · Job {r.job.id.slice(0,12)}</p><details><summary>{t("Execution evidence")}</summary>{#each r.job.events??[] as e}<p>{e.stage}{#if e.command} · {e.command}{/if}{#if e.passed!==undefined} · {e.passed?'passed':'failed'}{/if}{#if e.exitCode!==undefined} · exit {e.exitCode}{/if}</p>{/each}</details>{/if}
+{#if data.artifacts[r.requestId]}<details><summary>{t("Review generated source and Git commit")}</summary><p class="digest">Git {data.artifacts[r.requestId].commit} · Artifact {data.artifacts[r.requestId].digest}</p>{#each Object.entries(data.artifacts[r.requestId].files) as [path,source]}<h4>{path}</h4><pre>{source}</pre>{/each}</details>{/if}
+{#if r.status==='validated'&&r.job?.artifact}<form method="POST" action={`?/ask&book=${encodeURIComponent(data.book)}`} use:enhance><input type="hidden" name="book" value={data.book}/><button class="btn primary" name="text" value={`Release Q-Kuber component ${r.requestId} ${r.job.artifact.digest}`}>{t("Approve verified release")}</button></form>{/if}
+{#if r.status==='active'&&r.digest}<div class="choices"><a class="btn" href={`/settings/centres?book=${encodeURIComponent(data.book)}`}>{t("Configure centres")}</a><form method="POST" action={`?/ask&book=${encodeURIComponent(data.book)}`} use:enhance><input type="hidden" name="book" value={data.book}/><button class="btn" name="text" value={`Rollback Q-Kuber component ${r.requestId} ${r.digest}`}>{t("Rollback release")}</button></form></div>{/if}
+{#if ['failed','approved_blocked'].includes(r.status)}<form method="POST" action={`?/ask&book=${encodeURIComponent(data.book)}`} use:enhance><input type="hidden" name="book" value={data.book}/><button class="btn" name="text" value={`Approve Q-Kuber development ${r.requestId} ${r.contractHash}`}>{t("Retry approved development")}</button></form>{/if}
+{#if r.status==='awaiting_approval'}<div class="choices">{#each ['Approve','Deny'] as decision}<form method="POST" action={`?/ask&book=${encodeURIComponent(data.book)}`} use:enhance><input type="hidden" name="book" value={data.book}/><button class="btn" name="text" value={`${decision} Q-Kuber development ${r.requestId} ${r.contractHash}`}>{decision} development scope</button></form>{/each}</div>{/if}</article>{/each}</section>{/if}
+<style>
+.book,.choices{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.book input{max-width:260px}textarea{display:block;width:100%;min-height:90px;margin:8px 0 12px}.choices{margin-top:16px}.blocked{border-left:3px solid #a76d21;padding:12px;background:#a76d2110}.answer{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.reply{white-space:pre-wrap;overflow-wrap:anywhere}.request{padding:20px;margin:14px 0}pre{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.digest{font-size:11px;overflow-wrap:anywhere}h1{margin-top:0}
+</style>

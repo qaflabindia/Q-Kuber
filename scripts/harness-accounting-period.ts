@@ -1,0 +1,23 @@
+/** Local verification of the shared accounting-period helper; no model transport or application deployment. */
+import {readFileSync,writeFileSync,mkdtempSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import ts from "typescript";
+import {Coordinator,ContainerEvaluator,localLab,modelGenerator,digest,type Context,type Policy} from "../packages/harness-engine/src/index.ts";
+const fixture=JSON.parse(readFileSync("capabilities/core/accounting-period/tests.yaml","utf8"));
+const source=readFileSync("packages/contracts/src/accounting-period.ts","utf8"),dates=readFileSync("packages/contracts/src/dates.ts","utf8");
+const compile=(text:string)=>ts.transpileModule(text,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText.replaceAll('./dates.ts','./dates.cjs');
+const baseline={"src/calculate.cjs":`module.exports=({today})=>{const y=Number(today.slice(0,4))-(Number(today.slice(5,7))<4?1:0);return {from:y+'-04-01',to:(y+1)+'-03-31',asOf:(y+1)+'-03-31',postingDate:today}};`};
+const files={"src/calculate.cjs":`const {accountingPeriod}=require('./accounting-period.cjs');module.exports=({input,today,startMonth})=>{const {from,to,asOf,postingDate}=accountingPeriod(input,today,startMonth);return {from,to,asOf,postingDate}};`,"src/accounting-period.cjs":compile(source),"src/dates.cjs":compile(dates)};
+const root=mkdtempSync(join(tmpdir(),"kuber-accounting-period-")),evaluator=new ContainerEvaluator(fixture.cases,"src/calculate.cjs","node:22-bookworm-slim"),lab=localLab(root,baseline,evaluator);
+const context:Context={key:"bootstrap",project:"kuber-accounting-period",signal:AbortSignal.timeout(30_000)};
+const before=await evaluator.evaluate(context,baseline);if(before.checks[0]?.outcome!=="failed")throw Error("legacy period defect was not detected");
+await lab.deployment.bootstrap(context,await lab.artifacts.publish(context,baseline));
+const spec=readFileSync("capabilities/core/accounting-period/SPEC.md","utf8");
+const policy:Policy={project:context.project,allowedPaths:Object.keys(files),requiredChecks:["contract"],oracle:evaluator.oracle,expiresAt:Date.now()+60_000,maxCandidates:1,timeoutMs:30_000,automaticRelease:true};
+const engine=new Coordinator({...lab,generator:modelGenerator(async()=>JSON.stringify({files}),"local/typescript-transpile",spec),authorize:async()=>policy,now:Date.now});
+engine.submit({id:"accounting-period",project:context.project,outcome:"Replace hardcoded financial-year defaults with the shared dated contract",contract:digest(spec)});
+const job=await engine.run("accounting-period");if(job.state!=="active")throw Error(JSON.stringify(job.error));
+const output="requirements/evidence/accounting-period-harness-2026-10-27.json";
+writeFileSync(output,JSON.stringify({ranAt:new Date().toISOString(),state:job.state,workspace:root,portableCases:fixture.cases.length,legacyDefectRejected:true,artifact:job.artifact,checks:job.evaluation?.checks,events:job.events,sourceDigests:{accountingPeriod:digest(source),dates:digest(dates)},liveModelCalls:0,sourceSubmitted:false,scope:"local signed helper artifact only"},null,2)+"\n");
+console.log(JSON.stringify({state:job.state,portableCases:fixture.cases.length,evidence:output}));

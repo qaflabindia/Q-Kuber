@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use Q-Kuber in your work, please cite it as below."
+type: software
+title: "Q-Kuber: a financial agent platform"
+abstract: "An accounting platform with an AI agent that proposes entries for a person to approve, built on an event-sourced ledger with policies and evidence records."
+authors:
+  - name: "QAF Lab India"
+    email: crew@qkuber.com
+date-released: "2026-12-27"
+license: CC-BY-NC-4.0
+keywords:
+  - accounting
+  - ai-agents
+  - ai-governance
+  - event-sourcing
+  - double-entry

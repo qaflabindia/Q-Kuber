@@ -1,0 +1,26 @@
+{
+  "version": "0.1.0",
+  "project": "kuber-classification",
+  "job": "extract-category-rules",
+  "outcome": "Extract category data while preserving classifier behavior",
+  "source": "modules/agent/src/classify.ts",
+  "specification": "capabilities/core/classification/SPEC.md",
+  "fixtures": "capabilities/core/classification/tests.yaml",
+  "entry": "src/category-account.cjs",
+  "table": "src/categories.json",
+  "max_candidates": 2,
+  "timeout_ms": 120000,
+  "scope": "disposable_local_artifact",
+  "production_activation": false,
+  "instructions": [
+    "Refactor the supplied selector into a generic operator and a JSON category table.",
+    "Return exactly src/category-account.cjs and src/categories.json.",
+    "The CJS module must export a function receiving {narration,direction,chart}, returning the existing result.",
+    "The JSON table must be an array of {kind, keywords, account:{source,flags}, nature, unless}; use [] when unless is absent.",
+    "Use require('./categories.json') and standard JavaScript only. Preserve every keyword, category order, regex, exclusion, account nature and ambiguity behavior.",
+    "No dependencies, I/O beyond loading the category table, logging, network or ledger actions.",
+    "This is an isolated candidate, not permission to change or deploy the production classifier."
+  ],
+  "generation": "local_structural_refactor",
+  "submit_source_to_provider": false
+}

@@ -1,0 +1,134 @@
+# Hyperledger Fabric ledger for anchoring the audit trail (INT-ANCHOR-01).
+# Not started by default: scripts/ledger-setup.sh generates the identities and channel in ~/.kuber/fabric,
+# deploys the kuber-anchor chaincode, and from then on ./kuber includes this file and turns anchoring on.
+# ledger-init repairs the channel and chaincode on every start, so removing the ledger volumes cannot
+# silently stop anchoring.
+#
+# One Raft orderer and one peer (LevelDB) on the internal `ledger` network; nothing is published to the host.
+# The chaincode runs as a service (chaincode-as-a-service), so the peer needs no Docker socket.
+# Container log cap, as in deploy/compose.vm.yml.
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "20m", max-file: "3", compress: "true" }
+
+services:
+  orderer:
+    logging: *logging
+    image: hyperledger/fabric-orderer:${FABRIC_VERSION:-2.5.10}
+    hostname: orderer.kuber.ledger
+    environment:
+      FABRIC_LOGGING_SPEC: INFO
+      ORDERER_GENERAL_LISTENADDRESS: 0.0.0.0
+      ORDERER_GENERAL_LISTENPORT: "7050"
+      ORDERER_GENERAL_LOCALMSPID: OrdererMSP
+      ORDERER_GENERAL_LOCALMSPDIR: /var/hyperledger/orderer/msp
+      ORDERER_GENERAL_TLS_ENABLED: "true"
+      ORDERER_GENERAL_TLS_PRIVATEKEY: /var/hyperledger/orderer/tls/server.key
+      ORDERER_GENERAL_TLS_CERTIFICATE: /var/hyperledger/orderer/tls/server.crt
+      ORDERER_GENERAL_TLS_ROOTCAS: "[/var/hyperledger/orderer/tls/ca.crt]"
+      ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE: /var/hyperledger/orderer/tls/server.crt
+      ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY: /var/hyperledger/orderer/tls/server.key
+      ORDERER_GENERAL_CLUSTER_ROOTCAS: "[/var/hyperledger/orderer/tls/ca.crt]"
+      ORDERER_GENERAL_BOOTSTRAPMETHOD: none
+      ORDERER_CHANNELPARTICIPATION_ENABLED: "true"
+      ORDERER_ADMIN_LISTENADDRESS: 0.0.0.0:7053
+      ORDERER_ADMIN_TLS_ENABLED: "true"
+      ORDERER_ADMIN_TLS_CERTIFICATE: /var/hyperledger/orderer/tls/server.crt
+      ORDERER_ADMIN_TLS_PRIVATEKEY: /var/hyperledger/orderer/tls/server.key
+      ORDERER_ADMIN_TLS_ROOTCAS: "[/var/hyperledger/orderer/tls/ca.crt]"
+      ORDERER_ADMIN_TLS_CLIENTROOTCAS: "[/var/hyperledger/orderer/tls/ca.crt]"
+      ORDERER_OPERATIONS_LISTENADDRESS: 0.0.0.0:9443
+    volumes:
+      - ${KUBER_HOME:?missing}/fabric/organizations/ordererOrganizations/kuber.ledger/orderers/orderer.kuber.ledger/msp:/var/hyperledger/orderer/msp:ro
+      - ${KUBER_HOME:?missing}/fabric/organizations/ordererOrganizations/kuber.ledger/orderers/orderer.kuber.ledger/tls:/var/hyperledger/orderer/tls:ro
+      - ledger-orderer:/var/hyperledger/production/orderer
+    networks: { ledger: { aliases: [orderer.kuber.ledger] } }
+    restart: unless-stopped
+
+  peer:
+    logging: *logging
+    image: hyperledger/fabric-peer:${FABRIC_VERSION:-2.5.10}
+    hostname: peer0.org1.kuber.ledger
+    environment:
+      # One INFO line per gateway call and per chaincode run (anchoring, every minute) is ~100 MB a day.
+      FABRIC_LOGGING_SPEC: ${KUBER_PEER_LOGGING_SPEC:-info:comm.grpc.server,endorser=warning}
+      CORE_PEER_ID: peer0.org1.kuber.ledger
+      CORE_PEER_ADDRESS: peer0.org1.kuber.ledger:7051
+      CORE_PEER_LISTENADDRESS: 0.0.0.0:7051
+      CORE_PEER_CHAINCODEADDRESS: peer0.org1.kuber.ledger:7052
+      CORE_PEER_CHAINCODELISTENADDRESS: 0.0.0.0:7052
+      CORE_PEER_GOSSIP_BOOTSTRAP: peer0.org1.kuber.ledger:7051
+      CORE_PEER_GOSSIP_EXTERNALENDPOINT: peer0.org1.kuber.ledger:7051
+      CORE_PEER_LOCALMSPID: KuberMSP
+      CORE_PEER_MSPCONFIGPATH: /etc/hyperledger/fabric/msp
+      CORE_PEER_TLS_ENABLED: "true"
+      CORE_PEER_TLS_CERT_FILE: /etc/hyperledger/fabric/tls/server.crt
+      CORE_PEER_TLS_KEY_FILE: /etc/hyperledger/fabric/tls/server.key
+      CORE_PEER_TLS_ROOTCERT_FILE: /etc/hyperledger/fabric/tls/ca.crt
+      CORE_PEER_PROFILE_ENABLED: "false"
+      CORE_LEDGER_STATE_STATEDATABASE: goleveldb
+      CORE_OPERATIONS_LISTENADDRESS: 0.0.0.0:9444
+    volumes:
+      - ${KUBER_HOME:?missing}/fabric/organizations/peerOrganizations/org1.kuber.ledger/peers/peer0.org1.kuber.ledger/msp:/etc/hyperledger/fabric/msp:ro
+      - ${KUBER_HOME:?missing}/fabric/organizations/peerOrganizations/org1.kuber.ledger/peers/peer0.org1.kuber.ledger/tls:/etc/hyperledger/fabric/tls:ro
+      - ledger-peer:/var/hyperledger/production
+    depends_on: [orderer]
+    networks: { ledger: { aliases: [peer0.org1.kuber.ledger] } }
+    restart: unless-stopped
+
+  kuber-anchor:
+    logging: *logging
+    build: ./ledger/chaincode/kuber-anchor
+    image: kuber/anchor-chaincode:1.0
+    environment:
+      CHAINCODE_SERVER_ADDRESS: 0.0.0.0:9999
+      CHAINCODE_ID: ${KUBER_ANCHOR_CHAINCODE_ID:?run scripts/ledger-setup.sh}
+    networks: [ledger]
+    restart: unless-stopped
+
+  # One-shot, on every ./kuber up: rejoins channel "kuber" and recommits the kuber-anchor chaincode when the
+  # ledger volumes were removed (identities, genesis block and package stay in ~/.kuber/fabric). The core
+  # does not wait for it: until it finishes, anchoring backs off and the batches stay pending.
+  ledger-init:
+    logging: *logging
+    image: hyperledger/fabric-tools:${FABRIC_VERSION:-2.5.10}
+    entrypoint: ["sh", "/ensure-ledger.sh"]
+    volumes:
+      - ${KUBER_HOME:?missing}/fabric:/work:ro
+      - ./ledger/network/ensure-ledger.sh:/ensure-ledger.sh:ro
+    depends_on: [orderer, peer, kuber-anchor]
+    networks: [ledger]
+    restart: "no"
+
+  core:
+    environment: &anchor-env
+      KUBER_ANCHOR: fabric
+      KUBER_ANCHOR_INTERVAL_SECONDS: ${KUBER_ANCHOR_INTERVAL_SECONDS:-60}
+      KUBER_FABRIC_PEER_ENDPOINT: grpcs://peer0.org1.kuber.ledger:7051
+      KUBER_FABRIC_TLS_CA: /fabric/peer-tls-ca.crt
+      KUBER_FABRIC_MSP_ID: KuberMSP
+      KUBER_FABRIC_CERT: /fabric/client/cert.pem
+      KUBER_FABRIC_KEY: /run/kuber/fabric-client.key   # copied in by deploy/core-entrypoint.sh
+      KUBER_FABRIC_CHANNEL: kuber
+      KUBER_FABRIC_CHAINCODE: kuber-anchor
+    volumes:
+      - ${KUBER_HOME:?missing}/fabric/core:/fabric:ro
+    depends_on:
+      peer: { condition: service_started }
+    networks: [ledger]
+
+  # Operator commands (keys anchor-status, anchor-run, anchor-verify, anchor-certificate) read the ledger too.
+  tools:
+    environment:
+      <<: *anchor-env
+      KUBER_FABRIC_KEY: /fabric/client/key.pem   # tools runs keys-cli as root, without the core's entrypoint
+    volumes:
+      - ${KUBER_HOME:?missing}/fabric/core:/fabric:ro
+    networks: [default, ledger]
+
+networks:
+  ledger: { internal: true }
+
+volumes:
+  ledger-orderer: {}
+  ledger-peer: {}

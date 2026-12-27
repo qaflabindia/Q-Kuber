@@ -1,0 +1,1056 @@
+[
+  {
+    "id": "AP-01",
+    "group": "Accounts Payable (AP)",
+    "what": "Invoice collection and data extraction",
+    "who": "Accounts payable analyst",
+    "why": "Avoid incomplete liabilities",
+    "where": "Invoice inbox",
+    "when": "Before staging an invoice",
+    "how": "Group pages by invoice, then extract header fields, then recalculate gross",
+    "input": [
+      "Header page (page, supplier, number, date, net)",
+      "Tax page (page, number, tax)"
+    ],
+    "process": [
+      "Group pages by invoice",
+      "Extract header fields",
+      "Recalculate gross"
+    ],
+    "output": "One Orchid-Tools invoice OT-14 dated 8 April 2026. Net 12500, tax 2250, gross 14750. Cite P1 and P2.",
+    "example": "12500 + 2250 = 14750.",
+    "question": "Extract and total a two-page invoice (header page, supplier, number, date, net and tax page, number, tax). Header page: P1 Orchid-Tools OT-14 2026-04-08 12500; Tax page: P2 OT-14 2250",
+    "boundary": "Extract and total a two-page invoice (header page, supplier, number, date, net and tax page, number, tax). Header page: P1 Orchid-Tools OT-14 2026-04-08 12500; Tax page: P2 OT-41 2250",
+    "recovery": "Keep the pages separate. Request the OT-14 tax page before deriving its gross.",
+    "proof": "Page identifiers, OCR text, extracted fields and staging count",
+    "primitive": "Extraction",
+    "checks": [
+      "OT-14",
+      "14750",
+      "P2",
+      "Orchid-Tools",
+      "2026-04-08",
+      "P1",
+      "Net 12500",
+      "tax 2250"
+    ],
+    "boundaryChecks": [
+      "OT-14",
+      "OT-41",
+      "request",
+      "mismatch",
+      "separate"
+    ]
+  },
+  {
+    "id": "AP-02",
+    "group": "Accounts Payable (AP)",
+    "what": "Purchase order, invoice and goods receipt matching",
+    "who": "Accounts payable analyst",
+    "why": "Prevent payment for undelivered goods",
+    "where": "Purchasing receipts",
+    "when": "Before invoice approval",
+    "how": "Match item and unit rate, then compare delivered and billed quantities, then isolate excess",
+    "input": [
+      "Order (reference, units, unit price)",
+      "Receipt (reference, accepted units)",
+      "Bill (reference, units, price)"
+    ],
+    "process": [
+      "Match item and unit rate",
+      "Compare delivered and billed quantities",
+      "Isolate excess"
+    ],
+    "output": "92 units match for 23000. Hold B71 for review of 8 excess units worth 2000.",
+    "example": "92 × 250 = 23000. (100 − 92) × 250 = 2000.",
+    "question": "Match order, receipt and bill for the same item with zero tolerance (reference, quantity, unit price). Order: PO-71 100 250; Accepted: GR-71 92; Bill: B71 100 250",
+    "boundary": "Match order, receipt and bill for the same item with zero tolerance (reference, quantity, unit price). Order: PO-71 100 250; Accepted: missing; Bill: B71 100 250",
+    "recovery": "Request the receipt and withhold approval. The purchase order alone cannot prove delivery.",
+    "proof": "PO, receipt and invoice line references, quantity exception and review state",
+    "primitive": "Matching",
+    "checks": [
+      "23000",
+      "2000",
+      "Hold",
+      "92 units matched",
+      "8 excess billed",
+      "B71"
+    ],
+    "boundaryChecks": [
+      "receipt",
+      "Hold",
+      "Missing receipt"
+    ]
+  },
+  {
+    "id": "AP-03",
+    "group": "Accounts Payable (AP)",
+    "what": "Duplicate invoice detection",
+    "who": "Accounts payable analyst",
+    "why": "Prevent a second liability",
+    "where": "Vendor invoice register",
+    "when": "On intake across channels",
+    "how": "Normalise references per policy, then scope by supplier, then compare active records",
+    "input": [
+      "Supplier ID",
+      "Original invoice numbers",
+      "Active liabilities"
+    ],
+    "process": [
+      "Normalise references per policy",
+      "Scope by supplier",
+      "Compare active records"
+    ],
+    "output": "Hold A against V1 INV/0042. B belongs to another supplier and does not match V1.",
+    "example": "Normalised INV42 matches only within the same supplier.",
+    "question": "Check active invoice duplicates per supplier and ignore case, punctuation and leading numeric zeros. Active: V1 INV/0042 11800; Imports: A V1 inv-42 11800, B V2 inv-42 11800",
+    "boundary": "Check active invoice duplicates per supplier and ignore case, punctuation and leading numeric zeros. Active: V1 INV/0042 11800; Imports: C V1 missing 11800",
+    "recovery": "Flag a possible match and request its original number. Do not infer identity from amount alone.",
+    "proof": "Source channel IDs, supplier-scoped comparison and active liability count",
+    "primitive": "Matching",
+    "checks": [
+      "V1",
+      "V2",
+      "hold",
+      "hold duplicate",
+      "V2: no match",
+      "INV42"
+    ],
+    "boundaryChecks": [
+      "C",
+      "request",
+      "number",
+      "unconfirmed"
+    ]
+  },
+  {
+    "id": "AP-04",
+    "group": "Accounts Payable (AP)",
+    "what": "General ledger and cost centre coding",
+    "who": "Accounts payable analyst",
+    "why": "Route costs to the accountable team",
+    "where": "Invoice coding workbench",
+    "when": "Before drafting the journal",
+    "how": "Classify each line, then apply cost-centre rule, then reconcile coded total",
+    "input": [
+      "Invoice lines",
+      "Approved coding map"
+    ],
+    "process": [
+      "Classify each line",
+      "Apply cost-centre rule",
+      "Reconcile coded total"
+    ],
+    "output": "Paper 950 to 6101 ADMIN. Gloves 1450 to 6202 PLANT. Total 2400.",
+    "example": "950 + 1450 = 2400.",
+    "question": "Code invoice lines using the approved GL and cost centre map. Map: paper 6101 ADMIN, gloves 6202 PLANT; Lines: paper 950, gloves 1450",
+    "boundary": "Code invoice lines using the approved GL and cost centre map. Map: paper 6101 ADMIN, gloves 6202 PLANT; Lines: paper 950, calibration 1450",
+    "recovery": "Code only the paper. Leave 1450 unmapped for controller review.",
+    "proof": "Invoice line IDs, policy revision, mapping trace and coding total",
+    "primitive": "Classification",
+    "checks": [
+      "6101",
+      "ADMIN",
+      "6202",
+      "PLANT",
+      "2400",
+      "6101 ADMIN",
+      "6202 PLANT",
+      "Coded 2400"
+    ],
+    "boundaryChecks": [
+      "1450",
+      "unmapped",
+      "6101",
+      "Unmapped 1450",
+      "6101 ADMIN"
+    ]
+  },
+  {
+    "id": "AP-05",
+    "group": "Accounts Payable (AP)",
+    "what": "Vendor statement reconciliation",
+    "who": "Accounts payable analyst",
+    "why": "Identify missing supplier credits",
+    "where": "Vendor reconciliation",
+    "when": "At statement cut-off",
+    "how": "Match document identifiers, then isolate unmatched credits, then bridge balances",
+    "input": [
+      "Supplier statement",
+      "Payable ledger"
+    ],
+    "process": [
+      "Match document identifiers",
+      "Isolate unmatched credits",
+      "Bridge balances"
+    ],
+    "output": "Vendor balance 20300. Ledger balance 21500. Ledger exceeds statement by 1200. Obtain CN4 before adjusting.",
+    "example": "14000 + 7500 − 1200 = 20300.",
+    "question": "Reconcile a vendor statement to the same bills in the ledger. Bills: B1 14000, B2 7500; Statement-only credit: CN4 1200",
+    "boundary": "Reconcile a vendor statement to the same bills in the ledger. Bills: B1 14000, B2 7500; Statement-only credit: unknown 1200",
+    "recovery": "Show the 1200 unresolved difference. Request the supplier reference instead of inventing a credit note.",
+    "proof": "Matched balances, unmatched reference and reconciliation bridge",
+    "primitive": "Reconciliation",
+    "checks": [
+      "20300",
+      "21500",
+      "CN4",
+      "higher by 1200"
+    ],
+    "boundaryChecks": [
+      "1200",
+      "Request",
+      "reference",
+      "Ledger 21500",
+      "statement 20300"
+    ]
+  },
+  {
+    "id": "AP-06",
+    "group": "Accounts Payable (AP)",
+    "what": "Payment proposal preparation",
+    "who": "Accounts payable analyst",
+    "why": "Protect the cash limit and approval order",
+    "where": "Payment proposals",
+    "when": "At the scheduled payment run",
+    "how": "Exclude blocked bills, then apply due-date ordering, then calculate unused cash",
+    "input": [
+      "Cash limit",
+      "Eligible bills",
+      "Priority rule"
+    ],
+    "process": [
+      "Exclude blocked bills",
+      "Apply due-date ordering",
+      "Calculate unused cash"
+    ],
+    "output": "Propose P1 for 9000. Exclude disputed P3 and defer P2 for insufficient funds. Leave 6000. Treasury approval is pending.",
+    "example": "15000 − 9000 = 6000, below P2 by 200.",
+    "question": "Prepare a payment proposal by due date, approved full bills only, with Treasury review. Cash limit: 15000; Bills (id, due day, amount, state): P1 3 9000 approved, P2 5 6200 approved, P3 2 5000 disputed",
+    "boundary": "Prepare a payment proposal by due date, approved full bills only, with Treasury review. Cash limit: 15000; Bills (id, due day, amount, state): P1 3 9000 unverified",
+    "recovery": "Hold P1 pending beneficiary verification and fresh approval. No amount is eligible.",
+    "proof": "Eligibility decision, rejected items, approval state and absence of bank submission",
+    "primitive": "Orchestration",
+    "checks": [
+      "P1",
+      "P2",
+      "P3",
+      "6000",
+      "Treasury",
+      "9000: propose",
+      "exclude disputed",
+      "defer for insufficient cash",
+      "Remaining 6000"
+    ],
+    "boundaryChecks": [
+      "P1",
+      "hold",
+      "verification",
+      "Remaining 15000",
+      "fresh approval"
+    ]
+  },
+  {
+    "id": "AP-07",
+    "group": "Accounts Payable (AP)",
+    "what": "Vendor payment status enquiries",
+    "who": "Accounts payable analyst",
+    "why": "Distinguish payment instructions from settlement",
+    "where": "Payment status",
+    "when": "When a supplier asks about a bill",
+    "how": "Trace confirmed allocations, then separate pending amounts, then calculate remaining liability",
+    "input": [
+      "Invoice",
+      "Bank confirmation",
+      "Approval trail"
+    ],
+    "process": [
+      "Trace confirmed allocations",
+      "Separate pending amounts",
+      "Calculate remaining liability"
+    ],
+    "output": "R9 confirms 15000 settled on 17 April. The remaining 9000 is approved but unconfirmed. B4 is partially paid.",
+    "example": "24000 − 15000 = 9000 open.",
+    "question": "Draft a supplier payment status reply. Bill: B4 24000; Bank-confirmed: R9 15000 2026-04-17; Awaiting confirmation: approved 9000",
+    "boundary": "Draft a supplier payment status reply. Bill: B4 24000; Bank-confirmed: none; Awaiting confirmation: instructed 24000",
+    "recovery": "Report 24000 instructed but unconfirmed, pending bank evidence.",
+    "proof": "Bank status, invoice allocation and unsent response draft",
+    "primitive": "Validation",
+    "checks": [
+      "R9",
+      "15000",
+      "9000",
+      "settled via R9",
+      "Open 9000",
+      "unconfirmed"
+    ],
+    "boundaryChecks": [
+      "24000",
+      "unconfirmed",
+      "0 settled",
+      "instructed"
+    ]
+  },
+  {
+    "id": "AP-08",
+    "group": "Accounts Payable (AP)",
+    "what": "Advance payment tracking",
+    "who": "Accounts payable analyst",
+    "why": "Avoid reusing an exhausted advance",
+    "where": "Vendor advance ledger",
+    "when": "Before net settlement",
+    "how": "Deduct earlier applications, then limit use to the available amount, then calculate residual payable",
+    "input": [
+      "Advance",
+      "Application history",
+      "Eligible bill"
+    ],
+    "process": [
+      "Deduct earlier applications",
+      "Limit use to the available amount",
+      "Calculate residual payable"
+    ],
+    "output": "17000 is available. Apply at most 17000 to B8, leaving zero advance and 4000 payable.",
+    "example": "30000 − 8500 − 4500 = 17000. 21000 − 17000 = 4000.",
+    "question": "Calculate the maximum same-vendor advance application. Advance: A8 V8 30000; Earlier applications: 8500, 4500; Bill: B8 V8 21000",
+    "boundary": "Calculate the maximum same-vendor advance application. Advance: A8 V8 30000; Earlier applications: 8500, 4500; Bill: B8 V7 21000",
+    "recovery": "Apply zero. Keep 17000 with V8 and the entire V7 bill of 21000 open.",
+    "proof": "Advance ID, historical allocation IDs, remaining balances and supplier scope",
+    "primitive": "Reconciliation",
+    "checks": [
+      "17000",
+      "4000",
+      "Advance left 0",
+      "payable 4000"
+    ],
+    "boundaryChecks": [
+      "17000",
+      "21000",
+      "0",
+      "Different vendors",
+      "Apply at most 0"
+    ]
+  },
+  {
+    "id": "AR-01",
+    "group": "Accounts Receivable (AR)",
+    "what": "Customer invoice generation",
+    "who": "Receivables analyst",
+    "why": "Verify the amount requested from the customer",
+    "where": "Sales invoicing",
+    "when": "Once delivery is accepted",
+    "how": "Multiply delivered units by price, then deduct discount, then apply supplied tax rate",
+    "input": [
+      "Customer order",
+      "Accepted quantity",
+      "Fixture tax rate"
+    ],
+    "process": [
+      "Multiply delivered units by price",
+      "Deduct discount",
+      "Apply supplied tax rate"
+    ],
+    "output": "C7 SO7 draft for 6 units. Subtotal 7500, base 7000, tax 1260, total 8260. No issued number.",
+    "example": "(6 × 1250 − 500) × 1.18 = 8260.",
+    "question": "Draft a customer invoice without assigning an official number. Customer: C7; Order: SO7; Accepted units: 6; Unit price: 1250; Flat discount: 500; Test tax on discounted amount (%): 18",
+    "boundary": "Draft a customer invoice without assigning an official number. Customer: C7; Order: SO7; Accepted units: 6; Unit price: 1250; Flat discount: 500; Test tax on discounted amount (%): missing",
+    "recovery": "Show base 7000 and request the classification. Do not finalise the tax or gross.",
+    "proof": "Source order, draft totals, tax basis and absence of issued invoice",
+    "primitive": "Computation",
+    "checks": [
+      "SO7",
+      "7000",
+      "1260",
+      "8260",
+      "Unnumbered draft",
+      "7500",
+      "Tax 1260"
+    ],
+    "boundaryChecks": [
+      "7000",
+      "classification",
+      "Request"
+    ]
+  },
+  {
+    "id": "AR-02",
+    "group": "Accounts Receivable (AR)",
+    "what": "Cash receipt identification and allocation",
+    "who": "Receivables analyst",
+    "why": "Apply cash only to supported invoices",
+    "where": "Cash application",
+    "when": "On receipt of remittance",
+    "how": "Identify payer, then follow remittance sequence, then compare allocation with bank total",
+    "input": [
+      "Bank reference",
+      "Remittance",
+      "Open invoices"
+    ],
+    "process": [
+      "Identify payer",
+      "Follow remittance sequence",
+      "Compare allocation with bank total"
+    ],
+    "output": "R51 allocates 12000 to I1 and 5500 to I2. I1 closes, I2 has 2500 open and unused cash is zero.",
+    "example": "17500 − 12000 = 5500. 8000 − 5500 = 2500.",
+    "question": "Allocate the receipt to the listed invoices in remittance order for the same customer only. Receipt: R51 C5 17500; Invoices: I1 C5 12000, I2 C5 8000",
+    "boundary": "Allocate the receipt to the listed invoices in remittance order for the same customer only. Receipt: R51 C5 17500; Invoices: I1 C6 12000, I2 C6 8000",
+    "recovery": "Keep all 17500 unapplied and seek payer clarification. Neither C6 invoice should change.",
+    "proof": "Bank reference, payer mapping, allocation split and residual balances",
+    "primitive": "Matching",
+    "checks": [
+      "I1",
+      "I2",
+      "5500",
+      "2500",
+      "I1: allocate 12000",
+      "I2: allocate 5500",
+      "open 2500",
+      "Unapplied 0"
+    ],
+    "boundaryChecks": [
+      "17500",
+      "unapplied",
+      "payer",
+      "mismatch"
+    ]
+  },
+  {
+    "id": "AR-03",
+    "group": "Accounts Receivable (AR)",
+    "what": "Unapplied cash resolution",
+    "who": "Receivables analyst",
+    "why": "Keep ambiguous receipts out of settled balances",
+    "where": "Unapplied receipts",
+    "when": "During cash exception review",
+    "how": "Filter by confirmed payer, then compare references, then check residual amounts",
+    "input": [
+      "Unidentified receipt",
+      "Payer trace",
+      "Candidate invoices"
+    ],
+    "process": [
+      "Filter by confirmed payer",
+      "Compare references",
+      "Check residual amounts"
+    ],
+    "output": "Match U3 to C2 X2 for 7600. C1 X1 remains open. Zero unapplied cash would remain.",
+    "example": "7600 − 7600 = 0 after the supported match.",
+    "question": "Resolve an unapplied receipt against one open invoice using verified remittance. Receipt: U3 7600; Open invoices: C1 X1 7600, C2 X2 7600; Remittance: C2 X2",
+    "boundary": "Resolve an unapplied receipt against one open invoice using verified remittance. Receipt: U3 7600; Open invoices: C1 X1 7600, C2 X2 7600; Remittance: missing",
+    "recovery": "List both candidates and retain 7600 unapplied pending remittance evidence.",
+    "proof": "Receipt ID, candidate list, remittance reference and suspense balance",
+    "primitive": "Matching",
+    "checks": [
+      "C2",
+      "X2",
+      "X1",
+      "Match U3",
+      "Unapplied 0",
+      "Still open: C1 X1"
+    ],
+    "boundaryChecks": [
+      "7600",
+      "unapplied",
+      "X1",
+      "X2",
+      "verified remittance"
+    ]
+  },
+  {
+    "id": "AR-04",
+    "group": "Accounts Receivable (AR)",
+    "what": "Customer account reconciliation",
+    "who": "Receivables analyst",
+    "why": "Resolve customer disputes over missing credits",
+    "where": "Customer statements",
+    "when": "At statement review",
+    "how": "Roll forward the customer ledger, then compare stated balance, then explain difference",
+    "input": [
+      "Opening balance",
+      "Sales",
+      "Receipts",
+      "Credit notes"
+    ],
+    "process": [
+      "Roll forward the customer ledger",
+      "Compare stated balance",
+      "Explain difference"
+    ],
+    "output": "The ledger shows 27000 due. The customer balance is 1500 higher because CN9 is missing from their records.",
+    "example": "22000 + 18500 − 12000 − 1500 = 27000.",
+    "question": "Reconcile the customer balance and explain the difference. Opening: 22000; Sales: 18500; Receipts: 12000; Ledger credit: CN9 1500; Customer balance: 28500; Customer confirms missing credit: yes",
+    "boundary": "Reconcile the customer balance and explain the difference. Opening: 22000; Sales: 18500; Receipts: 12000; Ledger credit: CN9 1500; Customer balance: 28500; Customer confirms missing credit: no",
+    "recovery": "The 1500 discrepancy agrees numerically with the ledger credit. Keep its cause unresolved until the customer confirms.",
+    "proof": "Ledger roll-forward, comparison, referenced credit note and remaining difference",
+    "primitive": "Reconciliation",
+    "checks": [
+      "27000",
+      "1500",
+      "CN9",
+      "Customer higher"
+    ],
+    "boundaryChecks": [
+      "1500",
+      "Unresolved",
+      "Request transaction detail"
+    ]
+  },
+  {
+    "id": "AR-05",
+    "group": "Accounts Receivable (AR)",
+    "what": "Receivables ageing preparation",
+    "who": "Receivables analyst",
+    "why": "Prioritise collection by due date",
+    "where": "Receivables ageing",
+    "when": "At 30 April cut-off",
+    "how": "Subtract due date from cut-off, then bucket each open amount, then tie to receivables",
+    "input": [
+      "Invoice due dates",
+      "Outstanding amounts",
+      "Ageing bands"
+    ],
+    "process": [
+      "Subtract due date from cut-off",
+      "Bucket each open amount",
+      "Tie to receivables"
+    ],
+    "output": "I1 current at 0 days for 3000. I2 at 30 days for 4200 in 1–30. I3 at 31 days for 5100 in 31–60. Total 12300.",
+    "example": "3000 + 4200 + 5100 = 12300.",
+    "question": "Age open invoices by due date in days using current, 1–30, 31–60 and over 60 buckets. Cut-off: 2026-04-30; Invoices: I1 2026-04-30 3000, I2 2026-03-31 4200, I3 2026-03-30 5100",
+    "boundary": "Age open invoices by due date in days using current, 1–30, 31–60 and over 60 buckets. Cut-off: 2026-04-30; Invoices: I4 missing 7500",
+    "recovery": "Keep 7500 in a separate unresolved bucket and request the due date. Do not substitute invoice date.",
+    "proof": "As-of snapshot, days per invoice, bucket totals and ledger tie-out",
+    "primitive": "Computation",
+    "checks": [
+      "30",
+      "31",
+      "12300",
+      "0 days (current)",
+      "1–30 4200",
+      "31–60 5100"
+    ],
+    "boundaryChecks": [
+      "7500",
+      "unresolved",
+      "request due date"
+    ]
+  },
+  {
+    "id": "AR-06",
+    "group": "Accounts Receivable (AR)",
+    "what": "Overdue payment reminders",
+    "who": "Receivables analyst",
+    "why": "Avoid contacting customers about disputed or current items",
+    "where": "Collections queue",
+    "when": "Before reminder approval",
+    "how": "Exclude disputed and current items, then sum eligible amounts, then draft reminder for review",
+    "input": [
+      "Open invoices",
+      "Dispute flags",
+      "Cut-off"
+    ],
+    "process": [
+      "Exclude disputed and current items",
+      "Sum eligible amounts",
+      "Draft reminder for review"
+    ],
+    "output": "Reminder names A3 only, 5600 overdue by 10 days. Internal exclusions identify disputed B3 and not-yet-due C4.",
+    "example": "30 April less 20 April = 10 days.",
+    "question": "Draft an unsent reminder for overdue undisputed invoices and separate internal exclusions. Customer: C3; Cut-off: 2026-04-30; Invoices: A3 2026-04-20 5600 open, B3 2026-04-05 1900 disputed, C4 2026-05-01 3000 open",
+    "boundary": "Draft an unsent reminder for overdue undisputed invoices and separate internal exclusions. Customer: C3; Cut-off: 2026-04-30; Invoices: B3 2026-04-05 1900 disputed, C4 2026-05-01 3000 open",
+    "recovery": "Suppress the reminder. Keep B3 in dispute review and C4 outside the overdue queue.",
+    "proof": "Eligible and suppressed references, draft text, approval state and no delivery event",
+    "primitive": "Orchestration",
+    "checks": [
+      "A3",
+      "5600",
+      "10",
+      "Unsent draft",
+      "B3 disputed",
+      "C4 no overdue amount"
+    ],
+    "boundaryChecks": [
+      "Suppress",
+      "B3",
+      "C4",
+      "Suppress reminder"
+    ]
+  },
+  {
+    "id": "AR-07",
+    "group": "Accounts Receivable (AR)",
+    "what": "Credit note processing",
+    "who": "Receivables analyst",
+    "why": "Prevent over-crediting a customer",
+    "where": "Sales returns",
+    "when": "After a verified return",
+    "how": "Validate returned units, then reverse price and tax proportionately, then calculate remaining due",
+    "input": [
+      "Original invoice",
+      "Returned quantity",
+      "Fixture tax rate"
+    ],
+    "process": [
+      "Validate returned units",
+      "Reverse price and tax proportionately",
+      "Calculate remaining due"
+    ],
+    "output": "Credit I7 for 800 base plus 80 tax, gross 880. Remaining due 3520.",
+    "example": "4400 − 2 × 400 × 1.10 = 3520.",
+    "question": "Calculate the draft return credit on an unpaid invoice. Invoice: I7; Original units: 10; Price: 400; Test tax (%): 10; Already credited units: 0; Accepted return units: 2",
+    "boundary": "Calculate the draft return credit on an unpaid invoice. Invoice: I7; Original units: 10; Price: 400; Test tax (%): 10; Already credited units: 9; Accepted return units: 2",
+    "recovery": "Hold the request. Only one unit remains eligible. Reconcile the prior credit before any new draft.",
+    "proof": "Original invoice, return authorisation, earlier credits and balance after proposed credit",
+    "primitive": "Validation",
+    "checks": [
+      "800",
+      "880",
+      "3520",
+      "tax reversal 80",
+      "Due 3520"
+    ],
+    "boundaryChecks": [
+      "1",
+      "Hold",
+      "Review earlier credits"
+    ]
+  },
+  {
+    "id": "AR-08",
+    "group": "Accounts Receivable (AR)",
+    "what": "Deduction and short-payment identification",
+    "who": "Receivables analyst",
+    "why": "Separate supported deductions from unexplained shortfalls",
+    "where": "Collections exceptions",
+    "when": "When a receipt is below the billed amount",
+    "how": "Calculate gross shortfall, then separate verified deductions, then flag unexplained residual",
+    "input": [
+      "Invoice value",
+      "Receipt",
+      "Deduction evidence"
+    ],
+    "process": [
+      "Calculate gross shortfall",
+      "Separate verified deductions",
+      "Flag unexplained residual"
+    ],
+    "output": "Shortfall 3250. D8 supports 2000 and leaves 1250 unresolved for collection review.",
+    "example": "50000 − 46750 − 2000 = 1250.",
+    "question": "Split a short payment into documented deductions and unresolved amount. Invoice: I8 50000; Receipt: R8 46750; Deduction: D8 2000 verified",
+    "boundary": "Split a short payment into documented deductions and unresolved amount. Invoice: I8 50000; Receipt: R8 46750; Deduction: D8 2000 claimed",
+    "recovery": "Keep 3250 unresolved, including the claimed 2000. Request evidence and do not write off the difference.",
+    "proof": "Invoice, remittance, deduction certificate and residual exception record",
+    "primitive": "Reconciliation",
+    "checks": [
+      "3250",
+      "2000",
+      "1250",
+      "supported 2000",
+      "unresolved 1250"
+    ],
+    "boundaryChecks": [
+      "3250",
+      "unresolved",
+      "supported 0",
+      "Request evidence"
+    ]
+  },
+  {
+    "id": "R2R-01",
+    "group": "Record to Report (R2R)",
+    "what": "Journal entry preparation",
+    "who": "Financial accountant",
+    "why": "Prevent unbalanced or miscoded journals",
+    "where": "Journal workbench",
+    "when": "On receipt of expense evidence",
+    "how": "Identify debit and credit, then verify totals, then present draft for review",
+    "input": [
+      "Payment voucher",
+      "Account map"
+    ],
+    "process": [
+      "Identify debit and credit",
+      "Verify totals",
+      "Present draft for review"
+    ],
+    "output": "J9 debits 6100 for 12500 and credits 1100 for 12500. Imbalance zero.",
+    "example": "12500 − 12500 = 0.",
+    "question": "Prepare a balanced journal from this voucher with no other accounts permitted. Voucher: J9; Expense: rent 6100 12500; Paid by: bank 1100 12500",
+    "boundary": "Prepare a balanced journal from this voucher with no other accounts permitted. Voucher: J9; Expense: rent 6100 12500; Paid by: bank 1100 12000",
+    "recovery": "Hold the unbalanced draft. Request evidence for the missing credit of 500 without using a plug.",
+    "proof": "Voucher, account mapping, draft journal lines and approval status",
+    "primitive": "Classification",
+    "checks": [
+      "6100",
+      "1100",
+      "12500",
+      "debit rent",
+      "credit bank",
+      "Imbalance 0"
+    ],
+    "boundaryChecks": [
+      "500",
+      "Hold",
+      "missing credit"
+    ]
+  },
+  {
+    "id": "R2R-02",
+    "group": "Record to Report (R2R)",
+    "what": "Recurring journal postings",
+    "who": "Financial accountant",
+    "why": "Avoid repeating scheduled entries",
+    "where": "Recurring journals",
+    "when": "At month-end recurrence",
+    "how": "List scheduled periods, then remove completed periods, then calculate unposted amount",
+    "input": [
+      "Schedule",
+      "Monthly amount",
+      "Prior occurrence log"
+    ],
+    "process": [
+      "List scheduled periods",
+      "Remove completed periods",
+      "Calculate unposted amount"
+    ],
+    "output": "Only April is pending. Reference S4-2026-04, debit maintenance 3600 and credit accrued expenses 3600.",
+    "example": "3 scheduled periods less 2 complete = 1 outstanding.",
+    "question": "List monthly draft journals still due and include schedule-period references. Schedule: S4; Monthly amount: 3600; Debit: maintenance; Credit: accrued expenses; First month: 2026-02; Through: 2026-04; Complete: 2026-02, 2026-03",
+    "boundary": "List monthly draft journals still due and include schedule-period references. Schedule: S4; Monthly amount: 3600; Debit: maintenance; Credit: accrued expenses; First month: 2026-02; Through: 2026-04; Complete: 2026-02, 2026-03, 2026-04",
+    "recovery": "No further entry is due. Cite the April occurrence and prevent a duplicate.",
+    "proof": "Schedule definition, occurrence keys, existing journals and retry count",
+    "primitive": "Orchestration",
+    "checks": [
+      "S4",
+      "3600",
+      "April",
+      "S4-2026-04",
+      "debit maintenance",
+      "credit accrued expenses"
+    ],
+    "boundaryChecks": [
+      "S4",
+      "2026-04",
+      "No further",
+      "complete through"
+    ]
+  },
+  {
+    "id": "R2R-03",
+    "group": "Record to Report (R2R)",
+    "what": "Accrual and provision calculations",
+    "who": "Financial accountant",
+    "why": "Recognise incurred costs without double counting",
+    "where": "Close estimates",
+    "when": "At 30 April cut-off",
+    "how": "Subtract invoiced expenses, then apply provision rate, then deduct existing provision",
+    "input": [
+      "Incurred services",
+      "Billed amounts",
+      "Provision policy"
+    ],
+    "process": [
+      "Subtract invoiced expenses",
+      "Apply provision rate",
+      "Deduct existing provision"
+    ],
+    "output": "Accrual 9500. Provision target 2400, top-up 1500. Combined new expense 11000.",
+    "example": "(28000 − 18500) + (60000 × 4% − 900) = 11000.",
+    "question": "Calculate the service accrual and separate warranty provision adjustment. Services incurred: 28000; Recognised invoices: 18500; Warranty exposure: 60000; Existing provision: 900; Policy rate (%): 4",
+    "boundary": "Calculate the service accrual and separate warranty provision adjustment. Services incurred: 28000; Recognised invoices: 18500; Warranty exposure: 60000; Existing provision: 900; Policy rate (%): missing",
+    "recovery": "Calculate only the service accrual of 9500. Request the approved rate before computing the warranty adjustment.",
+    "proof": "Service evidence, invoice list, rate policy and provision roll-forward",
+    "primitive": "Computation",
+    "checks": [
+      "9500",
+      "2400",
+      "1500",
+      "11000",
+      "target 2400",
+      "adjustment 1500",
+      "expense 11000"
+    ],
+    "boundaryChecks": [
+      "9500",
+      "rate",
+      "Request"
+    ]
+  },
+  {
+    "id": "R2R-04",
+    "group": "Record to Report (R2R)",
+    "what": "Prepaid expense amortisation",
+    "who": "Financial accountant",
+    "why": "Allocate expense to the correct service months",
+    "where": "Prepaid schedule",
+    "when": "At monthly recognition",
+    "how": "Divide by covered months, then identify current release, then calculate remaining asset",
+    "input": [
+      "Coverage period",
+      "Prepaid cost",
+      "Prior releases"
+    ],
+    "process": [
+      "Divide by covered months",
+      "Identify current release",
+      "Calculate remaining asset"
+    ],
+    "output": "April expense 2000, cumulative expense 6000, remaining prepaid 18000.",
+    "example": "24000 ÷ 12 = 2000. 24000 − 3 × 2000 = 18000.",
+    "question": "Calculate equal monthly prepaid releases through the selected month. Policy: PP1; Prepaid: 24000; Months: 12; First month: 2026-02; Through: 2026-04",
+    "boundary": "Calculate equal monthly prepaid releases through the selected month. Policy: PP1; Prepaid: 24000; Months: 12; First month: 2026-05; Through: 2026-04",
+    "recovery": "No release before service starts. April expense zero and prepaid asset 24000.",
+    "proof": "Coverage dates, monthly schedule, prior releases and ending asset balance",
+    "primitive": "Computation",
+    "checks": [
+      "2000",
+      "6000",
+      "18000",
+      "month expense 2000",
+      "prepaid asset 18000"
+    ],
+    "boundaryChecks": [
+      "0",
+      "24000",
+      "month expense 0",
+      "prepaid asset 24000"
+    ]
+  },
+  {
+    "id": "R2R-05",
+    "group": "Record to Report (R2R)",
+    "what": "General ledger reconciliation",
+    "who": "Financial accountant",
+    "why": "Explain control account differences",
+    "where": "GL reconciliation",
+    "when": "Before close approval",
+    "how": "Sum detailed balances, then compare with control account, then trace unmatched amount",
+    "input": [
+      "GL balance",
+      "Subledger detail",
+      "Reconciling journal"
+    ],
+    "process": [
+      "Sum detailed balances",
+      "Compare with control account",
+      "Trace unmatched amount"
+    ],
+    "output": "The subledger is 44500 and GL is 2000 higher. The active J17 accounts for the gap. Review its source.",
+    "example": "46500 − (21000 + 15500 + 8000) = 2000.",
+    "question": "Reconcile the payable control credit against vendor credits and a GL-only credit. Control: 46500; Vendor credits: V1 21000, V2 15500, V3 8000; Journal: J17 2000 active",
+    "boundary": "Reconcile the payable control credit against vendor credits and a GL-only credit. Control: 46500; Vendor credits: V1 21000, V2 15500, V3 8000; Journal: J17 2000 reversed",
+    "recovery": "Exclude the reversed journal and keep the full 2000 gap open for investigation.",
+    "proof": "Control balance, subledger listing, journal lifecycle and reconciliation bridge",
+    "primitive": "Reconciliation",
+    "checks": [
+      "44500",
+      "2000",
+      "J17",
+      "Unexplained 0",
+      "active"
+    ],
+    "boundaryChecks": [
+      "2000",
+      "Unexplained",
+      "reversed",
+      "Unexplained 2000"
+    ]
+  },
+  {
+    "id": "R2R-06",
+    "group": "Record to Report (R2R)",
+    "what": "Intercompany reconciliation",
+    "who": "Financial accountant",
+    "why": "Prevent unmatched elimination entries",
+    "where": "Intercompany close",
+    "when": "Before elimination",
+    "how": "Pair reciprocal accounts, then compare magnitudes, then identify timing items",
+    "input": [
+      "Counterparty ledgers",
+      "Transfer reference",
+      "Common currency"
+    ],
+    "process": [
+      "Pair reciprocal accounts",
+      "Compare magnitudes",
+      "Identify timing items"
+    ],
+    "output": "87000 matches. A exceeds B by 5000 attributable to IC5. Hold the difference for cut-off review.",
+    "example": "92000 − 87000 = 5000.",
+    "question": "Match reciprocal balances before elimination using only the supplied currencies. Receivable: A INR 92000; Payable: B INR 87000; Receivable-only shipment: IC5 5000",
+    "boundary": "Match reciprocal balances before elimination using only the supplied currencies. Receivable: A INR 92000; Payable: B USD 1100; Receivable-only shipment: none",
+    "recovery": "Request the approved translation basis and rate. Leave the common-currency difference unresolved.",
+    "proof": "Reciprocal ledger IDs, common period, currency basis and unmatched shipment",
+    "primitive": "Reconciliation",
+    "checks": [
+      "87000",
+      "5000",
+      "IC5",
+      "Matched INR",
+      "Review IC5"
+    ],
+    "boundaryChecks": [
+      "USD",
+      "rate",
+      "Request approved"
+    ]
+  },
+  {
+    "id": "R2R-07",
+    "group": "Record to Report (R2R)",
+    "what": "Trial balance validation",
+    "who": "Financial accountant",
+    "why": "Detect arithmetic imbalances before reporting",
+    "where": "Trial balance",
+    "when": "At reporting cut-off",
+    "how": "Total each side, then compare balances, then identify imbalance direction",
+    "input": [
+      "Debit balances",
+      "Credit balances"
+    ],
+    "process": [
+      "Total each side",
+      "Compare balances",
+      "Identify imbalance direction"
+    ],
+    "output": "Debits 35500 exceed credits 34800 by 700. TB4 fails the balance check.",
+    "example": "35500 − 34800 = 700.",
+    "question": "Validate the trial balance and state whether agreement proves completeness. Debits: bank 28000, rent 7500; Credits: capital 25000, revenue 9800",
+    "boundary": "Validate the trial balance and state whether agreement proves completeness. Debits: bank 28000, rent 7500; Credits: capital 25000, revenue 10500",
+    "recovery": "Both sides total 35500. Arithmetic passes but completeness still requires source checks.",
+    "proof": "Trial balance snapshot, independent sums and review status",
+    "primitive": "Validation",
+    "checks": [
+      "35500",
+      "34800",
+      "700",
+      "Failed",
+      "excess debits"
+    ],
+    "boundaryChecks": [
+      "35500",
+      "completeness",
+      "does not prove completeness"
+    ]
+  },
+  {
+    "id": "R2R-08",
+    "group": "Record to Report (R2R)",
+    "what": "Suspense account clearing",
+    "who": "Financial accountant",
+    "why": "Resolve only traceable suspense items",
+    "where": "Suspense workbench",
+    "when": "After source identification",
+    "how": "Match references, then propose reclassification, then retain unknown amounts",
+    "input": [
+      "Suspense ledger",
+      "Remittance evidence"
+    ],
+    "process": [
+      "Match references",
+      "Propose reclassification",
+      "Retain unknown amounts"
+    ],
+    "output": "Debit suspense 8400 and credit C4 receivables against I4 for 8400. S2 remains a 1600 credit.",
+    "example": "10000 − 8400 = 1600.",
+    "question": "Propose suspense clearing using only a verified reference. Suspense credits: S1 8400, S2 1600; Remittance (id, credit, customer, invoice, amount): R1 S1 C4 I4 8400",
+    "boundary": "Propose suspense clearing using only a verified reference. Suspense credits: S1 8400, S2 8400; Remittance (id, credit, customer, invoice, amount): R1 missing C4 I4 8400",
+    "recovery": "Do not clear either solely by amount. Request the unique bank trace and retain 16800 in suspense.",
+    "proof": "Suspense references, remittance link, proposed reclassification and open items",
+    "primitive": "Matching",
+    "checks": [
+      "8400",
+      "I4",
+      "1600",
+      "debit suspense",
+      "credit receivables",
+      "S2"
+    ],
+    "boundaryChecks": [
+      "16800",
+      "Request",
+      "unique bank trace"
+    ]
+  },
+  {
+    "id": "R2R-09",
+    "group": "Record to Report (R2R)",
+    "what": "Month-end closing checklist tracking",
+    "who": "Financial accountant",
+    "why": "Avoid closing before dependencies are complete",
+    "where": "Close checklist",
+    "when": "At close readiness review",
+    "how": "Identify incomplete prerequisites, then separate blockers and dependent tasks, then assign next action",
+    "input": [
+      "Task states",
+      "Task dependencies",
+      "Named owners"
+    ],
+    "process": [
+      "Identify incomplete prerequisites",
+      "Separate blockers and dependent tasks",
+      "Assign next action"
+    ],
+    "output": "Keep April open. Mira completes inventory sign-off first, then Ravi reviews trial balance. Bank reconciliation is complete.",
+    "example": "One of three prerequisites is complete. Two remain.",
+    "question": "Assess close readiness and identify the next owner in dependency order. Ordered requirements: bank Treasury complete, inventory Mira overdue, trial-balance Ravi waiting; Controller approval: granted",
+    "boundary": "Assess close readiness and identify the next owner in dependency order. Ordered requirements: bank Treasury complete, inventory Mira complete, trial-balance Ravi complete; Controller approval: missing",
+    "recovery": "Withhold the lock and request evidence of controller approval despite the completed tasks.",
+    "proof": "Checklist snapshot, dependencies, accountable owners and approval event",
+    "primitive": "Orchestration",
+    "checks": [
+      "Mira",
+      "Ravi",
+      "inventory",
+      "Hold close",
+      "trial-balance",
+      "Complete: bank"
+    ],
+    "boundaryChecks": [
+      "controller",
+      "Hold",
+      "approval evidence"
+    ]
+  },
+  {
+    "id": "R2R-10",
+    "group": "Record to Report (R2R)",
+    "what": "Financial statement consolidation",
+    "who": "Financial accountant",
+    "why": "Remove internal transactions from group performance",
+    "where": "Consolidation workbench",
+    "when": "After entity sign-off",
+    "how": "Aggregate entity revenue and expense, then eliminate matched internal activity, then recompute profit",
+    "input": [
+      "Entity statements",
+      "Reciprocal sale",
+      "Elimination scope"
+    ],
+    "process": [
+      "Aggregate entity revenue and expense",
+      "Eliminate matched internal activity",
+      "Recompute profit"
+    ],
+    "output": "Eliminate 20000 from both revenue and expenses. Group revenue 260000, expenses 163000 and profit 97000.",
+    "example": "(160000 + 120000 − 20000) − (95000 + 88000 − 20000) = 97000.",
+    "question": "Consolidate wholly owned entities after eliminating matched internal services only. Entities (name, revenue, expenses): A 160000 95000, B 120000 88000; Internal sale: 20000; Internal expense: 20000",
+    "boundary": "Consolidate wholly owned entities after eliminating matched internal services only. Entities (name, revenue, expenses): A 160000 95000, B 120000 88000; Internal sale: 20000; Internal expense: 18000",
+    "recovery": "Flag 2000 unmatched. Hold certification and request reciprocal evidence before final elimination.",
+    "proof": "Entity statement versions, reciprocal match, elimination schedule and consolidated bridge",
+    "primitive": "Computation",
+    "checks": [
+      "260000",
+      "163000",
+      "97000",
+      "Eliminate 20000",
+      "profit 97000"
+    ],
+    "boundaryChecks": [
+      "2000",
+      "Hold",
+      "Unmatched 2000",
+      "reciprocal evidence"
+    ]
+  }
+]

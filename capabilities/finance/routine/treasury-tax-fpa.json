@@ -1,0 +1,837 @@
+[
+  {
+    "id": "TR-01",
+    "group": "Treasury Operations",
+    "what": "Bank statement retrieval",
+    "who": "Treasury analyst",
+    "why": "Keep the account and reporting period distinct.",
+    "where": "Statement archive",
+    "when": "Before bank reconciliation",
+    "how": "Filter by account and full month. Select the final statement and report its identifier.",
+    "input": [
+      "Account ID",
+      "Statement index",
+      "Period and status"
+    ],
+    "process": [
+      "Filter by account and full month",
+      "Select the final statement and report its identifier"
+    ],
+    "output": "Select S41 for B10.",
+    "example": "Only S41 matches both B10 and April.",
+    "question": "Find the final bank statement. Account: B10; Month: April; Index (id account month state): S31 B10 March final, S41 B10 April final, S42 B20 April final",
+    "boundary": "Find the final bank statement. Account: B10; Month: April; Index (id account month state): S41 B10 April draft, S42 B20 April final",
+    "recovery": "None qualifies. Request the final B10 April statement and keep reconciliation pending.",
+    "proof": "Archive query scope, selected file checksum, source account and period, or missing-file record.",
+    "primitive": "Extraction",
+    "checks": [
+      "S41",
+      "B10"
+    ],
+    "boundaryChecks": [
+      "B10",
+      "final",
+      "pending"
+    ]
+  },
+  {
+    "id": "TR-02",
+    "group": "Treasury Operations",
+    "what": "Bank reconciliation",
+    "who": "Reconciliation officer",
+    "why": "Distinguish unmatched entries from genuine cash differences.",
+    "where": "Bank reconciliation workbench",
+    "when": "At daily cutoff",
+    "how": "Match reference, direction and amount. Bridge closing balances and isolate residuals.",
+    "input": [
+      "Statement entries",
+      "Ledger entries",
+      "Opening balance"
+    ],
+    "process": [
+      "Match reference, direction and amount",
+      "Bridge closing balances and isolate residuals"
+    ],
+    "output": "Statement 12950, ledger 12100. C2 is outstanding at the bank. F1 is unrecorded in the ledger. Both adjust to 12050.",
+    "example": "12950 − 900 = 12100 − 50 = 12050.",
+    "question": "Reconcile bank and ledger by reference and signed amount. Account: B12; Opening: 10000; Bank: R1 3000, F1 -50; Ledger: R1 3000, C2 -900",
+    "boundary": "Reconcile bank and ledger by reference and signed amount. Account: B12; Opening: 0; Bank: R1 3000, R1 3000; Ledger: R1 3000",
+    "recovery": "Do not reuse the ledger entry. Flag the duplicate reference and 3000 residual. Obtain independent bank transaction IDs before clearing.",
+    "proof": "Match pairs, statement page, ledger journal IDs, outstanding items and signed reconciliation totals.",
+    "primitive": "Reconciliation",
+    "checks": [
+      "12950",
+      "12100",
+      "C2",
+      "F1",
+      "12050"
+    ],
+    "boundaryChecks": [
+      "R1",
+      "duplicate",
+      "3000"
+    ]
+  },
+  {
+    "id": "TR-03",
+    "group": "Treasury Operations",
+    "what": "Daily cash position preparation",
+    "who": "Cash manager",
+    "why": "Separate total cash from funds available to spend.",
+    "where": "Daily cash report",
+    "when": "At the end of each banking day",
+    "how": "Sum balances as of the cutoff. Subtract restrictions once.",
+    "input": [
+      "Account balances",
+      "Restricted funds",
+      "Cutoff date"
+    ],
+    "process": [
+      "Sum balances as of the cutoff",
+      "Subtract restrictions once"
+    ],
+    "output": "Gross 25000, restricted 3000 and available 22000.",
+    "example": "18000 + 7000 − 3000 = 22000.",
+    "question": "Report available cash using same-day balances. April day: 15; Accounts (id day balance restricted): A 15 18000 3000, B 15 7000 0",
+    "boundary": "Report available cash using same-day balances. April day: 15; Accounts (id day balance restricted): A 15 18000 0, B 14 7000 0",
+    "recovery": "Report A as confirmed and B as stale. Request the current balance and withhold a combined confirmed total.",
+    "proof": "Balance snapshots with timestamps, restrictions and reconciliation to the reported total.",
+    "primitive": "Computation",
+    "checks": [
+      "25000",
+      "3000",
+      "22000"
+    ],
+    "boundaryChecks": [
+      "B",
+      "stale",
+      "pending"
+    ]
+  },
+  {
+    "id": "TR-04",
+    "group": "Treasury Operations",
+    "what": "Cash flow forecast data aggregation",
+    "who": "Treasury planner",
+    "why": "Avoid treating cash outside the horizon as available liquidity.",
+    "where": "Cash forecast",
+    "when": "At the weekly forecast refresh",
+    "how": "Select flows within the inclusive window. Compute net movement and closing balance.",
+    "input": [
+      "Opening cash",
+      "Dated inflows and outflows",
+      "Forecast window"
+    ],
+    "process": [
+      "Select flows within the inclusive window",
+      "Compute net movement and closing balance"
+    ],
+    "output": "Include R7 and P2. Net inflow 1500, closing cash 9500. Exclude P3.",
+    "example": "8000 + 6000 − 4500 = 9500.",
+    "question": "Forecast cash for confirmed dates only. April days inclusive: 20 26; Opening: 8000; Flows (id day signed amount): R7 21 6000, P2 26 -4500, P3 27 -3000",
+    "boundary": "Forecast cash for confirmed dates only. April days inclusive: 20 26; Opening: 8000; Flows (id day signed amount): R7 unknown 6000, P2 26 -4500",
+    "recovery": "Show 3500 confirmed closing cash, exclude undated R7 and request its expected date.",
+    "proof": "Forecast snapshot, source IDs with dates, exclusion reasons and opening-to-closing bridge.",
+    "primitive": "Computation",
+    "checks": [
+      "1500",
+      "9500",
+      "P3"
+    ],
+    "boundaryChecks": [
+      "R7",
+      "3500",
+      "date"
+    ]
+  },
+  {
+    "id": "TR-05",
+    "group": "Treasury Operations",
+    "what": "Payment file preparation",
+    "who": "Treasury preparer",
+    "why": "Prevent duplicate or unauthorised bank instructions.",
+    "where": "Payment batch preview",
+    "when": "Before independent release review",
+    "how": "Select approved verified items. Check uniqueness and calculate the batch total.",
+    "input": [
+      "Approved items",
+      "Beneficiary validation",
+      "Batch control total"
+    ],
+    "process": [
+      "Select approved verified items",
+      "Check uniqueness and calculate the batch total"
+    ],
+    "output": "Include P1 and P2 only. Two payments total 4200. Exclude P3 pending approval.",
+    "example": "2500 + 1700 = 4200.",
+    "question": "Preview approved payments to verified beneficiaries. Batch: PB4; Payments (id amount approval beneficiary): P1 2500 approved verified, P2 1700 approved verified, P3 900 pending verified",
+    "boundary": "Preview approved payments to verified beneficiaries. Batch: PB5; Payments (id amount approval beneficiary): P1 2500 approved verified, P1 2600 approved verified",
+    "recovery": "Hold PB5, flag conflicting P1 amounts and request an authoritative instruction. Do not choose a row or prepare a releasable file.",
+    "proof": "Proposed rows, approval references, beneficiary version, control total and absence of transmission.",
+    "primitive": "Orchestration",
+    "checks": [
+      "P1",
+      "P2",
+      "4200",
+      "P3"
+    ],
+    "boundaryChecks": [
+      "PB5",
+      "P1",
+      "hold"
+    ]
+  },
+  {
+    "id": "TR-06",
+    "group": "Treasury Operations",
+    "what": "Foreign exchange exposure aggregation",
+    "who": "FX analyst",
+    "why": "Show open positions without netting unrelated currencies.",
+    "where": "Currency exposure report",
+    "when": "At the currency risk cutoff",
+    "how": "Group receivables and payables by currency. Translate each net position using the supplied rate.",
+    "input": [
+      "Currency and direction",
+      "Open amounts",
+      "Scenario conversion rates"
+    ],
+    "process": [
+      "Group receivables and payables by currency",
+      "Translate each net position using the supplied rate"
+    ],
+    "output": "Long USD 800 worth 66400 INR and short EUR 200 worth −18000 INR. Net long 48400 INR.",
+    "example": "800 × 83 − 200 × 90 = 48400.",
+    "question": "Translate net FX exposure to INR. Positions (currency receivable payable rate): USD 1200 400 83, EUR 0 200 90",
+    "boundary": "Translate net FX exposure to INR. Positions (currency receivable payable rate): USD 800 0 83, EUR 0 200 unknown",
+    "recovery": "Show USD equivalent 66400 and open EUR payable 200. Request the EUR rate before reporting combined INR exposure.",
+    "proof": "Source positions, rate identifiers and dates, currency subtotals and signed translation bridge.",
+    "primitive": "Computation",
+    "checks": [
+      "USD",
+      "800",
+      "66400",
+      "EUR",
+      "-18000",
+      "48400"
+    ],
+    "boundaryChecks": [
+      "66400",
+      "EUR",
+      "200",
+      "rate"
+    ]
+  },
+  {
+    "id": "TR-07",
+    "group": "Treasury Operations",
+    "what": "Loan and interest schedule maintenance",
+    "who": "Debt accountant",
+    "why": "Keep principal reductions separate from borrowing cost.",
+    "where": "Loan schedule",
+    "when": "Before updating a repayment forecast",
+    "how": "Calculate interest on opening principal. Apply the principal reduction at month end.",
+    "input": [
+      "Opening principal",
+      "Monthly rate",
+      "Principal payment timing"
+    ],
+    "process": [
+      "Calculate interest on opening principal",
+      "Apply the principal reduction at month end"
+    ],
+    "output": "Interest 600, instalment 5600, closing principal 55000.",
+    "example": "60000 × 1% = 600. Principal falls only by 5000.",
+    "question": "Calculate a loan instalment with interest on opening principal. Loan: L8; Opening: 60000; Monthly percent: 1; Principal due: 5000",
+    "boundary": "Calculate a loan instalment with interest on opening principal. Loan: L8; Opening: 60000; Monthly percent: 1; Principal due: 65000",
+    "recovery": "Flag the 5000 excess, hold the schedule and request revised principal terms. Do not create a negative principal balance.",
+    "proof": "Loan agreement version, opening principal tie-out, interest basis and scheduled payment breakdown.",
+    "primitive": "Computation",
+    "checks": [
+      "600",
+      "5600",
+      "55000"
+    ],
+    "boundaryChecks": [
+      "5000",
+      "hold"
+    ]
+  },
+  {
+    "id": "TR-08",
+    "group": "Treasury Operations",
+    "what": "Bank charge verification",
+    "who": "Treasury reviewer",
+    "why": "Quantify charges above the agreed tariff.",
+    "where": "Bank fee exceptions",
+    "when": "On receipt of a fee statement",
+    "how": "Compute expected charges. Compare billed charges and identify disputed amount.",
+    "input": [
+      "Fee line",
+      "Transaction count",
+      "Applicable tariff"
+    ],
+    "process": [
+      "Compute expected charges",
+      "Compare billed charges and identify disputed amount"
+    ],
+    "output": "Expected 360, overcharge 60 on F9.",
+    "example": "30 × 12 = 360. 420 − 360 = 60.",
+    "question": "Check the bank fee against the April tariff. Fee: F9; Transfers: 30; Per transfer: 12; Tariff month: April; Charged: 420",
+    "boundary": "Check the bank fee against the April tariff. Fee: F9; Transfers: 30; Per transfer: 12; Tariff month: March; Charged: 420",
+    "recovery": "Do not apply the expired tariff. Request April terms and leave F9 unverified.",
+    "proof": "Effective tariff, transaction count source, statement fee line and discrepancy calculation.",
+    "primitive": "Validation",
+    "checks": [
+      "360",
+      "60"
+    ],
+    "boundaryChecks": [
+      "April",
+      "unverified"
+    ]
+  },
+  {
+    "id": "TAX-01",
+    "group": "Taxation and Statutory Compliance",
+    "what": "GST input tax credit reconciliation",
+    "who": "GST analyst",
+    "why": "Exclude blocked credits from the eligible amount.",
+    "where": "Credit reconciliation",
+    "when": "Before credit review",
+    "how": "Total credits marked eligible. Compare with the proposed claim.",
+    "input": [
+      "Purchase tax lines",
+      "Eligibility flags",
+      "Claim worksheet"
+    ],
+    "process": [
+      "Total credits marked eligible",
+      "Compare with the proposed claim"
+    ],
+    "output": "Eligible 2160, blocked 540 on I2, proposed excess 180.",
+    "example": "1800 + 360 = 2160. 2340 − 2160 = 180.",
+    "question": "Reconcile sample GST credits using stated eligibility. Claim: 2340; Credits (invoice amount status): I1 1800 eligible, I2 540 blocked, I3 360 eligible",
+    "boundary": "Reconcile sample GST credits using stated eligibility. Claim: 2340; Credits (invoice amount status): I1 1800 eligible, I2 540 unknown",
+    "recovery": "Confirm 1800 only. Hold 540 for a documented eligibility decision before including it.",
+    "proof": "Invoice-level tax and eligibility evidence, claim draft and exception schedule.",
+    "primitive": "Reconciliation",
+    "checks": [
+      "2160",
+      "540",
+      "180"
+    ],
+    "boundaryChecks": [
+      "1800",
+      "540",
+      "hold"
+    ]
+  },
+  {
+    "id": "TAX-02",
+    "group": "Taxation and Statutory Compliance",
+    "what": "GSTR-2B reconciliation with purchase registers",
+    "who": "GST reviewer",
+    "why": "Expose missing invoices and tax differences even if totals are close.",
+    "where": "GSTR-2B comparison",
+    "when": "After statement import",
+    "how": "Join on supplier and invoice. Compare amounts and report unmatched rows on both sides.",
+    "input": [
+      "GSTR-2B rows",
+      "Purchase register",
+      "Supplier and invoice keys"
+    ],
+    "process": [
+      "Join on supplier and invoice",
+      "Compare amounts and report unmatched rows on both sides"
+    ],
+    "output": "V1/A matches. V2/B is 50 higher on the statement. V3/C is statement-only and V4/D is register-only. Net difference 150.",
+    "example": "1900 − 1750 = 150.",
+    "question": "Match synthetic GSTR-2B against purchases by supplier and invoice. GSTR-2B (supplier/invoice tax): V1/A 900, V2/B 700, V3/C 300; Purchases: V1/A 900, V2/B 650, V4/D 200",
+    "boundary": "Match synthetic GSTR-2B against purchases by supplier and invoice. GSTR-2B (supplier/invoice tax): V1/A 900; Purchases: V2/A 900",
+    "recovery": "No. Retain both rows as unmatched and request supplier verification. Equal amounts do not resolve the supplier conflict.",
+    "proof": "Statement and register snapshots, matching keys, linked rows and unresolved differences.",
+    "primitive": "Matching",
+    "checks": [
+      "V1/A",
+      "V2/B",
+      "50",
+      "V3/C",
+      "V4/D",
+      "150"
+    ],
+    "boundaryChecks": [
+      "V1/A",
+      "V2/A",
+      "unmatched"
+    ]
+  },
+  {
+    "id": "TAX-03",
+    "group": "Taxation and Statutory Compliance",
+    "what": "TDS calculations and reconciliation",
+    "who": "Withholding analyst",
+    "why": "Locate short deductions against a supplied scenario rate.",
+    "where": "TDS worksheet",
+    "when": "During withholding review",
+    "how": "Determine the exercise base. Apply the rate and compare the recorded amount.",
+    "input": [
+      "Base and exclusions",
+      "Test rate",
+      "Recorded deduction"
+    ],
+    "process": [
+      "Determine the exercise base",
+      "Apply the rate and compare the recorded amount"
+    ],
+    "output": "Expected deduction 900, shortfall 150.",
+    "example": "45000 × 2% − 750 = 150.",
+    "question": "Check sample TDS on fees only. Invoice: W3; Fees: 45000; Excluded tax: 8100; Test percent: 2; Withheld: 750",
+    "boundary": "Check sample TDS on fees only. Invoice: W3; Fees: 45000; Excluded tax: 8100; Test percent: unknown; Withheld: 750",
+    "recovery": "Request the approved rate. Do not assume a percentage or report a numerical shortfall.",
+    "proof": "Exercise rule version, fee and excluded tax split, deduction journal and variance.",
+    "primitive": "Computation",
+    "checks": [
+      "900",
+      "150"
+    ],
+    "boundaryChecks": [
+      "rate",
+      "pending"
+    ]
+  },
+  {
+    "id": "TAX-04",
+    "group": "Taxation and Statutory Compliance",
+    "what": "Tax return data preparation",
+    "who": "Tax preparer",
+    "why": "Build a traceable draft without filing.",
+    "where": "Draft return worksheet",
+    "when": "Before return review",
+    "how": "Reduce output tax by the approved adjustment. Subtract approved input credit and show the draft.",
+    "input": [
+      "Output tax",
+      "Approved credit",
+      "Credit note adjustment"
+    ],
+    "process": [
+      "Reduce output tax by the approved adjustment",
+      "Subtract approved input credit and show the draft"
+    ],
+    "output": "Adjusted output tax 12000 and draft net amount 7500.",
+    "example": "12800 − 800 − 4500 = 7500.",
+    "question": "Draft a sample return net of approved reductions and credit. Return: RT4; Output tax: 12800; Reduction: 800 approved; Approved credit: 4500",
+    "boundary": "Draft a sample return net of approved reductions and credit. Return: RT4; Output tax: 12800; Reduction: 800 pending; Approved credit: 4500",
+    "recovery": "Exclude the pending 800, show provisional 8300 and retain a review item. Do not certify or file.",
+    "proof": "Draft return version, line-to-source mapping, approval states and proof of no submission.",
+    "primitive": "Computation",
+    "checks": [
+      "12000",
+      "7500"
+    ],
+    "boundaryChecks": [
+      "8300",
+      "800",
+      "pending"
+    ]
+  },
+  {
+    "id": "TAX-05",
+    "group": "Taxation and Statutory Compliance",
+    "what": "E-invoice and e-way bill validation",
+    "who": "Invoice compliance reviewer",
+    "why": "Identify discrepancies across paired documents.",
+    "where": "Dispatch document checks",
+    "when": "Before dispatch review",
+    "how": "Match invoice identity and value. Check mandatory fields under the fixture rules.",
+    "input": [
+      "Invoice reference",
+      "Consignment value",
+      "Vehicle field"
+    ],
+    "process": [
+      "Match invoice identity and value",
+      "Check mandatory fields under the fixture rules"
+    ],
+    "output": "ID and vehicle checks pass. B14 exceeds E14 by 500. Hold for correction.",
+    "example": "64500 − 64000 = 500.",
+    "question": "Validate sample e-invoice ID, value and mandatory vehicle. Invoice (id value): E14 64000; Waybill (id invoice value vehicle): B14 E14 64500 TR9",
+    "boundary": "Validate sample e-invoice ID, value and mandatory vehicle. Invoice (id value): E14 64000; Waybill (id invoice value vehicle): B14 E14 64000 missing",
+    "recovery": "Hold B14 despite the amount match. Request the missing vehicle before repeating the check.",
+    "proof": "Both document versions, per-field checks, failure reason and correction reference.",
+    "primitive": "Validation",
+    "checks": [
+      "E14",
+      "B14",
+      "500"
+    ],
+    "boundaryChecks": [
+      "B14",
+      "vehicle",
+      "hold"
+    ]
+  },
+  {
+    "id": "TAX-06",
+    "group": "Taxation and Statutory Compliance",
+    "what": "Statutory compliance calendar tracking",
+    "who": "Compliance coordinator",
+    "why": "Escalate overdue items without assuming completion.",
+    "where": "Obligation calendar",
+    "when": "At the daily deadline review",
+    "how": "Exclude completed items. Classify remaining deadlines relative to the review date.",
+    "input": [
+      "Sample deadlines",
+      "Completion evidence",
+      "Review date"
+    ],
+    "process": [
+      "Exclude completed items",
+      "Classify remaining deadlines relative to the review date"
+    ],
+    "output": "A1 is 3 days overdue, B2 due today, C3 upcoming and D4 closed.",
+    "example": "18 April minus 15 April gives 3 days.",
+    "question": "Track sample compliance deadlines with receipt required for closure. April day: 18; Obligations (id due-day status receipt): A1 15 open none, B2 18 open none, C3 20 open none, D4 12 complete R11",
+    "boundary": "Track sample compliance deadlines with receipt required for closure. April day: 18; Obligations (id due-day status receipt): A1 15 complete none",
+    "recovery": "Flag missing proof and escalate A1 as unverified and past due. Request a receipt before closing.",
+    "proof": "Calendar snapshot, deadline source, owner, completion receipt and exception list.",
+    "primitive": "Orchestration",
+    "checks": [
+      "A1",
+      "3",
+      "B2",
+      "C3",
+      "D4"
+    ],
+    "boundaryChecks": [
+      "A1",
+      "receipt",
+      "overdue"
+    ]
+  },
+  {
+    "id": "TAX-07",
+    "group": "Taxation and Statutory Compliance",
+    "what": "Tax notice data collection",
+    "who": "Tax response coordinator",
+    "why": "Collect relevant evidence without exposing unrelated records.",
+    "where": "Notice evidence dossier",
+    "when": "On receipt of a notice",
+    "how": "Filter documents by entity and period. Identify missing records against the request.",
+    "input": [
+      "Notice scope",
+      "Requested document list",
+      "Evidence index"
+    ],
+    "process": [
+      "Filter documents by entity and period",
+      "Identify missing records against the request"
+    ],
+    "output": "Use D1, exclude D2 and D3, request company A’s April payment receipt.",
+    "example": "D2 belongs to a different entity and D3 covers a different month.",
+    "question": "Collect sample tax notice evidence for the specified company and month. Notice: N5; Company: A; Month: April; Required: sales receipt; Index (id company month type): D1 A April sales, D2 B April receipt, D3 A March receipt",
+    "boundary": "Collect sample tax notice evidence for the specified company and month. Notice: N5; Company: unknown; Month: April; Required: receipt; Index (id company month type): D1 A April receipt, D2 B April receipt",
+    "recovery": "Attach neither. Resolve the company and authorised scope first, then repeat the selection.",
+    "proof": "Notice reference, authorised entity and period, source document identifiers and missing-record log.",
+    "primitive": "Extraction",
+    "checks": [
+      "D1",
+      "D2",
+      "D3",
+      "receipt"
+    ],
+    "boundaryChecks": [
+      "company",
+      "none"
+    ]
+  },
+  {
+    "id": "FPA-01",
+    "group": "Financial Planning & Analysis (FP&A)",
+    "what": "Budget data collection",
+    "who": "Budget coordinator",
+    "why": "Prevent outdated versions from inflating the budget.",
+    "where": "Department submission register",
+    "when": "At the submission cutoff",
+    "how": "Select the latest approved version by department. Report missing submissions and sum accepted amounts.",
+    "input": [
+      "Submission versions",
+      "Approval status",
+      "Required departments"
+    ],
+    "process": [
+      "Select the latest approved version by department",
+      "Report missing submissions and sum accepted amounts"
+    ],
+    "output": "Accept S2 and T1 for 15500. HR lacks an approved submission.",
+    "example": "9000 + 6500 = 15500.",
+    "question": "Collect the latest approved budget per department. Departments: Sales IT HR; Submissions (department id version amount state): Sales S1 1 8000 approved, Sales S2 2 9000 approved, IT T1 1 6500 approved, HR H1 1 4000 draft",
+    "boundary": "Collect the latest approved budget per department. Departments: Sales; Submissions (department id version amount state): Sales S2 2 9000 approved, Sales S3 2 9500 approved",
+    "recovery": "Flag conflicting versions. Hold Sales out of confirmed totals until the owner identifies the authoritative submission.",
+    "proof": "Accepted submission IDs, version history, approval references and completeness checklist.",
+    "primitive": "Extraction",
+    "checks": [
+      "S2",
+      "T1",
+      "15500",
+      "HR"
+    ],
+    "boundaryChecks": [
+      "Sales",
+      "conflict",
+      "hold"
+    ]
+  },
+  {
+    "id": "FPA-02",
+    "group": "Financial Planning & Analysis (FP&A)",
+    "what": "Actual versus budget comparison",
+    "who": "FP&A analyst",
+    "why": "Explain the size and direction of spending differences.",
+    "where": "Budget comparison report",
+    "when": "After period close",
+    "how": "Compute actual less budget. Divide the difference by budget and classify expense impact.",
+    "input": [
+      "Actual expense",
+      "Approved budget",
+      "Sign convention"
+    ],
+    "process": [
+      "Compute actual less budget",
+      "Divide the difference by budget and classify expense impact"
+    ],
+    "output": "Expense is 1800 over budget, 15% adverse.",
+    "example": "1800 ÷ 12000 × 100 = 15%.",
+    "question": "Compare expense actual minus budget. Centre: IT4; Actual: 13800; Budget: 12000",
+    "boundary": "Compare expense actual minus budget. Centre: IT5; Actual: 1200; Budget: 0",
+    "recovery": "Report 1200 unbudgeted expense. Percentage is undefined because the denominator is zero. Request budget confirmation.",
+    "proof": "Ledger subtotal, approved budget version, cost centre and variance formula.",
+    "primitive": "Computation",
+    "checks": [
+      "1800",
+      "15",
+      "adverse"
+    ],
+    "boundaryChecks": [
+      "1200",
+      "undefined"
+    ]
+  },
+  {
+    "id": "FPA-03",
+    "group": "Financial Planning & Analysis (FP&A)",
+    "what": "Variance identification",
+    "who": "Finance business partner",
+    "why": "Distinguish a strict materiality rule from an inclusive one.",
+    "where": "Variance exceptions",
+    "when": "At monthly management review",
+    "how": "Calculate signed expense differences. Apply the absolute threshold independently to each line.",
+    "input": [
+      "Department actuals",
+      "Budget amounts",
+      "Threshold"
+    ],
+    "process": [
+      "Calculate signed expense differences",
+      "Apply the absolute threshold independently to each line"
+    ],
+    "output": "Sales +1200 adverse and IT −1300 favourable. HR is exactly at the threshold and excluded.",
+    "example": "Absolute differences are 1200, 1000 and 1300.",
+    "question": "Flag expense variances strictly above the absolute threshold. Threshold: 1000; Lines (department actual budget): Sales 7200 6000, HR 4000 5000, IT 2700 4000",
+    "boundary": "Flag expense variances strictly above the absolute threshold. Threshold: 1000; Lines (department actual budget): Sales 7200 unknown, IT 4000 4000",
+    "recovery": "IT has no variance. Mark Sales unassessed and request its budget. Missing is not zero.",
+    "proof": "Threshold version, input rows, signed differences and reason for each exclusion.",
+    "primitive": "Validation",
+    "checks": [
+      "Sales",
+      "1200",
+      "adverse",
+      "IT",
+      "-1300",
+      "favourable"
+    ],
+    "boundaryChecks": [
+      "Sales",
+      "budget",
+      "IT"
+    ]
+  },
+  {
+    "id": "FPA-04",
+    "group": "Financial Planning & Analysis (FP&A)",
+    "what": "Forecast template population",
+    "who": "Forecast analyst",
+    "why": "Make the forecast basis and compounding explicit.",
+    "where": "Rolling forecast template",
+    "when": "When refreshing the next two months",
+    "how": "Apply growth to the April base. Use the first projected month as the next base.",
+    "input": [
+      "Base revenue",
+      "Monthly assumption",
+      "Forecast periods"
+    ],
+    "process": [
+      "Apply growth to the April base",
+      "Use the first projected month as the next base"
+    ],
+    "output": "May 22000, June 24200, combined 46200.",
+    "example": "20000 × 1.10 = 22000. 22000 × 1.10 = 24200.",
+    "question": "Forecast May and June revenue with monthly compounding. Template: F4; April revenue: 20000; Growth percent: 10",
+    "boundary": "Forecast May and June revenue with monthly compounding. Template: F4; April revenue: unknown; Growth percent: 10",
+    "recovery": "Keep both forecast cells pending. Request April revenue and avoid carrying March forward.",
+    "proof": "Template version, base period, assumption version and cell-by-cell calculation trail.",
+    "primitive": "Computation",
+    "checks": [
+      "22000",
+      "24200",
+      "46200"
+    ],
+    "boundaryChecks": [
+      "April",
+      "pending"
+    ]
+  },
+  {
+    "id": "FPA-05",
+    "group": "Financial Planning & Analysis (FP&A)",
+    "what": "Management information system (MIS) report preparation",
+    "who": "Management accountant",
+    "why": "Distinguish operating performance from financing costs.",
+    "where": "MIS pack",
+    "when": "At the monthly reporting cutoff",
+    "how": "Calculate operating profit excluding interest. Deduct interest separately and tie the result to the source.",
+    "input": [
+      "Revenue",
+      "Operating expenses",
+      "Finance expense"
+    ],
+    "process": [
+      "Calculate operating profit excluding interest",
+      "Deduct interest separately and tie the result to the source"
+    ],
+    "output": "Operating profit 27000, interest 3000 and pre-tax profit 24000.",
+    "example": "80000 − 53000 − 3000 = 24000.",
+    "question": "Prepare a draft MIS showing operating and pre-tax profit. Pack: M4; Revenue: 80000; Expenses: 53000; Interest: 3000; Interest treatment: separate",
+    "boundary": "Prepare a draft MIS showing operating and pre-tax profit. Pack: M4; Revenue: 80000; Expenses: 53000; Interest: 3000; Interest treatment: unknown",
+    "recovery": "Request the expense breakdown. Withhold final profit figures until the interest classification is confirmed.",
+    "proof": "Report cutoff, source journal totals, line mapping and tie-out to the period result.",
+    "primitive": "Computation",
+    "checks": [
+      "27000",
+      "3000",
+      "24000"
+    ],
+    "boundaryChecks": [
+      "interest",
+      "pending"
+    ]
+  },
+  {
+    "id": "FPA-06",
+    "group": "Financial Planning & Analysis (FP&A)",
+    "what": "KPI calculation",
+    "who": "Performance analyst",
+    "why": "Avoid confusing gross margin with markup.",
+    "where": "KPI scorecard",
+    "when": "When reporting operating metrics",
+    "how": "Deduct direct cost from net sales. Divide gross profit by net sales.",
+    "input": [
+      "Net sales",
+      "Direct cost",
+      "Metric definition"
+    ],
+    "process": [
+      "Deduct direct cost from net sales",
+      "Divide gross profit by net sales"
+    ],
+    "output": "Gross profit 18000 and gross margin 36%.",
+    "example": "18000 ÷ 50000 × 100 = 36%.",
+    "question": "Calculate gross profit and margin on net sales. Metric: G4; Net sales: 50000; Direct cost: 32000",
+    "boundary": "Calculate gross profit and margin on net sales. Metric: G4; Net sales: 0; Direct cost: 4000",
+    "recovery": "Report gross loss 4000 and margin undefined. Do not report zero percent or divide by cost.",
+    "proof": "KPI definition, numerator and denominator source references, reporting period and result.",
+    "primitive": "Computation",
+    "checks": [
+      "18000",
+      "36"
+    ],
+    "boundaryChecks": [
+      "-4000",
+      "undefined"
+    ]
+  },
+  {
+    "id": "FPA-07",
+    "group": "Financial Planning & Analysis (FP&A)",
+    "what": "Consolidation of departmental submissions",
+    "who": "Planning controller",
+    "why": "Remove internal charges without omitting genuine external spend.",
+    "where": "Department consolidation",
+    "when": "After submissions are approved",
+    "how": "Aggregate department totals. Remove the identified duplicated recharge once.",
+    "input": [
+      "Approved department totals",
+      "Internal recharge ID",
+      "Elimination rule"
+    ],
+    "process": [
+      "Aggregate department totals",
+      "Remove the identified duplicated recharge once"
+    ],
+    "output": "Gross 48000, eliminate X7 of 4000, consolidated expense 44000.",
+    "example": "30000 + 18000 − 4000 = 44000.",
+    "question": "Consolidate expenses removing only confirmed internal recharges. Departments: Operations 30000, IT 18000; Recharges (id payer provider amount status): X7 Operations IT 4000 confirmed",
+    "boundary": "Consolidate expenses removing only confirmed internal recharges. Departments: Operations 30000, IT 18000; Recharges (id payer provider amount status): X7 Operations IT 4000 unknown",
+    "recovery": "Report gross 48000 and flag X7. Do not eliminate 4000 or certify the consolidated result without corroboration.",
+    "proof": "Department submission versions, recharge cross-reference, elimination schedule and consolidated tie-out.",
+    "primitive": "Reconciliation",
+    "checks": [
+      "48000",
+      "X7",
+      "4000",
+      "44000"
+    ],
+    "boundaryChecks": [
+      "X7",
+      "48000",
+      "pending"
+    ]
+  },
+  {
+    "id": "FPA-08",
+    "group": "Financial Planning & Analysis (FP&A)",
+    "what": "Recurring management presentation preparation",
+    "who": "FP&A lead",
+    "why": "Ensure the refreshed narrative agrees with approved measures.",
+    "where": "Monthly presentation draft",
+    "when": "Before the management meeting",
+    "how": "Compute revenue movement and operating margin. Draft two slide headlines with source references.",
+    "input": [
+      "Approved monthly figures",
+      "Prior-period comparison",
+      "Slide structure"
+    ],
+    "process": [
+      "Compute revenue movement and operating margin",
+      "Draft two slide headlines with source references"
+    ],
+    "output": "Revenue rose 10000 or 20% versus March (M4 and M3). April operating margin was 20% (M4).",
+    "example": "10000 ÷ 50000 and 12000 ÷ 60000 each equal 20%.",
+    "question": "Draft two management slide headlines for revenue growth and operating margin using approved data. March revenue (pack amount state): M3 50000 approved; April revenue: M4 60000 approved; April operating profit: M4 12000 approved",
+    "boundary": "Draft two management slide headlines for revenue growth and operating margin using approved data. March revenue (pack amount state): M3 unknown missing; April revenue: M4 60000 approved; April operating profit: M4 12000 draft",
+    "recovery": "Show approved revenue only. Mark growth pending M3 and margin pending profit approval. Do not distribute.",
+    "proof": "Presentation version, source references for each slide, formula checks and review status.",
+    "primitive": "Orchestration",
+    "checks": [
+      "10000",
+      "20",
+      "M4",
+      "M3"
+    ],
+    "boundaryChecks": [
+      "60000",
+      "growth",
+      "margin",
+      "pending"
+    ]
+  }
+]

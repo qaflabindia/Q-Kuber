@@ -1,0 +1,11 @@
+{
+  "name": "@harness-engine/core",
+  "license": "CC-BY-NC-4.0",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {".": "./src/index.ts"},
+  "engines": {"node": ">=22.18"},
+  "scripts": {"test": "node --experimental-strip-types --test tests/*.test.ts", "demo": "node --experimental-strip-types demo.ts"},
+  "dependencies": {}
+}

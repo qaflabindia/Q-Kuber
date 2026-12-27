@@ -1,0 +1,67 @@
+# VM entry point. Keep stateful ports on the Compose network and expose the BFF over loopback.
+# Every service caps its container log (docs/docker-vm-demo.md, "Disk use"); a new service needs the line too.
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "20m", max-file: "3", compress: "true" }
+
+services:
+  postgres:
+    logging: *logging
+    ports: !reset []
+  nats:
+    logging: *logging
+    ports: !reset []
+  valkey:
+    logging: *logging
+    ports: !reset []
+  core:
+    logging: *logging
+    ports: !reset []
+    environment:
+      INSTANCE_ADMIN_URL: http://instance-admin:8091
+      WEBAUTHN_ORIGIN: http://localhost:${KUBER_VM_WEB_PORT:-3000}
+      WEBAUTHN_RP_ID: localhost
+  web:
+    logging: *logging
+    ports: !override ["127.0.0.1:${KUBER_VM_WEB_PORT:-3000}:3000"]
+    environment:
+      ORIGIN: http://localhost:${KUBER_VM_WEB_PORT:-3000}
+  dependency-installer:
+    logging: *logging
+    image: ${KUBER_VM_PROJECT:?missing}-dependency-tools
+  coding-sandbox:
+    logging: *logging
+    image: ${KUBER_VM_PROJECT:?missing}-coding-runtime
+  coding-executor:
+    logging: *logging
+    image: ${KUBER_VM_PROJECT:?missing}-coding-runtime
+    pull_policy: never
+  coding-web:
+    logging: *logging
+    image: ${KUBER_VM_PROJECT:?missing}-coding-runtime
+    pull_policy: never
+  # The VM always runs instance administration, for the System Owner only (KUBER_INSTANCE_OPERATORS), scoped to this
+  # Compose project: the AyushPragya stack on the same host is never in its inventory.
+  instance-admin:
+    logging: *logging
+    image: ${KUBER_VM_PROJECT:?missing}-coding-runtime
+    pull_policy: never
+    profiles: !reset []
+    environment:
+      INSTANCE_PROJECT: ${KUBER_VM_PROJECT:?missing}
+  migrate:
+    logging: *logging
+  agent-mw:
+    logging: *logging
+  coding-tests:
+    logging: *logging
+  review-runner:
+    logging: *logging
+  review-db:
+    logging: *logging
+  coding-model-init:
+    logging: *logging
+  coding-model:
+    logging: *logging
+  tools:
+    logging: *logging

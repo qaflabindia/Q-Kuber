@@ -1,0 +1,489 @@
+[
+  {
+    "id": "FA-01",
+    "group": "Fixed Asset Accounting",
+    "what": "Asset register maintenance",
+    "who": "Asset accountant",
+    "why": "Keep the register complete without counting a serial number twice",
+    "where": "Asset register and additions queue",
+    "when": "After receiving an asset",
+    "how": "Match serials and derive the closing count and gross cost.",
+    "input": [
+      "Opening register",
+      "Receipt, tag and location"
+    ],
+    "process": [
+      "Compare the serial and tag with existing assets.",
+      "Draft one register line and reconcile the closing count and cost."
+    ],
+    "output": "Add one draft line for FA22, SN22, Pune, 28000. The closing register would hold 2 assets costing 100000.",
+    "example": "Opening FA21 costs 72000. Adding 28000 gives 100000.",
+    "question": "Preview asset additions | Register (tag serial cost): FA21 SN21 72000 | Receipt (id tag serial city cost): R22 FA22 SN22 Pune 28000",
+    "boundary": "Preview asset additions | Register (tag serial cost): FA21 SN21 72000 | Receipt (id tag serial city cost): R22 FA22 SN21 Pune 28000",
+    "recovery": "Hold R22 for serial verification. Retain one asset at 72000 until a corrected receipt or authorised retag is supplied.",
+    "proof": "Compare the receipt and register snapshot by serial. Retain the proposed row and proof that no asset was created.",
+    "primitive": "Matching",
+    "checks": [
+      "FA22",
+      "SN22",
+      "Pune",
+      "100000"
+    ],
+    "boundaryChecks": [
+      "Hold",
+      "R22",
+      "72000",
+      "duplicate"
+    ]
+  },
+  {
+    "id": "FA-02",
+    "group": "Fixed Asset Accounting",
+    "what": "Asset capitalisation documentation",
+    "who": "Capital projects accountant",
+    "why": "Separate costs that prepare an asset for use from period costs",
+    "where": "Capitalisation review pack",
+    "when": "At commissioning",
+    "how": "Apply the supplied inclusion rule and link the approval evidence.",
+    "input": [
+      "Invoice lines",
+      "Commissioning certificate",
+      "Capitalisation policy"
+    ],
+    "process": [
+      "Separate equipment and installation from training.",
+      "Tie the proposed cost and expense to the invoice and cite the commissioning record."
+    ],
+    "output": "Invoice I7 totals 130000. Equipment M7 qualifies for a proposed cost of 126000 with 4000 expensed. Certificate C7 supports 12 April as the ready date.",
+    "example": "120000 equipment plus 6000 installation equals 126000. The 4000 training charge brings invoice I7 to 130000.",
+    "question": "Capitalise equipment and installation only on certification | Invoice (id asset equipment installation training certificate readyDate): I7 M7 120000 6000 4000 C7 2026-04-12",
+    "boundary": "Capitalise equipment and installation only on certification | Invoice (id asset equipment installation training certificate readyDate): I7 M7 120000 6000 4000 missing missing",
+    "recovery": "Identify 126000 as proposed cost and 4000 as expense. Hold final capitalisation and request the certificate before assigning a ready date.",
+    "proof": "Tie each line to I7. Inspect C7 and its date before marking the review pack complete. Preserve the missing-document exception.",
+    "primitive": "Classification",
+    "checks": [
+      "I7",
+      "C7",
+      "126000",
+      "4000",
+      "130000"
+    ],
+    "boundaryChecks": [
+      "Hold",
+      "126000",
+      "4000",
+      "certificate"
+    ]
+  },
+  {
+    "id": "FA-03",
+    "group": "Fixed Asset Accounting",
+    "what": "Depreciation calculations",
+    "who": "Asset accountant",
+    "why": "Prevent depreciation below residual value",
+    "where": "Depreciation schedule",
+    "when": "Before monthly close",
+    "how": "Calculate straight-line depreciation over the remaining life without reducing carrying value below residual.",
+    "input": [
+      "Asset cost and residual",
+      "Remaining life in months",
+      "Opening accumulated depreciation"
+    ],
+    "process": [
+      "Subtract accumulated depreciation and residual value from cost. Divide the remainder by the remaining life in months.",
+      "Apply the carrying-value floor and recompute the closing carrying amount."
+    ],
+    "output": "A9 depreciation is 2000. Closing accumulated depreciation is 32000 and the closing carrying amount is 100000.",
+    "example": "(132000 − 30000 − 12000) ÷ 45 = 2000. Subtract 30000 and 2000 from cost to obtain 100000.",
+    "question": "Calculate straight-line depreciation over remaining life | Asset (id cost residual depreciation monthsLeft): A9 132000 12000 30000 45",
+    "boundary": "Calculate straight-line depreciation over remaining life | Asset (id cost residual depreciation monthsLeft): A9 132000 12000 119500 1",
+    "recovery": "Limit the charge to 500 and close at 12000. Flag the schedule as fully depreciated to residual.",
+    "proof": "Retain the asset card, opening schedule, policy, recomputation and carrying-value floor check.",
+    "primitive": "Computation",
+    "checks": [
+      "2000",
+      "32000",
+      "100000"
+    ],
+    "boundaryChecks": [
+      "500",
+      "12000",
+      "residual"
+    ]
+  },
+  {
+    "id": "FA-04",
+    "group": "Fixed Asset Accounting",
+    "what": "Capital work-in-progress reconciliation",
+    "who": "Project accountant",
+    "why": "Identify mismatches before transferring projects into fixed assets",
+    "where": "Project subledger and CWIP control account",
+    "when": "At month end",
+    "how": "Roll forward project balances and compare the result with the control account.",
+    "input": [
+      "Opening CWIP",
+      "Additions and transfers",
+      "Closing ledger control"
+    ],
+    "process": [
+      "Calculate expected closing work in progress.",
+      "Quantify the signed difference and identify which record is higher."
+    ],
+    "output": "P4 should close at 220000. The ledger at 225000 exceeds the schedule by 5000.",
+    "example": "300000 + 70000 − 150000 = 220000. Ledger less schedule equals 5000.",
+    "question": "Reconcile capital work in progress | Project (id opening additions transfers ledger): P4 300000 70000 150000 225000",
+    "boundary": "Reconcile capital work in progress | Project (id opening additions transfers ledger): P4 300000 70000 missing 225000",
+    "recovery": "Keep P4 open. A transfer of 145000 is implied only. Request the transfer register and supporting approval before clearing the difference.",
+    "proof": "Retain project movement reports, transfer IDs and ledger control extracts with an explicit unresolved difference.",
+    "primitive": "Reconciliation",
+    "checks": [
+      "P4",
+      "220000",
+      "5000"
+    ],
+    "boundaryChecks": [
+      "145000",
+      "Implied",
+      "Hold"
+    ]
+  },
+  {
+    "id": "FA-05",
+    "group": "Fixed Asset Accounting",
+    "what": "Asset tagging and verification reconciliation",
+    "who": "Asset custodian",
+    "why": "Identify unverified assets and unregistered equipment",
+    "where": "Physical verification exceptions",
+    "when": "After a stocktake",
+    "how": "Compare unique tag sets in both directions and retain scan anomalies.",
+    "input": [
+      "Register tags",
+      "Scan tags"
+    ],
+    "process": [
+      "Deduplicate scan events by tag for counting.",
+      "Report matched, missing, unregistered and repeated tags separately."
+    ],
+    "output": "T1 and T2 match. T3 is missing, T4 is unregistered and T2 was scanned twice. Two of three registered tags are verified.",
+    "example": "The four scan events contain three distinct tags. Their intersection with the register contains two tags.",
+    "question": "Verify physical asset tags | Register (asset tag): A1 T1; A2 T2; A3 T3 | Scans (tag): T1; T2; T2; T4",
+    "boundary": "Verify physical asset tags | Register (asset tag): A1 T1; A2 T1 | Scans (tag): T1",
+    "recovery": "Neither asset is uniquely identified. Hold both rows for serial checks and correction of the duplicate tag before rescanning.",
+    "proof": "Retain register and scan timestamps, raw duplicate events, set differences and the custodian’s exception list.",
+    "primitive": "Matching",
+    "checks": [
+      "T1",
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "boundaryChecks": [
+      "Verified 0",
+      "duplicate",
+      "T1"
+    ]
+  },
+  {
+    "id": "FA-06",
+    "group": "Fixed Asset Accounting",
+    "what": "Asset disposal accounting preparation",
+    "who": "Asset accountant",
+    "why": "Remove the correct balances and recognise a gain or loss exactly once",
+    "where": "Disposal proposal",
+    "when": "At the approved disposal date",
+    "how": "Compare proceeds with carrying value and prepare balanced journal lines.",
+    "input": [
+      "Disposal authority",
+      "Gross cost and accumulated depreciation",
+      "Proceeds"
+    ],
+    "process": [
+      "Calculate net book value and gain or loss.",
+      "Prepare a debit and credit schedule and prove equality."
+    ],
+    "output": "F8 has carrying value 35000 and gain 7000. Debit cash 42000 and accumulated depreciation 55000. Credit equipment 90000 and disposal gain 7000. Each side totals 97000.",
+    "example": "90000 − 55000 = 35000. Proceeds less carrying value equal 7000.",
+    "question": "Draft an equipment disposal journal excluding fees and taxes | Disposal (asset cost depreciation proceeds approval cash): F8 90000 55000 42000 D8 received",
+    "boundary": "Draft an equipment disposal journal excluding fees and taxes | Disposal (asset cost depreciation proceeds approval cash): F8 90000 55000 30000 missing unpaid",
+    "recovery": "Report a potential 5000 loss on a 35000 carrying amount. Withhold recognition and request approval and settlement evidence.",
+    "proof": "Check D8, the asset card and the settlement record. Retain both sides of the proposed journal and verify no disposal was committed.",
+    "primitive": "Computation",
+    "checks": [
+      "35000",
+      "7000",
+      "42000",
+      "55000",
+      "90000",
+      "97000"
+    ],
+    "boundaryChecks": [
+      "5000",
+      "loss",
+      "Hold",
+      "settlement"
+    ]
+  },
+  {
+    "id": "PAY-01",
+    "group": "Payroll and Expense Management",
+    "what": "Employee expense claim verification",
+    "who": "Expense reviewer",
+    "why": "Prevent duplicate or unsupported amounts from entering reimbursement",
+    "where": "Claim review queue",
+    "when": "At claim submission",
+    "how": "Validate each receipt against the claim and paid history.",
+    "input": [
+      "Claim amount and receipts",
+      "Previously reimbursed IDs"
+    ],
+    "process": [
+      "Match unique receipt IDs against paid claims.",
+      "Separate supported, duplicate and unexplained amounts."
+    ],
+    "output": "Claim C12 totals 1600. R1 supports 900, R2 duplicates 500 and 200 lacks support. Hold 700 for review.",
+    "example": "1600 − 900 − 500 = 200 unsupported. Only 900 is eligible for further approval.",
+    "question": "Verify expense claim against paid receipts | Claim (id amount): C12 1600 | Receipts (id amount): R1 900; R2 500 | Paid (id): R2",
+    "boundary": "Verify expense claim against paid receipts | Claim (id amount): C12 1600 | Receipts (id amount): R1 900; R2 700 | Paid (id): unknown",
+    "recovery": "Receipts total 1600 but the duplicate check is incomplete. Hold the claim pending access to the paid register.",
+    "proof": "Retain receipt references, previous reimbursement linkage, the claim breakdown and review status.",
+    "primitive": "Validation",
+    "checks": [
+      "R1",
+      "R2",
+      "900",
+      "500",
+      "200",
+      "700"
+    ],
+    "boundaryChecks": [
+      "1600",
+      "Hold",
+      "history"
+    ]
+  },
+  {
+    "id": "PAY-02",
+    "group": "Payroll and Expense Management",
+    "what": "Receipt extraction and categorisation",
+    "who": "Expense preparer",
+    "why": "Preserve source amounts and assign the correct expense category",
+    "where": "Receipt intake",
+    "when": "When a receipt is received",
+    "how": "Extract the visible fields, check arithmetic and apply the supplied category mapping.",
+    "input": [
+      "Receipt text",
+      "Expense category mapping"
+    ],
+    "process": [
+      "Extract reference, date, merchant and monetary fields.",
+      "Cross-check the total and classify the merchant using the supplied rule."
+    ],
+    "output": "RC17 issued 8 April by MetroCab shows base 800, tax 40, gross 840 and category TRAVEL.",
+    "example": "800 + 40 = 840. MetroCab maps to TRAVEL.",
+    "question": "Extract receipt fields and map the expense | Receipt (merchant id date type base tax total): MetroCab RC17 2026-04-08 cab 800 40 840 | Mapping (type code): cab TRAVEL; meals MEALS",
+    "boundary": "Extract receipt fields and map the expense | Receipt (merchant id date type base tax total): MetroCab RC17 2026-04-08 cab 800 40 880 | Mapping (type code): cab TRAVEL; meals MEALS",
+    "recovery": "Retain printed 880 and calculated 840. Flag the 40 difference and request a corrected receipt before reimbursement.",
+    "proof": "Compare the extracted fields with the receipt source, category rule and exception report. Text-only tests do not verify image OCR.",
+    "primitive": "Extraction",
+    "checks": [
+      "MetroCab",
+      "RC17",
+      "800",
+      "40",
+      "840",
+      "TRAVEL"
+    ],
+    "boundaryChecks": [
+      "880",
+      "840",
+      "40",
+      "Hold"
+    ]
+  },
+  {
+    "id": "PAY-03",
+    "group": "Payroll and Expense Management",
+    "what": "Expense policy validation",
+    "who": "Travel desk reviewer",
+    "why": "Apply spending limits consistently to each expense line",
+    "where": "Expense policy review",
+    "when": "Before approving travel claims",
+    "how": "Evaluate daily caps separately and document exception authority.",
+    "input": [
+      "Daily limit",
+      "Dated expense lines",
+      "Exception approval"
+    ],
+    "process": [
+      "Cap each day independently.",
+      "Sum eligible and excess amounts and identify the affected date."
+    ],
+    "output": "The 9 April line exceeds the limit by 200. Eligible amounts are 1000 and 700, totalling 1700.",
+    "example": "Day one is capped at 1000. Day two costs 700. The unused allowance cannot offset day one.",
+    "question": "Apply daily meal limits without carryover | Daily cap (amount): 1000 | Meals (day amount): 9 1200; 10 700",
+    "boundary": "Apply daily meal limits without carryover | Daily cap (amount): 1000 | Meals (day amount): 9 650; 9 550",
+    "recovery": "Aggregate to 1200 for the day. Limit eligibility to 1000 and hold 200 for an authorised waiver or correction.",
+    "proof": "Retain the applicable policy version, dated lines, grouped totals and any waiver identifier.",
+    "primitive": "Validation",
+    "checks": [
+      "1000",
+      "700",
+      "1700",
+      "200"
+    ],
+    "boundaryChecks": [
+      "1200",
+      "1000",
+      "200",
+      "Hold"
+    ]
+  },
+  {
+    "id": "PAY-04",
+    "group": "Payroll and Expense Management",
+    "what": "Travel advance settlement",
+    "who": "Travel accountant",
+    "why": "Determine who owes the remaining balance",
+    "where": "Employee advance schedule",
+    "when": "After trip claims are approved",
+    "how": "Apply approved expenses and cash returned against the original advance.",
+    "input": [
+      "Advance",
+      "Approved expenses",
+      "Cash returned"
+    ],
+    "process": [
+      "Deduct eligible spend and confirmed refunds.",
+      "Classify the remaining amount by debtor and creditor."
+    ],
+    "output": "E5 owes the employer 1500 on trip T5. The advance remains open.",
+    "example": "10000 − 7800 − 700 = 1500.",
+    "question": "Settle travel advance | Trip (id employee advance approved returned): T5 E5 10000 7800 700",
+    "boundary": "Settle travel advance | Trip (id employee advance approved returned): T5 E5 10000 11200 0",
+    "recovery": "The employer owes E5 a reimbursement of 1200. Route for approval and do not treat it as a recovery from E5.",
+    "proof": "Tie the advance voucher, approved claims and returned cash receipt to the employee subledger and settlement proposal.",
+    "primitive": "Computation",
+    "checks": [
+      "E5",
+      "1500"
+    ],
+    "boundaryChecks": [
+      "Employer owes",
+      "1200",
+      "approval"
+    ]
+  },
+  {
+    "id": "PAY-05",
+    "group": "Payroll and Expense Management",
+    "what": "Payroll-to-ledger reconciliation",
+    "who": "Payroll accountant",
+    "why": "Detect a posting mismatch even when the payroll journal balances",
+    "where": "Payroll control reconciliation",
+    "when": "After payroll preparation",
+    "how": "Compare gross expense, deductions and net payable line by line.",
+    "input": [
+      "Payroll register totals",
+      "Ledger payroll lines"
+    ],
+    "process": [
+      "Recompute net pay and verify the ledger balances.",
+      "Compare each ledger component with the register and identify offsetting differences."
+    ],
+    "output": "Register net pay is 172000. Gross matches. Ledger deductions of 26000 are 2000 too low and net payable of 174000 is 2000 too high. Both sides balance but the components do not reconcile.",
+    "example": "200000 − 28000 = 172000. Ledger credits of 26000 and 174000 total 200000.",
+    "question": "Reconcile payroll with ledger | Register (batch gross deductions): PR4 200000 28000 | Ledger (salary deductions payable): 200000 26000 174000",
+    "boundary": "Reconcile payroll with ledger | Register (batch gross deductions): PR4 200000 28000 | Ledger (salary deductions payable): 200000 missing 172000",
+    "recovery": "Identify 28000 of credits absent from the extract. Obtain the full journal before concluding whether the posting itself is incomplete.",
+    "proof": "Retain masked payroll totals, ledger journal references, component differences and reviewer disposition.",
+    "primitive": "Reconciliation",
+    "checks": [
+      "172000",
+      "2000",
+      "174000"
+    ],
+    "boundaryChecks": [
+      "28000",
+      "Hold",
+      "full journal"
+    ]
+  },
+  {
+    "id": "PAY-06",
+    "group": "Payroll and Expense Management",
+    "what": "Employee reimbursement processing",
+    "who": "Accounts payable reviewer",
+    "why": "Ensure only approved unpaid balances reach a payment proposal",
+    "where": "Reimbursement proposal queue",
+    "when": "Before the reimbursement run",
+    "how": "Apply approvals, previous payments and holds to each claim.",
+    "input": [
+      "Claim IDs and statuses",
+      "Prior payments"
+    ],
+    "process": [
+      "Exclude unapproved and fully paid items.",
+      "Calculate the residual by claim and require independent release."
+    ],
+    "output": "Include claim C41 for 1800. Exclude C42 pending approval and C43 already paid. Proposed total is 1800, subject to independent release.",
+    "example": "2400 approved less 600 paid leaves 1800.",
+    "question": "Prepare a reimbursement proposal | Claims (id status amount paid uncertain): C41 approved 2400 600 0; C42 pending 900 0 0; C43 approved 500 500 0",
+    "boundary": "Prepare a reimbursement proposal | Claims (id status amount paid uncertain): C41 approved 2400 600 1800",
+    "recovery": "Hold C41 and propose zero until the bank confirms the pending transfer. Do not retry an uncertain payment.",
+    "proof": "Compare approval and settlement references with proposal lines. Confirm the proposal created no bank instruction.",
+    "primitive": "Orchestration",
+    "checks": [
+      "C41",
+      "C42",
+      "C43",
+      "1800"
+    ],
+    "boundaryChecks": [
+      "Hold",
+      "1800",
+      "Do not retry",
+      "0"
+    ]
+  },
+  {
+    "id": "PAY-07",
+    "group": "Payroll and Expense Management",
+    "what": "Employee liability reconciliation",
+    "who": "Payroll controller",
+    "why": "Identify unresolved employee-level amounts hidden by an aggregate balance",
+    "where": "Employee payable control",
+    "when": "Before closing payroll liabilities",
+    "how": "Roll forward liabilities by employee and compare the control account.",
+    "input": [
+      "Opening payables",
+      "Approved additions and settlements",
+      "Ledger control"
+    ],
+    "process": [
+      "Calculate each employee closing payable.",
+      "Sum balances and identify any control difference with direction."
+    ],
+    "output": "E7 closes at 1500 and E8 at 600. Combined 2100 is 200 less than the ledger control of 2300.",
+    "example": "E7 equals 1200 + 800 − 500. E8 equals 400 + 300 − 100.",
+    "question": "Reconcile employee liabilities without netting | Payables (employee opening additions settled): E7 1200 800 500; E8 400 300 100 | Ledger (credit): 2300",
+    "boundary": "Reconcile employee liabilities without netting | Payables (employee opening additions settled): E7 1200 800 500; E8 400 300 1000 | Ledger (credit): 1200",
+    "recovery": "Although the net equals 1200, hold the E8 debit of 300 for investigation and preserve E7’s 1500 credit. Request settlement evidence.",
+    "proof": "Retain the masked employee movement schedule, control balance and unresolved debit or variance with a reviewer assignment.",
+    "primitive": "Reconciliation",
+    "checks": [
+      "E7",
+      "1500",
+      "E8",
+      "600",
+      "2100",
+      "200"
+    ],
+    "boundaryChecks": [
+      "E8 debit",
+      "300",
+      "hold",
+      "1500",
+      "1200"
+    ]
+  }
+]

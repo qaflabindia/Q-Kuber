@@ -1,0 +1,213 @@
+/*
+ * Kuber design tokens: "private bank".
+ * Deep ink ground, ivory type, warm brass for the one thing that matters on each screen.
+ * Numbers use tabular figures everywhere so columns of rupees line up.
+ */
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource-variable/hanken-grotesk/index.css";
+
+:root {
+  /* Shape, type and motion do not change with the theme. */
+  --serif: "Newsreader Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Hanken Grotesk Variable", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/*
+ * Themes: Night and Day, with "Match system" resolving to one of them. The values are the QLI
+ * palette (qli.org.in web/app/globals.css) mapped onto Kuber's tokens: ground, surfaces, ivory
+ * type, and amber as the one accent. Night is the default and what renders before JavaScript;
+ * static/theme-init.js sets data-theme before first paint so there is no flash, and no
+ * prefers-color-scheme query is needed here. The -rgb tokens let washes and borders follow the theme.
+ */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink-0: #04060c;      /* ground   (QLI canvas) */
+  --ink-1: #080c16;      /* surface */
+  --ink-2: #0b1120;      /* raised */
+  --ink-3: #101829;      /* hover */
+  --line: rgba(255, 255, 255, 0.09);       /* QLI hairline */
+  --line-soft: rgba(255, 255, 255, 0.06);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --text: #f3f1ec;       /* QLI fg */
+  --text-2: #9ea6b8;     /* QLI muted */
+  --text-3: #7a8294;
+  --brass: #f0a93b;      /* QLI amber-500 */
+  --brass-2: #f9d296;    /* amber-300 */
+  --brass-ink: #050505;  /* on-accent */
+  --brass-rgb: 240 169 59;
+  --sage: #6ee7b7;       /* emerald-300: money in, healthy */
+  --sage-rgb: 110 231 183;
+  --clay: #fdba74;       /* orange-300: needs attention */
+  --clay-rgb: 253 186 116;
+  --series-in: #7dd3fc;        /* sky-300 */
+  --series-out: #ee7c0e;       /* orange-500 */
+  --focus: #f9d296;
+  --scrim-rgb: 4 6 12;
+  --shadow-rgb: 0 0 0;
+  --brass-wash: rgb(var(--brass-rgb) / 0.1);
+  --sage-wash: rgb(var(--sage-rgb) / 0.12);
+  --clay-wash: rgb(var(--clay-rgb) / 0.12);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 5px 16px -8px rgb(var(--shadow-rgb) / 0.5);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink-0: #f4f2ed;
+  --ink-1: #fbfaf7;
+  --ink-2: #ffffff;
+  --ink-3: #ffffff;
+  --line: rgba(12, 18, 32, 0.12);
+  --line-soft: rgba(12, 18, 32, 0.08);
+  --line-strong: rgba(12, 18, 32, 0.24);
+  --text: #1a1a1f;
+  --text-2: #5f5c56;
+  --text-3: #76736c;
+  /* Darkened so the accent survives paper (QLI amber-500 / amber-600 on day). */
+  --brass: #9a6410;
+  --brass-2: #7d4f0a;
+  --brass-ink: #ffffff;
+  --brass-rgb: 154 100 16;
+  --sage: #16714f;
+  --sage-rgb: 22 113 79;
+  --clay: #a8690f;
+  --clay-rgb: 168 105 15;
+  --series-in: #146a8a;
+  --series-out: #c25f0b;
+  --focus: #9a6410;
+  --scrim-rgb: 12 18 32;
+  --shadow-rgb: 20 26 40;
+  --brass-wash: rgb(var(--brass-rgb) / 0.1);
+  --sage-wash: rgb(var(--sage-rgb) / 0.12);
+  --clay-wash: rgb(var(--clay-rgb) / 0.12);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 5px 16px -8px rgb(var(--shadow-rgb) / 0.16);
+}
+
+/* Glass (lib/styles/luxe.css): translucent surfaces, the light field behind them, and the gold of the one action. */
+:root,
+:root[data-theme="dark"] {
+  --glass: linear-gradient(158deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.028) 46%, rgba(255, 255, 255, 0.018) 100%);
+  --glass-strong: rgba(11, 16, 30, 0.72);
+  --glass-edge: rgba(255, 255, 255, 0.095);
+  --glass-shine: rgba(255, 255, 255, 0.1);
+  --field-bg: rgba(2, 4, 10, 0.46);
+  --glow-1: rgba(240, 169, 59, 0.15);
+  --glow-2: rgba(52, 104, 214, 0.22);
+  --glow-3: rgba(128, 74, 190, 0.11);
+  --lift: 0 30px 60px -38px rgba(0, 0, 0, 0.95), 0 2px 10px -6px rgba(0, 0, 0, 0.6);
+  --gild: linear-gradient(135deg, #fbe0ab 0%, #f0a93b 48%, #c9821c 100%);
+}
+:root[data-theme="light"] {
+  --glass: linear-gradient(158deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.66) 55%, rgba(255, 255, 255, 0.54) 100%);
+  --glass-strong: rgba(255, 253, 249, 0.76);
+  --glass-edge: rgba(92, 66, 24, 0.13);
+  --glass-shine: rgba(255, 255, 255, 0.95);
+  --field-bg: rgba(255, 255, 255, 0.72);
+  --glow-1: rgba(214, 158, 62, 0.26);
+  --glow-2: rgba(128, 34, 52, 0.11);
+  --glow-3: rgba(52, 104, 190, 0.1);
+  --lift: 0 28px 54px -36px rgba(66, 46, 16, 0.42), 0 2px 8px -5px rgba(66, 46, 16, 0.18);
+  --gild: linear-gradient(135deg, #b57c1e 0%, #9a6410 50%, #7a4c08 100%);
+}
+
+/* The report preview is paper in both themes: it shows the document, not the app. */
+:root {
+  --paper: #fffefb; --paper-2: #f7f3ea; --paper-text: #1d2228; --paper-gold: #c9921f; --paper-gold-deep: #7a4c08; --paper-muted: #6a655c; --paper-rule: #9a7a3c; --paper-line: #d8cfbc; --paper-head: #3a3326; --paper-line-soft: #e9e3d6; --paper-bar: #ddd6c6; --paper-bar-2: #e6e0d2; --paper-note: #4d473c; --paper-wash: rgba(201, 146, 31, 0.16);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--ink-0);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-feature-settings: "tnum" 1, "cv11" 1;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+::selection { background: rgb(var(--brass-rgb) / 0.35); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; line-height: 1.1; font-variation-settings: "opsz" 72; }
+h2 { font-size: 24px; line-height: 1.2; font-variation-settings: "opsz" 36; }
+h3 { font-size: 18px; font-variation-settings: "opsz" 24; }
+
+.eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); font-weight: 600; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.muted { color: var(--text-2); }
+.faint { color: var(--text-3); }
+.in { color: var(--sage); }
+.attention { color: var(--clay); }
+
+/* Surfaces */
+.panel { background: var(--ink-1); border: 1px solid var(--line-soft); border-radius: var(--r-lg); box-shadow: var(--shadow); }
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 20px 24px 12px; }
+.panel-body { padding: 0 24px 20px; }
+.rule { height: 1px; background: var(--line-soft); border: 0; margin: 0; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 36px; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; color: var(--text); font: 600 13.5px/1.25 var(--sans); letter-spacing: 0.01em;
+  cursor: pointer; transition: background 0.15s var(--ease), border-color 0.15s var(--ease), transform 0.1s var(--ease);
+}
+.btn:hover { background: var(--ink-3); border-color: var(--line-strong); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--brass); border-color: var(--brass); color: var(--brass-ink); }
+.btn.primary:hover { background: var(--brass-2); border-color: var(--brass-2); }
+.btn.quiet { border-color: transparent; color: var(--text-2); }
+.btn.quiet:hover { color: var(--text); background: var(--ink-2); }
+.btn.sm { min-height: 30px; padding: 5px 12px; font-size: 12.5px; }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+/* Fields */
+.field { display: grid; gap: 6px; }
+.field label { font-size: 12px; color: var(--text-2); font-weight: 600; letter-spacing: 0.02em; }
+input, select, textarea {
+  font: inherit; line-height: 1.35; color: var(--text); background: var(--ink-0); border: 1px solid var(--line);
+  border-radius: var(--r-md); padding: 7px 11px; min-height: 38px; width: 100%;
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+/* A visually hidden picker still needs keyboard focus on its visible label. */
+input[type="file"].visually-hidden { min-height: 0; padding: 0; border: 0; }
+input[type="file"].visually-hidden:focus-visible + label { outline: 2px solid var(--focus); outline-offset: 2px; }
+input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 0; flex: none; accent-color: var(--brass); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brass); box-shadow: 0 0 0 3px var(--brass-wash); }
+select { appearance: none; text-overflow: ellipsis; background-image: linear-gradient(45deg, transparent 50%, var(--text-3) 50%), linear-gradient(135deg, var(--text-3) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
+
+/* Pills */
+.pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; border: 1px solid var(--line); color: var(--text-2); white-space: nowrap; }
+.pill.brass { border-color: rgb(var(--brass-rgb) / 0.4); color: var(--brass-2); background: var(--brass-wash); }
+.pill.sage { border-color: rgb(var(--sage-rgb) / 0.35); color: var(--sage); background: var(--sage-wash); }
+.pill.clay { border-color: rgb(var(--clay-rgb) / 0.35); color: var(--clay); background: var(--clay-wash); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* Tables */
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); font-weight: 600; padding: 10px 12px; border-bottom: 1px solid var(--line-soft); }
+.table td { padding: 9px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+.table tr:last-child td { border-bottom: 0; }
+.table .r { text-align: right; }
+.table .num { white-space: nowrap; }
+.table tbody tr { transition: background 0.12s var(--ease); }
+.table tbody tr.link:hover { background: var(--ink-2); cursor: pointer; }
+
+.kbd { font: 600 11px/1 var(--sans); padding: 3px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; color: var(--text-2); }
+
+/* A tour step lights the element it is about (components/Tour.svelte): the element itself, not a screen position. */
+[data-tour-lift] { position: relative; }
+[data-tour-active] { z-index: 91; pointer-events: none; border-radius: var(--r-md);
+  outline: 2px solid var(--brass); outline-offset: 5px; box-shadow: 0 0 0 9px rgb(var(--brass-rgb) / 0.18);
+  animation: tour-glow 1.8s ease-in-out infinite; }
+@keyframes tour-glow { 50% { box-shadow: 0 0 0 13px rgb(var(--brass-rgb) / 0.08); } }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

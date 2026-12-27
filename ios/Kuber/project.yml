@@ -1,0 +1,78 @@
+name: Kuber
+options:
+  bundleIdPrefix: com.kuber
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+targets:
+  Kuber:
+    type: application
+    platform: iOS
+    sources:
+      - path: Kuber
+    dependencies:
+      - target: KuberShare
+    info:
+      path: Kuber/Info.plist
+      properties:
+        CFBundleDisplayName: Q-Kuber
+        # Listed here so `xcodegen generate` keeps them in Info.plist.
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        # Export compliance: only exempt encryption (HTTPS/TLS, the keychain and CryptoKit signing).
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSCameraUsageDescription: "Q-Kuber uses the camera to scan bills and invoices so they can be recorded automatically, and to scan a device-pairing QR code."
+        NSPhotoLibraryUsageDescription: "Q-Kuber can also read a bill or invoice photo from your library."
+        NSSpeechRecognitionUsageDescription: "When Q-Kuber's speech service can't be reached, Q-Kuber transcribes your voice message on this iPhone. The recording stays on the device."
+        NSMicrophoneUsageDescription: "Q-Kuber uses the microphone to let you have a governed voice conversation with the finance agent."
+        CFBundleURLTypes:
+          - CFBundleURLName: com.kuber.app
+            CFBundleURLSchemes: [kuber]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kuber.app
+        PRODUCT_NAME: Kuber
+        # Xcode 26 ships Swift 6.2. Keep the language mode current while retaining
+        # the iOS 17 deployment floor for devices that do not have Liquid Glass.
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+        ENABLE_PREVIEWS: YES
+        DEVELOPMENT_TEAM: AL8QVM9R69
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: Kuber/Kuber.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+      configs:
+        Debug:
+          INFOPLIST_FILE: Kuber/Info-Dev.plist
+        Release:
+          INFOPLIST_FILE: Kuber/Info.plist
+  # Share Sheet extension: saves explicitly shared payment messages into the App Group inbox
+  # (Kuber/SharedInbox.swift). It holds no signing key and sends nothing; the app sends on the user's Send.
+  KuberShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: KuberShare
+      - path: Kuber/SharedInbox.swift
+      - path: Kuber/GlassUI.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kuber.app.share
+        PRODUCT_NAME: KuberShare
+        INFOPLIST_FILE: KuberShare/Info.plist
+        CODE_SIGN_ENTITLEMENTS: KuberShare/KuberShare.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        CODE_SIGN_IDENTITY: "iPhone Developer"
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+        DEVELOPMENT_TEAM: AL8QVM9R69
+        CODE_SIGN_STYLE: Automatic

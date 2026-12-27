@@ -1,0 +1,36 @@
+version: "0.1.0"
+capability: template.sum_minor_units
+expected_case_count: 8
+cases:
+  - id: SUM-01
+    operation: sum_minor_units
+    input: {records: []}
+    output: {total_minor: "0", record_count: 0}
+  - id: SUM-02
+    operation: sum_minor_units
+    input: {records: [{id: a, amount_minor: "100"}, {id: b, amount_minor: "-40"}]}
+    output: {total_minor: "60", record_count: 2}
+  - id: SUM-03
+    operation: sum_minor_units
+    input: {records: [{id: b, amount_minor: "-40"}, {id: a, amount_minor: "100"}]}
+    output: {total_minor: "60", record_count: 2}
+  - id: SUM-04
+    operation: sum_minor_units
+    input: {records: [{id: a, amount_minor: "9007199254740993"}, {id: b, amount_minor: "1"}]}
+    output: {total_minor: "9007199254740994", record_count: 2}
+  - id: SUM-05
+    operation: sum_minor_units
+    input: {records: [{id: a, amount_minor: "10"}, {id: a, amount_minor: "10"}]}
+    error: {code: DUPLICATE_ID}
+  - id: SUM-06
+    operation: sum_minor_units
+    input: {records: [{id: a, amount_minor: "1.5"}]}
+    error: {code: INVALID_INPUT}
+  - id: SUM-07
+    operation: sum_minor_units
+    input: {records: [{id: a, amount_minor: 100}]}
+    error: {code: INVALID_INPUT}
+  - id: SUM-08
+    operation: sum_minor_units
+    input: {records: [{id: a, amount_minor: "100000000000000000000"}]}
+    error: {code: INVALID_INPUT}

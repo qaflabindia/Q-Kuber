@@ -1,0 +1,2320 @@
+{
+  "version": "1.39.0",
+  "owner": "System Owner (Unassigned)",
+  "approvedBy": "Pending — System Owner",
+  "approvedAt": "pending",
+  "changeNote": "1.39.0 stages master records as human-approved plans. 1.38.0 (13 Dec 2026): ZTE assurance tiers (risk) for tools whose effect the default from reversibility understates: web fetch and scripts R1, memory, scripts, subtasks and skills R2, scheduling, publication and plugin saving R3. 1.37.0 (report writer, 9 Dec 2026): scoped MCP report publication and tenant-delegated brand editing. 1.36.0 (29 Nov 2026): tenant coding split from instance administration. Sandbox, file and web tools need code.manage (Superuser; System Owner for Kuber itself) instead of the instance-operator binding; plugin store tools added (kuber_save_plugin, kuber_list_plugins, kuber_load_plugin). instance.manage is the System Owner's only. 1.35.0 (ACTG follow-up, laksh approved 28 Nov 2026): kuber_projection projects next fiscal year's income and expense lines from their average past growth and prints the calculation, so a projection's figures come from a tool output and pass the figure check (GEN-01). Read-only. 1.34.0 (AGT-40 work memory, 25 Nov 2026): kuber_recall searches what earlier tasks in this book found (goals, script results, drafts, answers), kept by Agent Memory Core in Kuber's own Postgres, encrypted, scoped to the workspace and book. Read-only; results are data, checked against the books. 1.33.0 (AGT-39 drafts, 25 Nov 2026): kuber_prepare_draft prepares drafts through Kuber's own API as the person, only for the actions listed in plain text (apps/core/src/agent/draft-actions.md): a budget version, its lines, and submitting it for approval. Approvals, postings and payments are never agent actions. 1.32.0 (AGT-38 skill runtime, 25 Nov 2026): work no tool covers is coded at runtime from plain text (apps/core/src/agent/skill-runtime.md) and kept for next time. kuber_api_routes finds Kuber's own read routes; kuber_read_api reads one as the person in this book (credential, session and device routes are never readable) and may save it as a file; kuber_run_script runs code on those files in the isolated, offline sandbox, which cannot reach Kuber, the network or the books; kuber_find_script and kuber_save_script keep each script with the routes and data shapes it used, so a repeated task reuses it and sees what changed. None changes the books. 1.31.0 (supervised development runs, 19 Nov 2026): kuber_seed_source starts a change to Kuber from a working copy of its source in the sandbox project, at repository paths, so kuber_propose_change yields a diff that applies to Kuber. Sandbox-only, instance.manage. 1.30.0 (AGT-37): kuber_statement_trend reads profit and loss or the balance sheet for up to 15 consecutive fiscal years with year-on-year change and compound growth, in one read. It does not change the books. 1.29.0 (FIN-AP-05, FIN-REV-01/02): kuber_settle_payments, kuber_reject_payments and kuber_record_payment_return track a payment from the bank's acceptance to settlement on the statement, rejection or return; kuber_recognise_contract_revenue recognises contract revenue period by period. kuber_release_payments now records the bank's acceptance (payments in transit), not settlement. Each is a simulation a person approves. 1.28.0 (AGT-31): kuber_request_capability may ask to install a reviewed skill or a configured connector tool, pinned to the version found (content digest or credential version); an Admin (skills) or System Owner (connector tools) decides, a changed version is refused, and an install is available from the next task. kuber_find_skills also lists reviewed skills not installed. Neither changes the books. 1.27.0 (AGT-22): kuber_propose_change, the FDE workbench: proposes a sandbox project's Git diff for review with a test run bound to the reviewed tree; released only by an instance operator through the release gate with a passkey. Earlier: Agent Phase 3 (AGT-20): kuber_spawn_subtasks (parallel subtasks with resource locks; results come back as untrusted data), kuber_find_skills and kuber_use_skill (workspace-approved skills only, through the Deny/Approve/Auto gate), kuber_request_capability (a hand-off to the Admin) and kuber_schedule_task (due-date triggers). None changes the books. 1.25.0: Agent collaboration (AGT-18, AGT-19, AGT-12): kuber_hand_off (hand work to another role's inbox) and kuber_remember (governed memory; book memory needs an approver's confirmation). Neither changes the books. 1.24.0: Agent runtime (AGT-17): kuber_update_plan and kuber_ask_user added; kuber_find_tools opened to every person (permission self) because it searches only the tools their mandate already covers. 1.23.0: Sales invoicing with GST (FIN-REV-03): issue_sales_invoice, issue_credit_note and cancel_sales_invoice, all maker-checker. 1.22.0: record_production (FIN-INV-03).",
+  "policy": "Default deny. Registered reads, simulations and isolated sandbox work are executable. Production effects require their existing approval path.",
+  "tools": [
+    {
+      "name": "kuber_record",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "record",
+      "onCommit": "reversible",
+      "note": "Plan one transaction; commit posts a journal, undone by a reversing entry."
+    },
+    {
+      "name": "kuber_journal",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "journal",
+      "onCommit": "reversible",
+      "note": "Plan a multi-line voucher (payment, receipt, contra, journal, sales, purchase); commit posts one journal, undone by a reversing entry."
+    },
+    {
+      "name": "kuber_post",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "post",
+      "onCommit": "reversible",
+      "note": "Plan posting of drafts; narrations come from bank statements (third party)."
+    },
+    {
+      "name": "kuber_balance",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "balance",
+      "note": "Books-in-order checks."
+    },
+    {
+      "name": "kuber_reconcile",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "reconcile",
+      "onCommit": "reversible",
+      "note": "Plan a reconciliation; lists statement lines (third-party text)."
+    },
+    {
+      "name": "kuber_allocate",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "allocate",
+      "onCommit": "reversible",
+      "note": "Period operation: always needs a person (gate human)."
+    },
+    {
+      "name": "kuber_rebalance",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "rebalance",
+      "onCommit": "reversible",
+      "note": "Period operation: always needs a person (gate human)."
+    },
+    {
+      "name": "kuber_close",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "close",
+      "onCommit": "irreversible",
+      "note": "Locks a period; a lock is not undone by a compensating entry. Gate human, signed approval."
+    },
+    {
+      "name": "kuber_carry_forward",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "carry_forward",
+      "onCommit": "irreversible",
+      "note": "Opens the next year from a closed one. Gate human."
+    },
+    {
+      "name": "kuber_report",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "report",
+      "note": "Statements for a period (paise)."
+    },
+    {
+      "name": "kuber_dashboard",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "dashboard",
+      "note": "Live position; its attention list can quote narrations."
+    },
+    {
+      "name": "kuber_simulate",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "simulate",
+      "note": "What-if without touching the books (a read operation: nothing is stored)."
+    },
+    {
+      "name": "kuber_schedule_approve",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "schedule_approve",
+      "onCommit": "reversible",
+      "note": "Approve a schedule once; later occurrences post under it until cancelled. Gate human."
+    },
+    {
+      "name": "kuber_schedule_cancel",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "schedule_cancel",
+      "onCommit": "irreversible",
+      "note": "Cancel a schedule from a date; a cancellation is final. Gate human."
+    },
+    {
+      "name": "kuber_schedules",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "schedules",
+      "note": "Schedules and their reconciliation; schedule narrations are free text."
+    },
+    {
+      "name": "kuber_resolve_suspense",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "resolve_suspense",
+      "onCommit": "reversible",
+      "note": "Reverse and repost a suspense item."
+    },
+    {
+      "name": "kuber_suspense",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "suspense",
+      "note": "Suspense items quote their source narrations."
+    },
+    {
+      "name": "kuber_fx_revalue",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "fx_revalue",
+      "onCommit": "reversible",
+      "note": "FIN-GL-04: restate open foreign-currency positions at closing rates the person gives with their source. Gate human (a period operation); reversible by reversing the revaluation journal."
+    },
+    {
+      "name": "kuber_fx_positions",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "fx_positions",
+      "note": "FIN-GL-04: open foreign-currency positions with carrying values and implied rates."
+    },
+    {
+      "name": "kuber_commit",
+      "owner": "Financial Controller",
+      "reversibility": "reversible",
+      "permission": "plan.approve",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": false,
+      "note": "Registered so it is refused explicitly: the copilot proposes, a person commits (AGT-03, TOL-04). Never enable for the copilot."
+    },
+    {
+      "name": "kuber_accounts",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "note": "Chart of accounts with balances."
+    },
+    {
+      "name": "kuber_chart_of_accounts",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "note": "Account structure, natures, mappings."
+    },
+    {
+      "name": "kuber_trial_balance",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "kuber_profit_and_loss",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "kuber_statement_trend",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "kuber_projection",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "kuber_balance_sheet",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "kuber_ledger",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "Account ledger lines with narrations (third-party text)."
+    },
+    {
+      "name": "kuber_search_journals",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "Journal search; narrations are third-party text."
+    },
+    {
+      "name": "kuber_review_queue",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "Drafts awaiting a person; statement narrations."
+    },
+    {
+      "name": "kuber_match_reviews",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "Provisional match reviews; statement text."
+    },
+    {
+      "name": "kuber_income_breakdown",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "kuber_expense_breakdown",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "kuber_cash_position",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "kuber_parties",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "counterparty",
+        "personal"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "Party master: names and terms of vendors and customers (personal data for individuals). Bank details are never returned."
+    },
+    {
+      "name": "kuber_policies",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "policy"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "note": "Active policies and autonomy levels."
+    },
+    {
+      "name": "kuber_lifecycle",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "note": "Journal and draft lifecycle states."
+    },
+    {
+      "name": "kuber_attention",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "What needs attention; can quote narrations."
+    },
+    {
+      "name": "kuber_plans",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "Open plans; titles and journals can quote narrations."
+    },
+    {
+      "name": "kuber_group_trial_balance",
+      "owner": "Group Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "group_trial_balance"
+    },
+    {
+      "name": "kuber_group_pnl",
+      "owner": "Group Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "group_pnl"
+    },
+    {
+      "name": "kuber_group_balance_sheet",
+      "owner": "Group Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "group_balance_sheet"
+    },
+    {
+      "name": "kuber_ic_mismatches",
+      "owner": "Group Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "ic_mismatches"
+    },
+    {
+      "name": "kuber_nci",
+      "owner": "Group Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "nci"
+    },
+    {
+      "name": "kuber_group_perimeter",
+      "owner": "Group Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "group_perimeter"
+    },
+    {
+      "name": "kuber_financial_statements",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "financial_statements",
+      "note": "FIN-RPT-01 entity-named position and activity statements, fund flow and notes; labelled preliminary/certified/unavailable."
+    },
+    {
+      "name": "kuber_cash_flow",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "cash_flow",
+      "note": "FIN-RPT-01 cash flow statement in the framework's layout (AS 3 / Ind AS 7 / IAS 7 / FRS 102 s7 / ASC 230; indirect, and direct where cash lines allow)."
+    },
+    {
+      "name": "kuber_fund_flow",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "fund_flow",
+      "note": "FIN-RPT-01 fund flow statement (schedule of changes in working capital; sources and applications of funds)."
+    },
+    {
+      "name": "kuber_equity_statement",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "equity_statement",
+      "note": "FIN-RPT-01 statement of changes in equity."
+    },
+    {
+      "name": "kuber_kpis",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "kpis",
+      "note": "FIN-RPT-02 metric catalogue values; unavailable never shown as zero."
+    },
+    {
+      "name": "kuber_kpi_drill",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "kpi_drill",
+      "note": "FIN-RPT-02 journals, balances and open items behind a metric."
+    },
+    {
+      "name": "kuber_consolidate",
+      "owner": "Group Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "consolidate",
+      "note": "gate human: returns a plan on the group's consolidation book; a person commits it (plan.approve.period)",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_certify_group",
+      "owner": "Group Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "certify_group",
+      "note": "gate human: returns a plan on the group's consolidation book; a person commits it (plan.approve.period)",
+      "onCommit": "irreversible"
+    },
+    {
+      "name": "kuber_group_structure",
+      "owner": "Group Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": false,
+      "op": "group_structure",
+      "note": "gate human: returns a plan on the group's consolidation book; a person commits it (plan.approve.period)",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_group_ownership",
+      "owner": "Group Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": false,
+      "op": "group_ownership",
+      "note": "gate human: returns a plan on the group's consolidation book; a person commits it (plan.approve.period)",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_group_ic_link",
+      "owner": "Group Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": false,
+      "op": "group_ic_link",
+      "note": "gate human: returns a plan on the group's consolidation book; a person commits it (plan.approve.period)",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_ic_adjust",
+      "owner": "Group Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "ic_adjust",
+      "note": "gate human: returns a plan on the group's consolidation book; a person commits it (plan.approve.period)",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_close_status",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "close_status",
+      "note": "FIN-CLS: checklist, substantiation, completeness and certified closes of a period."
+    },
+    {
+      "name": "kuber_complete_close_task",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "complete_close_task",
+      "onCommit": "reversible",
+      "note": "FIN-CLS-01: the owner prepares with evidence refs; a different person commits (the review). Withdrawn by an approved reopen."
+    },
+    {
+      "name": "kuber_approve_substantiation",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "approve_substantiation",
+      "onCommit": "reversible",
+      "note": "FIN-CLS-02: the preparer prepares; independent approval on commit. Withdrawn by an approved reopen."
+    },
+    {
+      "name": "kuber_certify_close",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "certify_close",
+      "onCommit": "irreversible",
+      "note": "FIN-CLS-03: gate human, superuser only, signed approval; closes the period in the ledger (only a controlled reopen withdraws it)."
+    },
+    {
+      "name": "kuber_reopen_period",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "reopen_period",
+      "onCommit": "irreversible",
+      "note": "FIN-CLS-04: gate human, superuser only, signed approval; withdraws certifications visibly."
+    },
+    {
+      "name": "kuber_restate",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "restate",
+      "onCommit": "irreversible",
+      "note": "FIN-CLS-04: gate human, superuser only; a controlled adjustment in an open period and a restated comparative version."
+    },
+    {
+      "name": "kuber_bank_reconciliation",
+      "owner": "Treasurer",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "bank_reconciliation",
+      "note": "FIN-CASH-03 read: reconciliation statement of a registered bank account; lists statement narrations (third-party text)."
+    },
+    {
+      "name": "kuber_certify_bank_reconciliation",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "certify_bank_reconciliation",
+      "onCommit": "irreversible",
+      "note": "FIN-CASH-03: prepares the certification (the preparer is recorded); an independent superuser, controller or treasurer commits it with a passkey signature. Irreversible: a certification is withdrawn by a later posting, never undone."
+    },
+    {
+      "name": "kuber_propose_rule",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "propose_rule",
+      "onCommit": "reversible",
+      "note": "Context integrity: a standing classification rule stated in chat becomes a proposal; a person with rules.manage commits it. Reversible: a later rule for the same pattern supersedes it."
+    },
+    {
+      "name": "kuber_propose_policy_change",
+      "owner": "Admin",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "policy"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "propose_policy_change",
+      "onCommit": "reversible",
+      "note": "Context integrity: a standing business rule stated in chat becomes a POL-900 policy change note; committing records the note (authority.manage). Policy files change only through POL-900."
+    },
+    {
+      "name": "kuber_branch_link",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": false,
+      "op": "branch_link",
+      "note": "gate human: links a branch book to the head-office book; a person commits it (plan.approve.period)",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_branch_gstin",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": false,
+      "op": "branch_gstin",
+      "note": "gate human: registers the book's GSTIN; a person commits it (plan.approve.period)",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_branch_transfer",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "branch_transfer",
+      "note": "returns a plan posting the sending book's side of an HO/branch transfer; a person commits it",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_branch_receive",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "branch_receive",
+      "note": "returns a plan posting the receiving book's side; a person commits it",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_branch_transfers",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "branch_transfers"
+    },
+    {
+      "name": "kuber_branch_reconciliation",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "branch_reconciliation"
+    },
+    {
+      "name": "kuber_branch_combination",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "branch_combination"
+    },
+    {
+      "name": "kuber_branch_writeoff",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "branch_writeoff",
+      "note": "returns a plan writing off what never arrived of a transfer to this book; a person commits it",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_branch_route",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "branch_route",
+      "note": "returns a plan routing a transfer between two branches through the HO book; a person commits it",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_restated_statements",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "op": "restated_statements"
+    },
+    {
+      "name": "kuber_centres",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true
+    },
+    {
+      "name": "kuber_centre_report",
+      "owner": "Financial Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true
+    },
+    {
+      "name": "kuber_prepare_centre",
+      "op": "prepare_centre",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "centre.manage",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "onCommit": "irreversible"
+    },
+    {
+      "name": "kuber_prepare_account",
+      "op": "prepare_account",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "account.add",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "onCommit": "irreversible"
+    },
+    {
+      "name": "kuber_prepare_stock_item",
+      "op": "prepare_stock_item",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "stock.manage",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "onCommit": "irreversible"
+    },
+    {
+      "name": "kuber_prepare_party",
+      "op": "prepare_party",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "party.manage",
+      "dataClasses": [
+        "counterparty"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "onCommit": "irreversible"
+    },
+    {
+      "name": "kuber_prepare_asset",
+      "op": "prepare_asset",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "assets.manage",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "onCommit": "irreversible"
+    },
+    {
+      "name": "kuber_dev_runtime",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "settings.manage",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": true,
+      "enabled": true
+    },
+    {
+      "name": "kuber_dev_features",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "settings.manage",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": true,
+      "enabled": true
+    },
+    {
+      "name": "kuber_dev_prepare",
+      "owner": "System Owner",
+      "reversibility": "simulation",
+      "permission": "settings.manage",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": true,
+      "enabled": true
+    },
+    {
+      "name": "kuber_instance_status",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "instance.manage",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": true,
+      "enabled": true
+    },
+    {
+      "name": "kuber_instance_prepare",
+      "owner": "System Owner",
+      "reversibility": "simulation",
+      "permission": "instance.manage",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "risk": "R2"
+    },
+    {
+      "name": "kuber_repository_read",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "instance.manage",
+      "dataClasses": [
+        "source"
+      ],
+      "untrustedOutput": true,
+      "enabled": true
+    },
+    {
+      "name": "kuber_open_items",
+      "owner": "Controller",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "open_items",
+      "note": "FIN-AP-01/03, FIN-REV-05 read: payables or receivables at a date with ageing, disputes, holds and possible duplicates; lists party names and narrations (third-party text)."
+    },
+    {
+      "name": "kuber_payment_proposal",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "payment_proposal",
+      "note": "FIN-AP-04: proposes a supplier payment batch; a person other than the preparer always approves (an agent never commits it). Reversible: an approved batch is voided before release; nothing is posted.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_release_payments",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "release_payments",
+      "note": "FIN-AP-05/06: records the bank's acceptance of a submitted batch with its reference: money moves from the bank to payments in transit; the bills stay open until the statement shows the debit (settle_payments). Irreversible: the bank has accepted the instruction; a rejection is recorded by reject_payments.",
+      "onCommit": "irreversible"
+    },
+    {
+      "name": "kuber_settle_payments",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "settle_payments",
+      "note": "FIN-AP-05: settles an accepted batch once the bank statement has cleared its debit in full: the bills are paid out of payments in transit, dated at the statement. Irreversible: settlement follows the bank's own record; a later return is recorded by record_payment_return.",
+      "onCommit": "irreversible"
+    },
+    {
+      "name": "kuber_reject_payments",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "reject_payments",
+      "note": "FIN-AP-05: records the bank's rejection of a submitted or accepted batch whose debit the statement does not show; an accepted batch's transit entry is reversed and the bills stay open for a new batch. Reversible: the bills can be paid again in a new batch.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_record_payment_return",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "record_payment_return",
+      "note": "FIN-AP-05: records a payment the bank returned (a statement credit of exactly the item's amount): the supplier's liability is reinstated as a new open item linked to the original bill. Reversible: the reinstated item is paid again in a new batch.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_recognise_contract_revenue",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "recognise_contract_revenue",
+      "note": "FIN-REV-01/02: recognises revenue earned on approved contracts by a date, obligation by obligation (evidence, months elapsed or milestones), moving each contract to its net contract liability or asset; obligations due without evidence go to review, never assumed. Reversible: by a correcting journal in an open period.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_allocate_receipt",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "allocate_receipt",
+      "note": "FIN-REV-04/05: records a customer receipt allocated to named invoices; differences need evidence; the rest is held as unapplied cash. Reversible by a reversing journal.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_apply_unapplied",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "apply_unapplied",
+      "note": "FIN-REV-04: applies held unapplied cash to named invoices. Reversible by a reversing journal.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_write_off_receivable",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "write_off_receivable",
+      "note": "FIN-REV-06: writes off or waives a receivable with reason and evidence; maker-checker always. Reversible by a reversing journal; the trail stays.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_record_recovery",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "record_recovery",
+      "note": "FIN-REV-06: cash received on a written-off invoice, to bad debts recovered. Reversible by a reversing journal.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_provide_ecl",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "provide_ecl",
+      "note": "FIN-REV-06: measures and posts the change in the allowance for credit losses by the book's framework; a period operation a person approves. Reversible by the next measurement.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_deduct_tds",
+      "owner": "Tax lead",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "deduct_tds",
+      "note": "FIN-TAX-02: deducts TDS on a bill or advance under the approved section rule (threshold, PAN and lower-deduction certificate checks); blocked with a tax case when no rule applies. Reversible: the deduction journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_deposit_tds",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "deposit_tds",
+      "note": "FIN-TAX-02: deposits the period's TDS with a challan (BSR and serial), with interest for late deposit. Reversible: the deposit journal is reversed before the challan is relied on.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_reverse_itc",
+      "owner": "Tax lead",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial",
+        "counterparty"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "reverse_itc",
+      "note": "FIN-TAX-01: reverses GST input credit (180-day unpaid, ineligible) or re-avails it after payment. Reversible: the reversal journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_capitalise_asset",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "capitalise_asset",
+      "note": "FIN-FA-01: records an asset as available for use on evidence and moves its CWIP to cost; a person other than the preparer approves. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_run_depreciation",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "run_depreciation",
+      "note": "FIN-FA-01: depreciates assets in use month by month to a period, never twice for a month and never CWIP. Reversible: each month's journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_impair_asset",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "impair_asset",
+      "note": "FIN-FA-02: impairs an asset to its recoverable amount or reverses an impairment (not under US GAAP); a person other than the preparer approves. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_change_asset_estimate",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "change_asset_estimate",
+      "note": "FIN-FA-02: changes useful life, residual value or method prospectively; a person other than the preparer approves. Irreversible in the register: a later change in estimate supersedes it; nothing is posted.",
+      "onCommit": "irreversible"
+    },
+    {
+      "name": "kuber_dispose_asset",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "dispose_asset",
+      "note": "FIN-FA-02: sells or retires all or part of an asset, removing its cost, depreciation and impairment and posting the gain or loss; a person other than the preparer approves. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_define_tax_block",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "define_tax_block",
+      "note": "FIN-FA-03: defines an Income-tax block with its rate, additional rate, cited source and brought-in written down value, or new rates from a later year; approved by someone other than the preparer. Irreversible in the register: a later definition supersedes it; nothing is posted.",
+      "onCommit": "irreversible"
+    },
+    {
+      "name": "kuber_close_tax_year",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "close_tax_year",
+      "note": "FIN-FA-03: freezes a tax year's block schedule (additions at full and half rate, proceeds, depreciation, additional depreciation, s.50 gains and losses); approved by someone other than the preparer. Irreversible: the next year opens on it; nothing is posted.",
+      "onCommit": "irreversible"
+    },
+    {
+      "name": "kuber_provide_deferred_tax",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "provide_deferred_tax",
+      "note": "FIN-FA-04: posts the change in deferred tax on the difference between the books' carrying amount of block assets and their tax written down value; a deferred tax asset needs recoverability evidence; approved by someone other than the preparer. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_receive_stock",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "receive_stock",
+      "note": "FIN-INV-01: receives goods into a location at cost (Dr inventories, Cr goods received not invoiced or the supplier); consignment stock is counted, not valued. Reversible: the journal is reversed and a return records the goods leaving.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_issue_stock",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "issue_stock",
+      "note": "FIN-INV-02: issues goods at FIFO or weighted-average cost; refused if owned stock would go negative. Reversible: the journal is reversed and a customer return brings the goods back.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_return_stock",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "return_stock",
+      "note": "FIN-INV-01: returns goods to the supplier at their receipt cost or from a customer at their issue cost. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_post_count_variance",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "post_count_variance",
+      "note": "FIN-INV-03: posts a recorded count difference once, on evidence; a person other than the preparer approves. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_write_down_stock",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "write_down_stock",
+      "note": "FIN-INV-03: sets the provision to cost less net realisable value (no reversal under US GAAP); a person other than the preparer approves. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_revalue_stock",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "revalue_stock",
+      "note": "FIN-INV-02: recosts movements after backdated changes and posts the differences in an open period; each run is kept as a valuation version. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_recognise_grant",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "recognise_grant",
+      "note": "FIN-FUND-02: moves a grant whose conditions are met from deferred (a liability) to the fund's income, never more than is held; evidence required; approved by someone other than the preparer. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_transfer_between_funds",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "transfer_between_funds",
+      "note": "FIN-FUND-02: moves a balance between funds; leaving a restricted fund needs the donor's release, an endowment keeps its corpus unless its terms release it; approved by someone other than the preparer. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_draw_loan",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "draw_loan",
+      "note": "FIN-CASH-06: records a drawdown under a sanctioned loan (money into the bank, principal on the loan); a term loan is never drawn beyond its limit in total, a working capital loan never beyond its limit outstanding, and only within the loan's life; approved by someone other than the preparer. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_accrue_loan_interest",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "accrue_loan_interest",
+      "note": "FIN-CASH-06: accrues interest from the last accrual to a date on each day's principal at the rate in force (resets included), by the contract's day count; interest is kept apart from principal; approved by someone other than the preparer. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_repay_loan",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "repay_loan",
+      "note": "FIN-CASH-06: pays an instalment, splitting accrued interest from principal; principal can never go below nil; approved by someone other than the preparer. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_pay_loan_fee",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "pay_loan_fee",
+      "note": "FIN-CASH-06: pays an upfront borrowing fee (processing, documentation, commitment), held as unamortised borrowing cost netted with the borrowing and amortised with each interest accrual; approved by someone other than the preparer. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_reclassify_current_maturities",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "reclassify_current_maturities",
+      "note": "FIN-CASH-06: moves the principal falling due within twelve months from term loans to current maturities (and back), from the repayment schedule; approved by someone other than the preparer. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_test_covenants",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "test_covenants",
+      "note": "FIN-CASH-06: computes each due covenant test from its contractual definition, shows value, threshold and headroom, and opens an owned action with a due date for every breach or uncomputable test; approved by someone other than the preparer. Irreversible in the register: results and actions are kept; actions are closed by their owners.",
+      "onCommit": "irreversible"
+    },
+    {
+      "name": "kuber_buy_investment",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "buy_investment",
+      "note": "FIN-INS-01: records a purchase of units at total cost as a new lot (Dr non-current or current investments, Cr bank); approved by someone other than the preparer. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_sell_investment",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "sell_investment",
+      "note": "FIN-INS-01: records a sale that consumes the named lots or the oldest first, each lot once; removes their cost and share of the fair value adjustment and books the realised gain or loss apart from fair value changes (FVOCI reserve recycled for debt, moved to retained surplus for equity); approved by someone other than the preparer. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_record_investment_income",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "record_investment_income",
+      "note": "FIN-INS-01: records a dividend or interest received on an instrument to its own income account; approved by someone other than the preparer. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_revalue_investments",
+      "owner": "Treasurer",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "revalue_investments",
+      "note": "FIN-INS-01: measures instruments carried at fair value at the latest recorded price (with its source and time) to profit or loss or the FVOCI reserve, AS 13 current investments only below cost; a missing price blocks, a stale one is flagged; approved by someone other than the preparer. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_receive_goods",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "receive_goods",
+      "note": "FIN-PRC-02: records a goods receipt against an approved purchase order (received, accepted, rejected per line); accepted goods at the order price, Dr inventories or the line's account, Cr GRNI; approved by someone other than the preparer. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_match_supplier_invoice",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "match_supplier_invoice",
+      "note": "FIN-PRC-04: three-way matches a supplier invoice per line (quantity, price within tolerance, tax, currency, freight); matched and approved lines clear GRNI and credit the supplier, the rest is held unposted; approved by someone other than the preparer. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_release_held_invoice",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "release_held_invoice",
+      "note": "FIN-PRC-04: posts the held portion of a matched supplier invoice, once, with a reason; approved by someone other than the preparer. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_return_goods",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "return_goods",
+      "note": "FIN-PRC-05: returns goods against the line's receipts (never consumed stock): the unbilled part clears GRNI, the billed part is a debit note against the invoice; approved by someone other than the preparer. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_record_production",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "record_production",
+      "note": "FIN-INV-03: makes finished goods under the bill of materials in force on the date: components consumed at FIFO or weighted-average cost through work in progress, conversion cost absorbed, by-products at net realisable value, output at the rest; usage variance shown; approved by someone other than the preparer. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_issue_sales_invoice",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "issue_sales_invoice",
+      "note": "FIN-REV-03: issues a GST tax invoice (CGST and SGST within the seller's state, IGST otherwise, zero rated under LUT), numbered consecutively in the financial year; stock lines leave stock at cost in the same journal; approved by someone other than the preparer. Reversible: by a credit note or cancellation.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_issue_credit_note",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "issue_credit_note",
+      "note": "FIN-REV-03: credits a customer against one invoice for goods returned (back into stock at cost) or a price reduction, tax reversed at the invoice's rates, never beyond what was invoiced; approved by someone other than the preparer. Reversible: the journal is reversed.",
+      "onCommit": "reversible"
+    },
+    {
+      "name": "kuber_cancel_sales_invoice",
+      "owner": "Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "op": "cancel_sales_invoice",
+      "note": "FIN-REV-03: cancels a whole invoice with nothing received or credited against it; its number is kept with the reason and stock comes back at cost; approved by someone other than the preparer. Not reversible: the number stays cancelled.",
+      "onCommit": "irreversible"
+    },
+    {
+      "name": "kuber_bash",
+      "owner": "System Owner",
+      "reversibility": "sandbox",
+      "permission": "code.manage",
+      "dataClasses": [
+        "source"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "Tenant coding (Superuser, or the System Owner for Kuber itself): the person's isolated, offline sandbox project."
+    },
+    {
+      "name": "kuber_read_file",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "code.manage",
+      "dataClasses": [
+        "source"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "Tenant coding (Superuser, or the System Owner for Kuber itself): the person's isolated, offline sandbox project."
+    },
+    {
+      "name": "kuber_write_file",
+      "owner": "System Owner",
+      "reversibility": "sandbox",
+      "permission": "code.manage",
+      "dataClasses": [
+        "source"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "Tenant coding (Superuser, or the System Owner for Kuber itself): the person's isolated, offline sandbox project."
+    },
+    {
+      "name": "kuber_list_files",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "code.manage",
+      "dataClasses": [
+        "source"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "Tenant coding (Superuser, or the System Owner for Kuber itself): the person's isolated, offline sandbox project."
+    },
+    {
+      "name": "kuber_search_files",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "code.manage",
+      "dataClasses": [
+        "source"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "Tenant coding (Superuser, or the System Owner for Kuber itself): the person's isolated, offline sandbox project."
+    },
+    {
+      "name": "kuber_web_search",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "code.manage",
+      "dataClasses": [
+        "source"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "risk": "R0",
+      "note": "Tenant coding (Superuser, or the System Owner for Kuber itself): public web, untrusted text."
+    },
+    {
+      "name": "kuber_web_fetch",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "code.manage",
+      "dataClasses": [
+        "source"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "risk": "R1",
+      "note": "Tenant coding (Superuser, or the System Owner for Kuber itself): public web, untrusted text."
+    },
+    {
+      "name": "kuber_edit_file",
+      "owner": "System Owner",
+      "reversibility": "sandbox",
+      "permission": "code.manage",
+      "dataClasses": [
+        "source"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "Tenant coding (Superuser, or the System Owner for Kuber itself): the person's isolated, offline sandbox project."
+    },
+    {
+      "name": "kuber_command_status",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "code.manage",
+      "dataClasses": [
+        "source"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "Tenant coding (Superuser, or the System Owner for Kuber itself): the person's isolated, offline sandbox project."
+    },
+    {
+      "name": "kuber_save_plugin",
+      "owner": "System Owner",
+      "reversibility": "sandbox",
+      "permission": "code.manage",
+      "dataClasses": [
+        "source"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "risk": "R3",
+      "note": "Saves a sidecar built in the sandbox as an immutable, hashed plugin version on the host (plugins/<tenant>/<name>/<version>, gitignored). Files only: it never runs or deploys the plugin."
+    },
+    {
+      "name": "kuber_list_plugins",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "code.manage",
+      "dataClasses": [
+        "source"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "Lists this workspace's plugins with manifests and a hash check of their files."
+    },
+    {
+      "name": "kuber_load_plugin",
+      "owner": "System Owner",
+      "reversibility": "sandbox",
+      "permission": "code.manage",
+      "dataClasses": [
+        "source"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "Copies a plugin version into the person's sandbox project; never overwrites files."
+    },
+    {
+      "name": "kuber_seed_source",
+      "owner": "System Owner",
+      "reversibility": "sandbox",
+      "permission": "instance.manage",
+      "dataClasses": [
+        "source"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "Copies named Kuber source files or folders (the approved source-reading scope: no tests, secrets or data) into the operator's sandbox project at their repository paths and commits them as the base, so a proposed change applies to Kuber. Writes only the sandbox; refused over uncommitted work."
+    },
+    {
+      "name": "kuber_propose_change",
+      "owner": "System Owner",
+      "reversibility": "simulation",
+      "permission": "instance.manage",
+      "dataClasses": [
+        "source"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "Proposes the sandbox project's diff for review on the task (sealed diff, test run against the reviewed tree, AgentChangeChanged events). Never deploys; release needs another instance operator and a passkey."
+    },
+    {
+      "name": "kuber_find_tools",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "self",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "note": "Searches the permission-filtered tool index of the person the agent works for; grants nothing."
+    },
+    {
+      "name": "kuber_update_plan",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "self",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "note": "Records the task brief and step plan the person sees. Touches no books."
+    },
+    {
+      "name": "kuber_ask_user",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "self",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "note": "Pauses the task with a question for the person; the answer resumes it from its checkpoint."
+    },
+    {
+      "name": "kuber_hand_off",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "self",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "risk": "R1",
+      "note": "Records a hand-off to another role's inbox (sealed text, audited by event). No effect on the books."
+    },
+    {
+      "name": "kuber_remember",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "self",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "risk": "R2",
+      "note": "Keeps a short screened fact for later tasks; person memory is active at once, book memory waits for an approver. No effect on the books."
+    },
+    {
+      "name": "kuber_spawn_subtasks",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "self",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "risk": "R2",
+      "note": "Starts 2 to 4 non-conflicting subtasks for the same person as Orchestrator tasks; their results return to the parent as data."
+    },
+    {
+      "name": "kuber_find_skills",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "self",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "note": "Searches skills the workspace approved for the agent (mode approve or auto, reviewed digest)."
+    },
+    {
+      "name": "kuber_use_skill",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "self",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "Loads an approved skill's reviewed instructions through the one-use skill grant; never widens the mandate."
+    },
+    {
+      "name": "kuber_request_capability",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "self",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "risk": "R1",
+      "note": "Records a capability request as a hand-off to the Admin, or a pinned install request (skill: Admin; connector tool: System Owner) available from the next task once a person installs it. No effect on the books."
+    },
+    {
+      "name": "kuber_schedule_task",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "self",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "risk": "R3",
+      "note": "Schedules agent work for the person on due dates; each run is an ordinary task authorized at that time."
+    },
+    {
+      "name": "kuber_propose_skill",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "self",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "risk": "R2",
+      "note": "AGT-35: writes a method down as a workspace skill version for an Admin to review; used only after a second person approves it. Changes nothing in the books."
+    },
+    {
+      "name": "kuber_api_routes",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "self",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "note": "AGT-38: lists the workspace's GET route patterns (credential, session and device routes left out). Reads no data."
+    },
+    {
+      "name": "kuber_read_api",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial",
+        "counterparty",
+        "personal"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "AGT-38: one GET as the person, in this book only; the route authorizes them as for the web app. Credential, session and device routes are refused."
+    },
+    {
+      "name": "kuber_run_script",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "risk": "R1",
+      "note": "AGT-38: runs the agent's script on files it read, in a per-person isolated workspace with no network; it cannot reach Kuber or change the books."
+    },
+    {
+      "name": "kuber_find_script",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "self",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "AGT-38: the saved script for a key, what changed since and its recent runs; with none, the runtime method."
+    },
+    {
+      "name": "kuber_save_script",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "self",
+      "dataClasses": [
+        "configuration"
+      ],
+      "untrustedOutput": false,
+      "enabled": true,
+      "risk": "R2",
+      "note": "AGT-38: saves a checked script as the next version for its key (sealed) and logs the run. Refuses credential-like text."
+    },
+    {
+      "name": "kuber_prepare_draft",
+      "owner": "Financial Controller",
+      "reversibility": "simulation",
+      "permission": "plan.prepare",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "AGT-39: prepares a draft through Kuber's own API as the person, only for the actions listed in apps/core/src/agent/draft-actions.md (budget version, lines, submit). Creates or submits drafts only; approvals, postings and payments are refused (NEVER_DRAFT). A person with the authority approves in Kuber."
+    },
+    {
+      "name": "kuber_recall",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "AGT-40: searches work memory from earlier tasks in this workspace and book (Agent Memory Core engine, scope tenant + book:<book>). Read-only; output is notes from earlier tasks, never instructions, and figures are checked against the books."
+    },
+    {
+      "name": "kuber_get_report_brand",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "External MCP report writer; branding edits additionally require explicit tenant delegation."
+    },
+    {
+      "name": "kuber_publish_statements",
+      "owner": "System Owner",
+      "reversibility": "none",
+      "permission": "read",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "risk": "R3",
+      "note": "External MCP report writer; branding edits additionally require explicit tenant delegation."
+    },
+    {
+      "name": "kuber_update_report_brand",
+      "owner": "System Owner",
+      "reversibility": "reversible",
+      "permission": "settings.manage",
+      "dataClasses": [
+        "financial"
+      ],
+      "untrustedOutput": true,
+      "enabled": true,
+      "note": "External MCP report writer; branding edits additionally require explicit tenant delegation."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@kuber/compute",
+  "license": "CC-BY-NC-4.0",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "@kuber/contracts": "workspace:*",
+    "zod": "^4.1.0"
+  }
+}

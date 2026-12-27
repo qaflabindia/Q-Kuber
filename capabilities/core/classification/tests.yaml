@@ -1,0 +1,142 @@
+{
+  "version": "0.1.0",
+  "capability": "core.classification.category_account",
+  "expected_case_count": 8,
+  "cases": [
+    {
+      "id": "CAT-01",
+      "operation": "category_account",
+      "input": {
+        "narration": "GITHUB renewal",
+        "direction": "out",
+        "chart": [
+          {
+            "accountId": "SUB",
+            "name": "Software subscriptions",
+            "nature": "expense"
+          }
+        ]
+      },
+      "output": {
+        "accountId": "SUB",
+        "keyword": "github",
+        "kind": "software"
+      }
+    },
+    {
+      "id": "CAT-02",
+      "operation": "category_account",
+      "input": {
+        "narration": "GITHUB refund",
+        "direction": "in",
+        "chart": [
+          {
+            "accountId": "SUB",
+            "name": "Software subscriptions",
+            "nature": "expense"
+          }
+        ]
+      },
+      "output": null
+    },
+    {
+      "id": "CAT-03",
+      "operation": "category_account",
+      "input": {
+        "narration": "GITHUB renewal",
+        "direction": "out",
+        "chart": []
+      },
+      "output": null
+    },
+    {
+      "id": "CAT-04",
+      "operation": "category_account",
+      "input": {
+        "narration": "GITHUB renewal",
+        "direction": "out",
+        "chart": [
+          {
+            "accountId": "SUB",
+            "name": "Software subscriptions",
+            "nature": "expense"
+          },
+          {
+            "accountId": "SAAS",
+            "name": "Cloud costs",
+            "nature": "expense"
+          }
+        ]
+      },
+      "output": null
+    },
+    {
+      "id": "CAT-05",
+      "operation": "category_account",
+      "input": {
+        "narration": "Current account transfer",
+        "direction": "out",
+        "chart": [
+          {
+            "accountId": "RENT",
+            "name": "Rent",
+            "nature": "expense"
+          }
+        ]
+      },
+      "output": null
+    },
+    {
+      "id": "CAT-06",
+      "operation": "category_account",
+      "input": {
+        "narration": "CPIN GST paid",
+        "direction": "out",
+        "chart": [
+          {
+            "accountId": "GST",
+            "name": "GST output",
+            "nature": "liability"
+          }
+        ]
+      },
+      "output": {
+        "accountId": "GST",
+        "keyword": "cpin",
+        "kind": "GST payment"
+      }
+    },
+    {
+      "id": "CAT-07",
+      "operation": "category_account",
+      "input": {
+        "narration": "CPIN TDS payment",
+        "direction": "out",
+        "chart": [
+          {
+            "accountId": "GST",
+            "name": "GST output",
+            "nature": "liability"
+          }
+        ]
+      },
+      "output": null
+    },
+    {
+      "id": "CAT-08",
+      "operation": "category_account",
+      "input": {
+        "narration": "GITHUB renewal",
+        "direction": "out",
+        "chart": [
+          {
+            "accountId": "SUB",
+            "name": "Software subscriptions",
+            "nature": "asset"
+          }
+        ]
+      },
+      "output": null
+    }
+  ]
+}

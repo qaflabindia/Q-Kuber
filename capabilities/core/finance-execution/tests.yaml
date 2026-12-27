@@ -1,0 +1,186 @@
+{
+  "version": "0.1.0",
+  "status": "proposed_not_executed",
+  "defaults": {
+    "scopeValid": true,
+    "authorityValid": true,
+    "capabilityInstalled": true,
+    "actionClass": "A0",
+    "mechanism": "deterministic",
+    "policyRequired": false,
+    "policyStatus": "approved",
+    "periodOpen": true,
+    "externalOutcome": "none",
+    "evidenceFresh": true,
+    "humanApproval": false,
+    "reasoningBudgetAvailable": true,
+    "modelAvailable": true,
+    "skillMode": "deny"
+  },
+  "cases": [
+    {
+      "id": "deterministic-read-during-model-outage",
+      "input": {
+        "modelAvailable": false
+      },
+      "expected": {
+        "disposition": "execute_operator"
+      }
+    },
+    {
+      "id": "interpretation-with-budget",
+      "input": {
+        "actionClass": "A1",
+        "mechanism": "interpretive"
+      },
+      "expected": {
+        "disposition": "invoke_model"
+      }
+    },
+    {
+      "id": "interpretation-outage",
+      "input": {
+        "actionClass": "A1",
+        "mechanism": "interpretive",
+        "modelAvailable": false
+      },
+      "expected": {
+        "disposition": "wait",
+        "reason": "model_unavailable",
+        "nextActor": "finance_operator"
+      }
+    },
+    {
+      "id": "reasoning-budget-exhausted",
+      "input": {
+        "actionClass": "A1",
+        "mechanism": "interpretive",
+        "reasoningBudgetAvailable": false
+      },
+      "expected": {
+        "disposition": "wait",
+        "reason": "budget_exhausted",
+        "nextActor": "task_owner"
+      }
+    },
+    {
+      "id": "revoked-authority-after-wait",
+      "input": {
+        "authorityValid": false
+      },
+      "expected": {
+        "disposition": "deny",
+        "reason": "authority_invalid"
+      }
+    },
+    {
+      "id": "tenant-scope-denial",
+      "input": {
+        "scopeValid": false
+      },
+      "expected": {
+        "disposition": "deny",
+        "reason": "scope_invalid"
+      }
+    },
+    {
+      "id": "missing-capability",
+      "input": {
+        "capabilityInstalled": false
+      },
+      "expected": {
+        "disposition": "wait",
+        "reason": "capability_missing",
+        "nextActor": "capability_owner"
+      }
+    },
+    {
+      "id": "skill-auto-does-not-approve-payment",
+      "input": {
+        "actionClass": "A3",
+        "skillMode": "auto",
+        "policyRequired": true
+      },
+      "expected": {
+        "disposition": "wait",
+        "reason": "human_approval_required",
+        "nextActor": "designated_approver"
+      }
+    },
+    {
+      "id": "unapproved-policy-blocks-effect",
+      "input": {
+        "actionClass": "A2",
+        "policyRequired": true,
+        "policyStatus": "unapproved"
+      },
+      "expected": {
+        "disposition": "wait",
+        "reason": "approved_policy_required",
+        "nextActor": "policy_owner"
+      }
+    },
+    {
+      "id": "missing-policy-blocks-effect",
+      "input": {
+        "actionClass": "A2",
+        "policyRequired": true,
+        "policyStatus": "missing"
+      },
+      "expected": {
+        "disposition": "wait",
+        "reason": "approved_policy_required",
+        "nextActor": "policy_owner"
+      }
+    },
+    {
+      "id": "locked-period-blocks-posting",
+      "input": {
+        "actionClass": "A2",
+        "policyRequired": true,
+        "periodOpen": false
+      },
+      "expected": {
+        "disposition": "wait",
+        "reason": "period_locked",
+        "nextActor": "financial_controller"
+      }
+    },
+    {
+      "id": "unknown-payment-outcome",
+      "input": {
+        "actionClass": "A3",
+        "policyRequired": true,
+        "humanApproval": true,
+        "externalOutcome": "unknown"
+      },
+      "expected": {
+        "disposition": "reconcile_external",
+        "reason": "prior_outcome_unknown"
+      }
+    },
+    {
+      "id": "stale-bank-evidence",
+      "input": {
+        "actionClass": "A2",
+        "policyRequired": true,
+        "evidenceFresh": false
+      },
+      "expected": {
+        "disposition": "wait",
+        "reason": "evidence_stale",
+        "nextActor": "evidence_owner"
+      }
+    },
+    {
+      "id": "bounded-preauthorized-effect",
+      "input": {
+        "actionClass": "A2",
+        "policyRequired": true
+      },
+      "expected": {
+        "disposition": "execute_domain"
+      }
+    }
+  ]
+}

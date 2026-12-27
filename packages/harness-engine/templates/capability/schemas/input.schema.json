@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:harness-engine:template:sum_minor_units:input:0.1.0",
+  "title": "Exact-sum example input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["records"],
+  "properties": {
+    "records": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "amount_minor"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$"},
+          "amount_minor": {"type": "string", "pattern": "^(0|-?[1-9][0-9]{0,19})$"}
+        }
+      }
+    }
+  },
+  "$comment": "Duplicate record IDs require a semantic uniqueness check. JSON Schema uniqueItems alone does not enforce uniqueness by ID."
+}

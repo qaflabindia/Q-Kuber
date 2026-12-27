@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": [
+      "ES2023"
+    ],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": false,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "packages/*/src",
+    "modules/*/src",
+    "apps/core/src",
+    "apps/tally-connector/src",
+    "tests",
+    "eval",
+    "scripts/check-vm.ts",
+    "scripts/demo-fixture.ts",
+    "scripts/audit-demo.ts",
+    "scripts/seed-demo.ts",
+    "scripts/seed-aster-history.ts",
+    "scripts/seed-group-demo.ts",
+    "scripts/group-demo"
+  ]
+}

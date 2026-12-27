@@ -1,0 +1,817 @@
+<title>Kuber Policy Registry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{
+  --ground:#F3F4F1; --surface:#FFFFFF; --sunk:#E9EBE6; --line:#D5D9D1; --line-strong:#B9BFB4;
+  --ink:#18212B; --ink-2:#46505A; --ink-3:#6E7780;
+  --accent:#1D6B58; --accent-ink:#FFFFFF; --accent-soft:#DCEDE6;
+  --c-nonneg:#A8321E; --c-nonneg-bg:#F7E3DE;
+  --c-time:#9A6412; --c-time-bg:#F6EBD6;
+  --c-budget:#1D6B58; --c-budget-bg:#DCEDE6;
+  --c-nonbud:#5C4596; --c-nonbud-bg:#E8E2F4;
+  --c-control:#3F5466; --c-control-bg:#E1E7EC;
+  --warn:#9A6412; --warn-bg:#F6EBD6; --bad:#A8321E; --good:#1D6B58;
+  --shadow:0 1px 2px rgba(24,33,43,.06),0 8px 24px rgba(24,33,43,.08);
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cond:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#12171C; --surface:#1A2027; --sunk:#222A32; --line:#2E3740; --line-strong:#3E4852;
+    --ink:#E6EAEE; --ink-2:#B4BCC4; --ink-3:#8A949E;
+    --accent:#4FB596; --accent-ink:#0E1A16; --accent-soft:#1D3B33;
+    --c-nonneg:#F08A73; --c-nonneg-bg:#3A221D;
+    --c-time:#E3B15C; --c-time-bg:#382C17;
+    --c-budget:#4FB596; --c-budget-bg:#1D3B33;
+    --c-nonbud:#B7A2EE; --c-nonbud-bg:#2C2540;
+    --c-control:#9FB6CA; --c-control-bg:#243039;
+    --warn:#E3B15C; --warn-bg:#382C17; --bad:#F08A73; --good:#4FB596;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#12171C; --surface:#1A2027; --sunk:#222A32; --line:#2E3740; --line-strong:#3E4852;
+  --ink:#E6EAEE; --ink-2:#B4BCC4; --ink-3:#8A949E;
+  --accent:#4FB596; --accent-ink:#0E1A16; --accent-soft:#1D3B33;
+  --c-nonneg:#F08A73; --c-nonneg-bg:#3A221D;
+  --c-time:#E3B15C; --c-time-bg:#382C17;
+  --c-budget:#4FB596; --c-budget-bg:#1D3B33;
+  --c-nonbud:#B7A2EE; --c-nonbud-bg:#2C2540;
+  --c-control:#9FB6CA; --c-control-bg:#243039;
+  --warn:#E3B15C; --warn-bg:#382C17; --bad:#F08A73; --good:#4FB596;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:16px 48px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:12.5px}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.brand h1{font-family:var(--cond);font-weight:600;font-size:26px;letter-spacing:.01em;margin:0;text-wrap:balance}
+.brand p{margin:2px 0 0;color:var(--ink-3);font-size:13px;max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.stat{display:flex;flex-direction:column;align-items:flex-end;min-width:110px}
+.stat b{font-family:var(--cond);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.role{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);border-radius:999px;padding:3px 10px 3px 4px;font-size:12.5px;background:var(--surface)}
+.role img{width:20px;height:20px;border-radius:50%}
+.role em{font-style:normal;font-weight:600}
+
+/* tabs & toolbar */
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:14px 0}
+.tabs{display:flex;gap:2px;background:var(--sunk);border-radius:8px;padding:3px}
+.tab{border:0;background:transparent;padding:6px 14px;border-radius:6px;cursor:pointer;color:var(--ink-2);font-weight:500}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tab .count{font-family:var(--mono);font-size:11px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--warn-bg);color:var(--warn)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:6px;padding:6px 12px;cursor:pointer;font-weight:500;white-space:nowrap}
+.btn:hover{border-color:var(--ink-3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+input[type=search],input[type=text],input[type=number],input[type=date],select,textarea{background:var(--surface);border:1px solid var(--line-strong);border-radius:6px;padding:6px 9px;width:100%}
+textarea{font-family:var(--mono);font-size:12.5px;line-height:1.55;resize:vertical}
+
+/* layout */
+.split{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:16px;align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.filters{display:flex;gap:8px;padding:10px;border-bottom:1px solid var(--line);background:var(--sunk)}
+.filters select{width:auto;flex:0 0 auto}
+.rows{max-height:70vh;overflow:auto}
+@media (max-width:860px){.rows{max-height:none}}
+.row{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;border-left:3px solid transparent}
+.row:hover{background:var(--sunk)}
+.row[aria-current="true"]{background:var(--accent-soft);border-left-color:var(--accent)}
+.row .id{grid-row:1/3;font-family:var(--mono);font-size:12px;color:var(--ink-2);padding-top:2px}
+.row .t{font-weight:500}
+.row .s{font-size:12px;color:var(--ink-3);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.row.retired .t{color:var(--ink-3);text-decoration:line-through}
+.empty{padding:24px;color:var(--ink-3);text-align:center}
+
+.pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.03em;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.k-non-negotiable{background:var(--c-nonneg-bg);color:var(--c-nonneg)}
+.k-time-escalating{background:var(--c-time-bg);color:var(--c-time)}
+.k-negotiable-budget{background:var(--c-budget-bg);color:var(--c-budget)}
+.k-negotiable-nonbudget{background:var(--c-nonbud-bg);color:var(--c-nonbud)}
+.k-control{background:var(--c-control-bg);color:var(--c-control)}
+.lv{font-family:var(--mono);font-size:11px;border:1px solid var(--line-strong);border-radius:4px;padding:0 5px;color:var(--ink-2)}
+.st-pending{background:var(--warn-bg);color:var(--warn)}
+.st-approved{background:var(--accent-soft);color:var(--good)}
+.st-rejected,.st-withdrawn{background:var(--sunk);color:var(--ink-3)}
+.st-retired{background:var(--sunk);color:var(--ink-3)}
+.st-active{background:var(--accent-soft);color:var(--good)}
+
+/* detail */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.dhead h2{font-family:var(--cond);font-size:21px;font-weight:600;margin:2px 0 4px;text-wrap:balance}
+.dhead .sub{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--ink-3);font-size:12.5px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:18px}
+.fact{background:var(--surface);padding:8px 10px;min-width:0}
+.fact dt{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.fact dd{margin:0;overflow-wrap:anywhere}
+.md{max-width:78ch}
+.md h1{display:none}
+.md h2{font-family:var(--cond);font-size:15px;font-weight:600;letter-spacing:.02em;margin:18px 0 6px;color:var(--ink)}
+.md p,.md li{color:var(--ink-2)}
+.md ul{padding-left:20px;margin:4px 0}
+.md li{margin:3px 0}
+.md code{font-family:var(--mono);font-size:12px;background:var(--sunk);padding:0 4px;border-radius:3px}
+.sec-title{font-family:var(--cond);font-size:15px;font-weight:600;margin:22px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.history{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.history li{display:grid;grid-template-columns:48px 1fr;gap:8px;font-size:13px;color:var(--ink-2)}
+.history .v{font-family:var(--mono);color:var(--ink)}
+.flag{font-size:11px;color:var(--warn);margin-left:6px}
+
+/* editor */
+.overlay{position:fixed;inset:0;background:rgba(10,14,18,.45);display:flex;justify-content:center;align-items:flex-start;padding:24px 16px;overflow:auto;z-index:20}
+.sheet{background:var(--surface);border-radius:12px;box-shadow:var(--shadow);width:100%;max-width:920px;padding:20px 22px}
+.sheet h3{font-family:var(--cond);font-size:20px;font-weight:600;margin:0 0 4px}
+.sheet .hint{color:var(--ink-3);font-size:12.5px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px 12px}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.field label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.field.wide{grid-column:1/-1}
+.sheet .actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.sheet .actions div{display:flex;gap:8px;flex-wrap:wrap}
+.err{color:var(--bad);font-size:12.5px;min-height:1em}
+
+/* diff */
+.diff{font-family:var(--mono);font-size:12px;background:var(--sunk);border-radius:8px;padding:8px 0;overflow-x:auto;max-height:420px}
+.diff div{padding:0 12px;white-space:pre}
+.diff .add{background:var(--accent-soft);color:var(--good)}
+.diff .del{background:var(--c-nonneg-bg);color:var(--c-nonneg)}
+.diff .same{color:var(--ink-3)}
+.chg{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px}
+.chg td,.chg th{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.chg th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+.chg del{color:var(--c-nonneg)} .chg ins{color:var(--good);text-decoration:none}
+
+/* events table */
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table.ev{width:100%;border-collapse:collapse;min-width:720px}
+table.ev th,table.ev td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.ev th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:500;background:var(--sunk)}
+table.ev td .d{color:var(--ink-3);font-size:12.5px;margin-top:2px}
+.nopol{color:var(--warn);font-size:12.5px}
+.linkbtn{border:0;background:none;color:var(--accent);cursor:pointer;padding:0;font:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* tree */
+.tree-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto}
+ul.t,ul.t ul{list-style:none;margin:0;padding-left:0}
+ul.t ul{padding-left:22px;border-left:1px solid var(--line-strong);margin-left:6px}
+ul.t li{position:relative;padding:5px 0 5px 12px;color:var(--ink-2)}
+ul.t ul>li::before{content:"";position:absolute;left:-22px;top:15px;width:28px;border-top:1px solid var(--line-strong)}
+ul.t b{color:var(--ink);font-family:var(--cond);font-size:15px}
+ul.t em{font-style:normal;font-weight:600;color:var(--ink)}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:14px}
+.legend div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.legend p{margin:6px 0 0;color:var(--ink-2);font-size:13px}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--ground);padding:8px 16px;border-radius:8px;font-size:13px;z-index:40;box-shadow:var(--shadow)}
+.banner{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:8px 12px;margin:12px 0;font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>Kuber Policy Registry</h1>
+      <p>Events the agent recognises, the policy that governs each one, and every change to them. Only active, admin-approved versions drive the agent.</p>
+    </div>
+    <div class="meta">
+      <div class="stat"><b id="covStat">—</b><span>Event coverage</span></div>
+      <div class="stat"><b id="polStat">—</b><span>Active policies</span></div>
+      <span class="role" id="roleChip"><img id="roleImg" alt=""><span id="roleText">Loading…</span></span>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <div class="bar">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-policies" aria-selected="true" data-view="policies">Policies</button>
+      <button class="tab" role="tab" id="tab-events" aria-selected="false" data-view="events">Events</button>
+      <button class="tab" role="tab" id="tab-proposals" aria-selected="false" data-view="proposals">Proposals<span class="count" id="pendCount" hidden></span></button>
+      <button class="tab" role="tab" id="tab-tree" aria-selected="false" data-view="tree">Decision tree</button>
+    </div>
+    <div class="tools">
+      <button class="btn" id="btnImport">Import .md</button>
+      <input type="file" id="fileImport" accept=".md,text/markdown" hidden>
+      <button class="btn" id="btnExportAll">Export all (.zip)</button>
+      <button class="btn" id="btnNewEvent">Add event</button>
+      <button class="btn primary" id="btnNewPolicy">New policy</button>
+    </div>
+  </div>
+
+  <!-- POLICIES -->
+  <section id="view-policies" class="split">
+    <div class="list">
+      <div class="filters">
+        <input type="search" id="polSearch" placeholder="Search ID, title, event">
+        <select id="polClass" aria-label="Filter by class">
+          <option value="">All classes</option>
+          <option value="non-negotiable">Non-negotiable</option>
+          <option value="time-escalating">Time-escalating</option>
+          <option value="negotiable-budget">Negotiable · budget</option>
+          <option value="negotiable-nonbudget">Negotiable · non-budget</option>
+          <option value="control">Control</option>
+        </select>
+      </div>
+      <div class="rows" id="polRows"><div class="empty">Loading policies…</div></div>
+    </div>
+    <article class="panel" id="polDetail"><div class="empty">Select a policy to see it.</div></article>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="view-events" hidden>
+    <div class="tablewrap">
+      <table class="ev">
+        <thead><tr><th>Code</th><th>Event</th><th>Category</th><th>Class</th><th>Governing policy</th><th>Status</th></tr></thead>
+        <tbody id="evRows"><tr><td colspan="6" class="empty">Loading events…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PROPOSALS -->
+  <section id="view-proposals" class="split" hidden>
+    <div class="list">
+      <div class="filters">
+        <select id="propFilter" aria-label="Filter proposals">
+          <option value="pending">Pending</option>
+          <option value="">All</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+          <option value="withdrawn">Withdrawn</option>
+        </select>
+      </div>
+      <div class="rows" id="propRows"><div class="empty">Loading proposals…</div></div>
+    </div>
+    <article class="panel" id="propDetail"><div class="empty">Select a proposal to review it.</div></article>
+  </section>
+
+  <!-- TREE -->
+  <section id="view-tree" class="tree" hidden>
+<div class="tree-box">
+<ul class="t">
+  <li><b>Obligation event</b>
+    <ul>
+      <li><span class="pill k-non-negotiable">Non-negotiable</span> statutory · contractual · critical
+        <ul><li>Validate the amount</li><li>Funds available on the due date? <em>Yes</em> → schedule payment</li><li><em>No</em> → priority waterfall (POL-001) → fallback funding → escalate</li></ul></li>
+      <li><span class="pill k-time-escalating">Time-escalating</span> MSME 45 days · ITC 180 days
+        <ul><li>Negotiable until the statutory age, then treated as non-negotiable; recomputed daily</li></ul></li>
+      <li><span class="pill k-negotiable-budget">Negotiable · budget</span> timing · amount
+        <ul><li>Within budget and cash available → auto or L3</li><li>Over budget → treated as non-budget</li><li>Cash short → waterfall</li></ul></li>
+      <li><span class="pill k-negotiable-nonbudget">Negotiable · non-budget</span> discretionary
+        <ul><li>Funding source: reallocate · contingency · supplementary budget (POL-301)</li><li>Approval: DoA matrix one band higher (POL-002)</li><li>Urgent → emergency path, act then ratify within 3 days (POL-302)</li></ul></li>
+      <li><span class="pill k-control">Control</span> bookkeeping · master data · close · governance</li>
+    </ul>
+  </li>
+</ul>
+</div>
+    <div class="legend">
+      <div><span class="pill k-non-negotiable">Non-negotiable</span><p>Must be paid. Only the amount is validated. Checks: funds on the due date, then the waterfall if short.</p></div>
+      <div><span class="pill k-time-escalating">Time-escalating</span><p>Negotiable today, non-negotiable after a statutory age. Recomputed daily.</p></div>
+      <div><span class="pill k-negotiable-budget">Negotiable · budget</span><p>Covered by a budget line. Budget remaining and cash are both checked.</p></div>
+      <div><span class="pill k-negotiable-nonbudget">Negotiable · non-budget</span><p>No budget line. Needs a funding source and approval one DoA band higher.</p></div>
+      <div><span class="pill k-control">Control</span><p>Not a payment decision: bookkeeping, master data, close and governance.</p></div>
+    </div>
+  </section>
+</div>
+
+<div id="overlay" class="overlay" hidden></div>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CLASSES = {"non-negotiable":"Non-negotiable","time-escalating":"Time-escalating","negotiable-budget":"Negotiable · budget","negotiable-nonbudget":"Negotiable · non-budget","control":"Control"};
+const LEVELS = ["L0","L1","L2","L3","L4"];
+const FM_ORDER = ["policy_id","title","event","class","subtype","autonomy","approver","escalate_to","priority_rank","amount_limit_inr","sla","control_refs","framework_refs","owner","status","version","effective_from","review_by"];
+const BAND = {"non-negotiable":100,"time-escalating":100,"negotiable-budget":200,"negotiable-nonbudget":300,"control":500};
+const TEMPLATE_BODY = "## Intent\n\nWhat this policy protects and why.\n\n## Trigger\n\nWhen the event fires, and any lead time.\n\n## Checks\n\n- \n\n## Decision\n\n- \n\n## On failure or shortfall\n\n- \n\n## Evidence to keep\n\n- \n\n## Exceptions\n\n- \n\n## Notes for the agent\n\n- \n";
+
+const S = { db:null, user:null, dl:null, me:{id:null}, isAdmin:false, canWrite:true,
+  events:[], policies:[], proposals:[], view:"policies", selPolicy:null, selProp:null, profiles:{} };
+
+// ---------- helpers
+const nowISO = () => new Date().toISOString();
+const today = () => new Date().toISOString().slice(0,10);
+const fmtDate = iso => iso ? iso.slice(0,10) : "—";
+const pill = k => `<span class="pill k-${esc(k)}">${esc(CLASSES[k]||k)}</span>`;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true,2600); }
+function renderMd(md){
+  try { return DOMPurify.sanitize(marked.parse(md||"")); } catch(e){ return "<pre>"+esc(md)+"</pre>"; }
+}
+async function names(ids){
+  ids = [...new Set(ids.filter(Boolean))];
+  if (!ids.length || !S.user) return {};
+  try { const ps = await S.user.profiles(ids); Object.assign(S.profiles, ps); return ps; } catch(e){ return {}; }
+}
+const who = id => id ? ((S.profiles[id] && S.profiles[id].name) || (id===S.me.id ? "you" : "Someone")) : "Kuber (seed)";
+
+function yamlVal(v){
+  if (v === null || v === undefined || v === "") return "null";
+  if (Array.isArray(v)) return "[" + v.map(yamlVal).join(", ") + "]";
+  if (typeof v === "number") return String(v);
+  const s = String(v);
+  return (/[:#\[\]{},&*?|<>=!%@`"]/.test(s) || s !== s.trim()) ? '"' + s.replace(/"/g,'\\"') + '"' : s;
+}
+function toMarkdown(p, versions){
+  const lines = ["---", ...FM_ORDER.map(k => `${k}: ${yamlVal(p[k])}`), "---", "", `# ${p.policy_id} — ${p.title}`, "", (p.body||"").trim(), "", "## Change log", ""];
+  const vs = (versions||[]).slice().sort((a,b)=>a.version-b.version);
+  if (vs.length) vs.forEach(v => lines.push(`- v${v.version} · ${fmtDate(v.updatedAt)} · ${v.changeNote||"—"}`));
+  else lines.push(`- v${p.version} · ${fmtDate(p.updatedAt)} · —`);
+  return lines.join("\n") + "\n";
+}
+function parseInline(s){
+  s = s.trim();
+  if (s === "null" || s === "~" || s === "") return null;
+  if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
+  if (s[0] === '"' && s.endsWith('"')) return s.slice(1,-1).replace(/\\"/g,'"');
+  if (s[0] === "'" && s.endsWith("'")) return s.slice(1,-1);
+  return s;
+}
+function parseArray(s){
+  const inner = s.trim().slice(1,-1); const out=[]; let cur="", q=false;
+  for (const ch of inner){ if (ch==='"'){ q=!q; cur+=ch; } else if (ch===',' && !q){ out.push(cur); cur=""; } else cur+=ch; }
+  if (cur.trim()) out.push(cur);
+  return out.map(x => parseInline(x)).filter(x => x !== null).map(String);
+}
+function fromMarkdown(text){
+  const m = text.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);
+  if (!m) throw new Error("The file has no front matter between --- lines.");
+  const fm = {};
+  m[1].split("\n").forEach(line => {
+    const i = line.indexOf(":"); if (i < 1 || /^\s*#/.test(line)) return;
+    const k = line.slice(0,i).trim(); const v = line.slice(i+1).trim();
+    fm[k] = v.startsWith("[") ? parseArray(v) : parseInline(v.replace(/\s+#.*$/,""));
+  });
+  let body = m[2].replace(/^\s*#\s[^\n]*\n/, "");
+  body = body.replace(/\n## Change log[\s\S]*$/, "").trim() + "\n";
+  if (!fm.policy_id) throw new Error("policy_id is missing from the front matter.");
+  return { ...fm, body };
+}
+function lineDiff(a, b){
+  const A=(a||"").split("\n"), B=(b||"").split("\n"), n=A.length, m=B.length;
+  const L = Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for (let i=n-1;i>=0;i--) for (let j=m-1;j>=0;j--) L[i][j] = A[i]===B[j] ? L[i+1][j+1]+1 : Math.max(L[i+1][j],L[i][j+1]);
+  const out=[]; let i=0,j=0;
+  while(i<n && j<m){ if(A[i]===B[j]){out.push(["same",A[i]]);i++;j++;} else if(L[i+1][j]>=L[i][j+1]) out.push(["del",A[i++]]); else out.push(["add",B[j++]]); }
+  while(i<n) out.push(["del",A[i++]]); while(j<m) out.push(["add",B[j++]]);
+  return out;
+}
+function nextPolicyId(klass){
+  const base = BAND[klass] || 500;
+  const used = new Set(S.policies.map(p=>p.policy_id));
+  for (let k=base+1;k<base+100;k++){ const id="POL-"+String(k).padStart(3,"0"); if(!used.has(id)) return id; }
+  return "POL-" + (base+99);
+}
+const activePolicyFor = code => S.policies.filter(p => p.event===code && p.status==="active");
+
+// ---------- stats
+function renderStats(){
+  const act = S.policies.filter(p=>p.status==="active");
+  const evs = S.events.filter(e=>e.status!=="retired" && e.code!=="EVT-ANY");
+  const covered = evs.filter(e=>act.some(p=>p.event===e.code)).length;
+  $("#covStat").textContent = evs.length ? `${covered}/${evs.length}` : "—";
+  $("#polStat").textContent = String(act.length);
+  const pend = S.proposals.filter(p=>p.status==="pending").length;
+  const pc = $("#pendCount"); pc.hidden = !pend; pc.textContent = pend;
+}
+
+// ---------- policies view
+function renderPolicyList(){
+  const q = $("#polSearch").value.trim().toLowerCase(), k = $("#polClass").value;
+  const rows = S.policies.slice().sort((a,b)=>a.policy_id.localeCompare(b.policy_id))
+    .filter(p => (!k || p.class===k) && (!q || [p.policy_id,p.title,p.event].join(" ").toLowerCase().includes(q)));
+  const el = $("#polRows");
+  if (!rows.length){ el.innerHTML = `<div class="empty">No policies match.</div>`; return; }
+  el.innerHTML = rows.map(p => `<div class="row ${p.status==="retired"?"retired":""}" tabindex="0" data-id="${esc(p.policy_id)}" aria-current="${S.selPolicy===p.policy_id}">
+    <span class="id">${esc(p.policy_id)}</span><span class="t">${esc(p.title)}</span>
+    <span class="s">${pill(p.class)}<span class="lv">${esc(p.autonomy)}</span>${p.status!=="active"?`<span class="pill st-${esc(p.status)}">${esc(p.status)}</span>`:""}<span class="mono">${esc(p.event)}</span></span></div>`).join("");
+}
+async function renderPolicyDetail(){
+  const el = $("#polDetail"); const p = S.policies.find(x=>x.policy_id===S.selPolicy);
+  if (!p){ el.innerHTML = `<div class="empty">Select a policy to see it.</div>`; return; }
+  const ev = S.events.find(e=>e.code===p.event);
+  const pend = S.proposals.filter(x=>x.policyId===p.policy_id && x.status==="pending");
+  const f = (l,v) => `<div class="fact"><dt>${l}</dt><dd>${v}</dd></div>`;
+  el.innerHTML = `
+    <div class="dhead"><div>
+      <div class="sub"><span class="mono">${esc(p.policy_id)}</span> · v${esc(p.version)} · <span class="pill st-${esc(p.status)}">${esc(p.status)}</span></div>
+      <h2>${esc(p.title)}</h2>
+      <div class="sub">Governs <span class="mono">${esc(p.event)}</span>${ev?` · ${esc(ev.name)}`:""}</div>
+    </div>
+    <div class="tools">
+      <button class="btn" data-act="download">Download .md</button>
+      ${S.canWrite?`<button class="btn" data-act="propose">Propose amendment</button>`:""}
+      ${S.isAdmin?`<button class="btn primary" data-act="edit">Edit and publish</button>
+        <button class="btn ${p.status==="active"?"danger":""}" data-act="toggle">${p.status==="active"?"Retire":"Reactivate"}</button>`:""}
+    </div></div>
+    ${pend.length?`<div class="banner">${pend.length} pending proposal${pend.length>1?"s":""} for this policy. <button class="linkbtn" data-act="gotoprop" data-pid="${esc(pend[0]._id)}">Review</button></div>`:""}
+    <dl class="facts">
+      ${f("Class", pill(p.class))}${f("Sub-type", esc(p.subtype||"—"))}
+      ${f("Autonomy", `<span class="lv">${esc(p.autonomy)}</span>`)}${f("Approver", esc(p.approver||"—"))}
+      ${f("Escalate to", esc(p.escalate_to||"—"))}${f("Waterfall rank", esc(p.priority_rank ?? "—"))}
+      ${f("Amount limit (INR)", p.amount_limit_inr!=null?Number(p.amount_limit_inr).toLocaleString("en-IN"):"—")}${f("SLA", esc(p.sla||"—"))}
+      ${f("Owner", esc(p.owner||"—"))}${f("Effective from", esc(p.effective_from||"—"))}
+      ${f("Review by", esc(p.review_by||"—") + (p.review_by && p.review_by < today() ? ' <span class="flag">overdue</span>':""))}
+      ${f("Control refs", esc((p.control_refs||[]).join(", ")||"—"))}
+      ${f("Framework refs", esc((p.framework_refs||[]).join("; ")||"—"))}
+    </dl>
+    <div class="md">${renderMd(p.body)}</div>
+    <h3 class="sec-title">Version history</h3>
+    <ul class="history" id="histList"><li><span></span><span>Loading…</span></li></ul>`;
+  const vs = await loadVersions(p.policy_id);
+  if (S.selPolicy !== p.policy_id) return;
+  await names(vs.flatMap(v=>[v.updatedBy,v.approvedBy,v.proposedBy]));
+  $("#histList").innerHTML = vs.sort((a,b)=>b.version-a.version).map(v => `<li><span class="v">v${esc(v.version)}</span>
+    <span>${esc(fmtDate(v.updatedAt))} · ${esc(v.changeNote||"—")} · approved by ${esc(who(v.approvedBy))}${v.selfApproved?'<span class="flag">self-approved</span>':""}</span></li>`).join("") || `<li><span></span><span>No versions recorded.</span></li>`;
+}
+async function loadVersions(id){
+  if (!S.db) return [];
+  try { const snap = await S.db.collection(`policies/${id}/versions`).get(); return snap.docs.map(d=>d.data()); }
+  catch(e){ return []; }
+}
+
+// ---------- events view
+function renderEvents(){
+  const el = $("#evRows");
+  const rows = S.events.slice().sort((a,b)=>a.code.localeCompare(b.code));
+  if (!rows.length){ el.innerHTML = `<tr><td colspan="6" class="empty">No events yet.</td></tr>`; return; }
+  el.innerHTML = rows.map(e => {
+    const ps = activePolicyFor(e.code);
+    const polCell = ps.length ? ps.map(p=>`<button class="linkbtn mono" data-act="openpol" data-id="${esc(p.policy_id)}">${esc(p.policy_id)}</button>`).join(", ")
+      : (e.code==="EVT-ANY" ? "—" : `<span class="nopol">Falls back to POL-000</span>${S.canWrite?` · <button class="linkbtn" data-act="draftfor" data-code="${esc(e.code)}">Draft policy</button>`:""}`);
+    return `<tr><td class="mono">${esc(e.code)}</td><td>${esc(e.name)}<div class="d">${esc(e.description||"")}</div></td>
+      <td>${esc(e.category||"—")}</td><td>${pill(e.class)}</td><td>${polCell}</td>
+      <td><span class="pill st-${e.status==="retired"?"retired":"active"}">${esc(e.status||"active")}</span>
+      ${S.isAdmin && e.code!=="EVT-ANY"?` <button class="linkbtn" data-act="evtoggle" data-code="${esc(e.code)}">${e.status==="retired"?"Reactivate":"Retire"}</button>`:""}</td></tr>`;
+  }).join("");
+}
+
+// ---------- proposals view
+function renderPropList(){
+  const f = $("#propFilter").value;
+  const rows = S.proposals.slice().sort((a,b)=>(b.proposedAt||"").localeCompare(a.proposedAt||"")).filter(p=>!f||p.status===f);
+  const el = $("#propRows");
+  if (!rows.length){ el.innerHTML = `<div class="empty">${f==="pending"?"Nothing waiting for review.":"No proposals."}</div>`; return; }
+  el.innerHTML = rows.map(p => `<div class="row" tabindex="0" data-pid="${esc(p._id)}" aria-current="${S.selProp===p._id}">
+    <span class="id">${esc(p.draft.policy_id)}</span><span class="t">${esc(p.kind==="new"?"New: ":p.kind==="retire"?"Retire: ":p.kind==="reactivate"?"Reactivate: ":"Amend: ")}${esc(p.draft.title)}</span>
+    <span class="s"><span class="pill st-${esc(p.status)}">${esc(p.status)}</span>${esc(who(p.proposedBy))} · ${esc(fmtDate(p.proposedAt))}</span></div>`).join("");
+  names(rows.map(r=>r.proposedBy)).then(()=>{ /* names refresh on next render */ });
+}
+function renderPropDetail(){
+  const el = $("#propDetail"); const pr = S.proposals.find(x=>x._id===S.selProp);
+  if (!pr){ el.innerHTML = `<div class="empty">Select a proposal to review it.</div>`; return; }
+  const cur = S.policies.find(p=>p.policy_id===pr.draft.policy_id);
+  const stale = pr.kind!=="new" && cur && cur.version !== pr.baseVersion;
+  const fields = FM_ORDER.filter(k=>!["version","status"].includes(k));
+  const chg = cur ? fields.filter(k => JSON.stringify(cur[k] ?? null) !== JSON.stringify(pr.draft[k] ?? null)) : [];
+  const show = v => Array.isArray(v) ? v.join(", ") : (v ?? "—");
+  const diff = lineDiff(cur ? cur.body : "", pr.draft.body);
+  const mine = pr.proposedBy && pr.proposedBy === S.me.id;
+  el.innerHTML = `
+    <div class="dhead"><div>
+      <div class="sub"><span class="pill st-${esc(pr.status)}">${esc(pr.status)}</span> · ${esc(pr.kind)} · proposed by ${esc(who(pr.proposedBy))} on ${esc(fmtDate(pr.proposedAt))}</div>
+      <h2>${esc(pr.draft.policy_id)} — ${esc(pr.draft.title)}</h2>
+      <div class="sub">Event <span class="mono">${esc(pr.draft.event)}</span>${pr.kind!=="new"&&cur?` · based on v${esc(pr.baseVersion)}, current v${esc(cur.version)}`:""}</div>
+    </div>
+    <div class="tools">
+      ${pr.status==="pending" && S.isAdmin ? `<button class="btn primary" data-act="approve">Approve and publish</button><button class="btn danger" data-act="reject">Reject</button>`:""}
+      ${pr.status==="pending" && mine && !S.isAdmin ? `<button class="btn" data-act="withdraw">Withdraw</button>`:""}
+    </div></div>
+    ${stale?`<div class="banner">The policy changed after this proposal was written. Approving will replace v${esc(cur.version)} with this draft; check the diff.</div>`:""}
+    <p><strong>Reason:</strong> ${esc(pr.reason||"—")}</p>
+    ${pr.reviewNote?`<p><strong>Review note:</strong> ${esc(pr.reviewNote)} (${esc(who(pr.reviewedBy))}, ${esc(fmtDate(pr.reviewedAt))})</p>`:""}
+    ${pr.kind==="new" ? `<h3 class="sec-title">Proposed policy</h3>` : `<h3 class="sec-title">Field changes</h3>
+      ${chg.length?`<table class="chg"><thead><tr><th>Field</th><th>Current</th><th>Proposed</th></tr></thead><tbody>
+        ${chg.map(k=>`<tr><td class="mono">${esc(k)}</td><td><del>${esc(show(cur[k]))}</del></td><td><ins>${esc(show(pr.draft[k]))}</ins></td></tr>`).join("")}</tbody></table>`:`<p class="mono" style="color:var(--ink-3)">No front-matter changes.</p>`}
+      <h3 class="sec-title">Body changes</h3>`}
+    <div class="diff">${diff.map(([t,l])=>`<div class="${t}">${t==="add"?"+ ":t==="del"?"- ":"  "}${esc(l)}</div>`).join("")}</div>
+    <div id="reviewBox"></div>`;
+}
+
+// ---------- editor
+function openEditor({mode, base, prefillEvent, imported}){
+  // mode: "propose" | "publish"; base: existing policy or null
+  const isNew = !base;
+  const d = imported ? {...(base||{}), ...imported} : (base ? {...base} : {
+    policy_id: nextPolicyId("control"), title:"", event: prefillEvent||"", class:"control", subtype:"", autonomy:"L1",
+    approver:"Controller", escalate_to:"CFO", priority_rank:null, amount_limit_inr:null, sla:"", control_refs:[], framework_refs:[],
+    owner:"Controller", status:"active", version:1, effective_from: today(), review_by:"", body: TEMPLATE_BODY });
+  if (prefillEvent && isNew){ const ev=S.events.find(e=>e.code===prefillEvent); if(ev){ d.class=ev.class; d.policy_id=nextPolicyId(ev.class); d.title=ev.name; } }
+  const evOpts = S.events.slice().sort((a,b)=>a.code.localeCompare(b.code)).map(e=>`<option value="${esc(e.code)}" ${e.code===d.event?"selected":""}>${esc(e.code)} · ${esc(e.name)}</option>`).join("");
+  const sel = (id, opts, v) => `<select id="${id}">${opts.map(o=>`<option value="${esc(o[0])}" ${o[0]===v?"selected":""}>${esc(o[1])}</option>`).join("")}</select>`;
+  const ov = $("#overlay");
+  ov.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="edTitle">
+    <h3 id="edTitle">${isNew?"New policy":(mode==="publish"?"Edit and publish ":"Propose amendment to ")+esc(d.policy_id)}</h3>
+    <p class="hint">${mode==="publish"?"Publishing creates a new version immediately. The previous version stays in the history.":"Your draft goes to the Proposals queue. An admin approves it before the agent uses it."}</p>
+    <div class="grid">
+      <div class="field"><label for="f_id">Policy ID</label><input type="text" id="f_id" value="${esc(d.policy_id)}" ${isNew?"":"readonly"}></div>
+      <div class="field" style="grid-column:span 2"><label for="f_title">Title</label><input type="text" id="f_title" value="${esc(d.title)}"></div>
+      <div class="field wide"><label for="f_event">Event</label><select id="f_event"><option value="">Choose an event…</option>${evOpts}</select></div>
+      <div class="field"><label for="f_class">Class</label>${sel("f_class", Object.entries(CLASSES), d.class)}</div>
+      <div class="field"><label for="f_subtype">Sub-type</label><input type="text" id="f_subtype" value="${esc(d.subtype||"")}" placeholder="statutory, contractual, timing…"></div>
+      <div class="field"><label for="f_aut">Autonomy</label>${sel("f_aut", LEVELS.map(l=>[l,{L0:"L0 · Inform",L1:"L1 · Recommend",L2:"L2 · Approve",L3:"L3 · Ratify",L4:"L4 · Autonomous"}[l]]), d.autonomy)}</div>
+      <div class="field"><label for="f_appr">Approver</label><input type="text" id="f_appr" value="${esc(d.approver||"")}"></div>
+      <div class="field"><label for="f_esc">Escalate to</label><input type="text" id="f_esc" value="${esc(d.escalate_to||"")}"></div>
+      <div class="field"><label for="f_rank">Waterfall rank</label><input type="number" id="f_rank" min="1" value="${d.priority_rank??""}" placeholder="blank = none"></div>
+      <div class="field"><label for="f_lim">Amount limit (INR)</label><input type="number" id="f_lim" min="0" value="${d.amount_limit_inr??""}" placeholder="blank = none"></div>
+      <div class="field"><label for="f_sla">SLA</label><input type="text" id="f_sla" value="${esc(d.sla||"")}"></div>
+      <div class="field"><label for="f_owner">Owner</label><input type="text" id="f_owner" value="${esc(d.owner||"")}"></div>
+      <div class="field"><label for="f_eff">Effective from</label><input type="date" id="f_eff" value="${esc(d.effective_from||"")}"></div>
+      <div class="field"><label for="f_rev">Review by</label><input type="date" id="f_rev" value="${esc(d.review_by||"")}"></div>
+      <div class="field wide"><label for="f_ctrl">Control refs (comma-separated)</label><input type="text" id="f_ctrl" value="${esc((d.control_refs||[]).join(", "))}"></div>
+      <div class="field wide"><label for="f_fw">Framework refs (semicolon-separated)</label><input type="text" id="f_fw" value="${esc((d.framework_refs||[]).join("; "))}"></div>
+      <div class="field wide"><label for="f_body">Policy body (Markdown)</label><textarea id="f_body" rows="18">${esc(d.body||TEMPLATE_BODY)}</textarea></div>
+      <div class="field wide"><label for="f_note">${mode==="publish"?"Change note":"Reason for the change"}</label><input type="text" id="f_note" placeholder="${isNew?"Why this event needs a policy":"What changes and why"}"></div>
+    </div>
+    <p class="err" id="edErr"></p>
+    <div class="actions">
+      <div>${S.isAdmin ? `<label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" id="f_asprop" ${mode==="propose"?"checked":""}> Submit as a proposal instead of publishing</label>`:""}</div>
+      <div><button class="btn ghost" data-act="cancel">Cancel</button><button class="btn primary" data-act="save">${mode==="publish"?"Publish":"Submit proposal"}</button></div>
+    </div></div>`;
+  ov.hidden = false;
+  $("#f_title").focus();
+  $("#f_class").addEventListener("change", e => { if (isNew) $("#f_id").value = nextPolicyId(e.target.value); });
+  const asprop = $("#f_asprop");
+  if (asprop) asprop.addEventListener("change", () => { ov.querySelector('[data-act="save"]').textContent = asprop.checked ? "Submit proposal" : "Publish"; });
+  ov.onclick = async e => {
+    const a = e.target.closest("[data-act]"); if (!a) { if (e.target===ov) closeOverlay(); return; }
+    if (a.dataset.act==="cancel") return closeOverlay();
+    if (a.dataset.act==="save"){
+      const num = v => v==="" ? null : Number(v);
+      const draft = {
+        policy_id: $("#f_id").value.trim().toUpperCase(), title: $("#f_title").value.trim(), event: $("#f_event").value,
+        class: $("#f_class").value, subtype: $("#f_subtype").value.trim(), autonomy: $("#f_aut").value,
+        approver: $("#f_appr").value.trim(), escalate_to: $("#f_esc").value.trim(),
+        priority_rank: num($("#f_rank").value), amount_limit_inr: num($("#f_lim").value), sla: $("#f_sla").value.trim(),
+        control_refs: $("#f_ctrl").value.split(",").map(s=>s.trim()).filter(Boolean),
+        framework_refs: $("#f_fw").value.split(";").map(s=>s.trim()).filter(Boolean),
+        owner: $("#f_owner").value.trim(), effective_from: $("#f_eff").value, review_by: $("#f_rev").value,
+        body: $("#f_body").value.replace(/\s+$/,"") + "\n" };
+      const note = $("#f_note").value.trim();
+      const err = validate(draft, isNew, note);
+      if (err){ $("#edErr").textContent = err; return; }
+      const publish = S.isAdmin && !(asprop && asprop.checked);
+      a.disabled = true;
+      try {
+        if (publish) await publishVersion(draft, note, {kind: isNew?"new":"amend", proposedBy: S.me.id});
+        else await submitProposal(draft, note, isNew?"new":"amend", base);
+        closeOverlay();
+        toast(publish ? `Published ${draft.policy_id}` : "Proposal submitted for admin review");
+        if (publish){ S.selPolicy = draft.policy_id; switchView("policies"); }
+        else switchView("proposals");
+      } catch(ex){ a.disabled=false; $("#edErr").textContent = writeError(ex); }
+    }
+  };
+}
+function validate(d, isNew, note){
+  if (!/^POL-[0-9]{3,4}$/.test(d.policy_id)) return "Policy ID must look like POL-123.";
+  if (isNew && S.policies.some(p=>p.policy_id===d.policy_id)) return `${d.policy_id} already exists. Pick another ID.`;
+  if (!d.title) return "Give the policy a title.";
+  if (!d.event) return "Choose the event this policy governs.";
+  if (!d.approver) return "Name an approver role.";
+  if (!note) return "Add a short reason or change note; it goes into the version history.";
+  if (d.review_by && d.effective_from && d.review_by < d.effective_from) return "Review date is before the effective date.";
+  return "";
+}
+function writeError(ex){
+  const c = ex && ex.code;
+  if (c==="invalid_argument") return "You don't have permission to make this change. Ask an admin.";
+  if (c==="quota_exceeded") return "The registry is full. An admin needs to remove old proposals.";
+  return "The change was not saved (" + (c||"error") + "). Try again.";
+}
+function closeOverlay(){ const ov=$("#overlay"); ov.hidden=true; ov.innerHTML=""; ov.onclick=null; }
+
+// ---------- writes
+async function publishVersion(draft, note, {kind, proposedBy, statusOverride}){
+  const cur = S.policies.find(p=>p.policy_id===draft.policy_id);
+  const version = cur ? (Number(cur.version)||0) + 1 : 1;
+  const doc = { ...draft, status: statusOverride || (cur && kind!=="new" ? (kind==="retire"?"retired":kind==="reactivate"?"active":cur.status) : "active"),
+    version, updatedBy: S.me.id, updatedAt: nowISO(), approvedBy: S.me.id };
+  delete doc._id;
+  await S.db.doc(`policies/${draft.policy_id}`).set(doc);
+  await S.db.doc(`policies/${draft.policy_id}/versions/v${version}`).set({ ...doc, changeNote: note, proposedBy: proposedBy||S.me.id,
+    selfApproved: !!(proposedBy && proposedBy===S.me.id) });
+  return version;
+}
+async function submitProposal(draft, reason, kind, base){
+  await S.db.collection("proposals").add({ kind, policyId: draft.policy_id, baseVersion: base ? base.version : 0,
+    draft, reason, proposedBy: S.me.id, proposedAt: nowISO(), status: "pending" });
+}
+
+// ---------- event editor
+function openEventEditor(){
+  const ov = $("#overlay");
+  ov.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="evTitle" style="max-width:640px">
+    <h3 id="evTitle">Add event</h3>
+    <p class="hint">An event is something Kuber can detect. Until a policy governs it, the global default applies: the agent drafts and a person decides.</p>
+    <div class="grid">
+      <div class="field"><label for="e_code">Code</label><input type="text" id="e_code" placeholder="EVT-INSURANCE-PREMIUM-DUE"></div>
+      <div class="field"><label for="e_name">Name</label><input type="text" id="e_name" placeholder="Insurance premium due"></div>
+      <div class="field"><label for="e_cat">Category</label><input type="text" id="e_cat" placeholder="contractual, statutory, treasury…"></div>
+      <div class="field"><label for="e_class">Class</label><select id="e_class">${Object.entries(CLASSES).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("")}</select></div>
+      <div class="field wide"><label for="e_desc">What triggers it</label><textarea id="e_desc" rows="3" style="font-family:var(--sans);font-size:14px"></textarea></div>
+      <div class="field wide"><label for="e_ch">Channels (comma-separated)</label><input type="text" id="e_ch" placeholder="aa, sms, email, whatsapp"></div>
+    </div>
+    <p class="err" id="evErr"></p>
+    <div class="actions"><div><label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" id="e_draft" checked> Draft a policy for it next</label></div>
+      <div><button class="btn ghost" data-act="cancel">Cancel</button><button class="btn primary" data-act="save">Add event</button></div></div></div>`;
+  ov.hidden = false; $("#e_code").focus();
+  ov.onclick = async e => {
+    const a = e.target.closest("[data-act]"); if (!a){ if(e.target===ov) closeOverlay(); return; }
+    if (a.dataset.act==="cancel") return closeOverlay();
+    const code = $("#e_code").value.trim().toUpperCase().replace(/\s+/g,"-");
+    const ev = { code, name: $("#e_name").value.trim(), category: $("#e_cat").value.trim(), class: $("#e_class").value,
+      description: $("#e_desc").value.trim(), channels: $("#e_ch").value.split(",").map(s=>s.trim()).filter(Boolean),
+      status: "active", createdBy: S.me.id, createdAt: nowISO() };
+    if (!/^EVT-[A-Z0-9-]{2,60}$/.test(code)) return $("#evErr").textContent = "Code must start with EVT- and use letters, digits and hyphens.";
+    if (S.events.some(x=>x.code===code)) return $("#evErr").textContent = `${code} already exists.`;
+    if (!ev.name) return $("#evErr").textContent = "Give the event a name.";
+    a.disabled = true;
+    try {
+      await S.db.doc(`events/${code}`).set(ev);
+      const draft = $("#e_draft").checked;
+      closeOverlay(); toast(`Added ${code}`);
+      S.events = S.events.filter(x=>x.code!==code).concat([ev]);
+      if (draft) openEditor({ mode: S.isAdmin ? "publish" : "propose", base:null, prefillEvent: code });
+    } catch(ex){ a.disabled=false; $("#evErr").textContent = writeError(ex); }
+  };
+}
+
+// ---------- review actions
+function reviewBox(kind){
+  const box = $("#reviewBox");
+  box.innerHTML = `<div class="field" style="margin-top:14px"><label for="r_note">${kind==="approve"?"Change note for the version history":"Reason for rejecting"}</label>
+    <input type="text" id="r_note" value="${kind==="approve" ? esc((S.proposals.find(x=>x._id===S.selProp)||{}).reason||"") : ""}"></div>
+    <p class="err" id="rErr"></p>
+    <div class="tools" style="margin-top:6px"><button class="btn ghost" data-act="rcancel">Cancel</button>
+    <button class="btn ${kind==="approve"?"primary":"danger"}" data-act="${kind==="approve"?"rconfirm-approve":"rconfirm-reject"}">${kind==="approve"?"Confirm and publish":"Confirm rejection"}</button></div>`;
+  $("#r_note").focus();
+}
+async function doApprove(){
+  const pr = S.proposals.find(x=>x._id===S.selProp); const note = $("#r_note").value.trim();
+  if (!note) return $("#rErr").textContent = "Add a change note.";
+  if (pr.kind==="new" && S.policies.some(p=>p.policy_id===pr.draft.policy_id)) return $("#rErr").textContent = `${pr.draft.policy_id} now exists. Reject this and ask for a new ID.`;
+  try {
+    const v = await publishVersion(pr.draft, note, {kind: pr.kind, proposedBy: pr.proposedBy});
+    await S.db.doc(`proposals/${pr._id}`).update({ status:"approved", reviewedBy:S.me.id, reviewedAt:nowISO(), reviewNote:`Published as v${v}. ${note}` });
+    toast(`Published ${pr.draft.policy_id} v${v}`);
+  } catch(ex){ $("#rErr").textContent = writeError(ex); }
+}
+async function doReject(){
+  const note = $("#r_note").value.trim(); if (!note) return $("#rErr").textContent = "Say why, so the proposer can revise.";
+  try { await S.db.doc(`proposals/${S.selProp}`).update({ status:"rejected", reviewedBy:S.me.id, reviewedAt:nowISO(), reviewNote:note }); toast("Proposal rejected"); }
+  catch(ex){ $("#rErr").textContent = writeError(ex); }
+}
+
+// ---------- downloads
+async function downloadPolicy(p){
+  if (!S.dl){ toast("Downloads are not available in this view"); return; }
+  const md = toMarkdown(p, await loadVersions(p.policy_id));
+  const slug = p.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  try { await S.dl.save({ filename: `${p.policy_id}-${slug}.md`, data: md }); } catch(e){ if (e.code!=="declined") toast("Download failed: "+(e.code||"error")); }
+}
+async function exportAll(){
+  if (!S.dl){ toast("Downloads are not available in this view"); return; }
+  if (typeof JSZip === "undefined"){ toast("Zip library did not load"); return; }
+  const zip = new JSZip(); const dir = zip.folder("kuber-policies");
+  for (const p of S.policies){
+    const slug = p.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+    dir.file(`${p.policy_id}-${slug}.md`, toMarkdown(p, await loadVersions(p.policy_id)));
+  }
+  const pol = {}; S.policies.filter(p=>p.status==="active").forEach(p => (pol[p.event] = pol[p.event] ? pol[p.event]+", "+p.policy_id : p.policy_id));
+  const ev = ["# Kuber event catalogue","","| Code | Event | Category | Class | Policy | Status |","| --- | --- | --- | --- | --- | --- |",
+    ...S.events.slice().sort((a,b)=>a.code.localeCompare(b.code)).map(e=>`| ${e.code} | ${e.name} | ${e.category||""} | ${e.class} | ${pol[e.code]||"POL-000 (default)"} | ${e.status||"active"} |`)].join("\n")+"\n";
+  dir.file("EVENTS.md", ev);
+  dir.file("README.md", "# Kuber policy library\n\nExported from the Kuber Policy Registry on " + today() + ".\n\nResolution: match active policies by event code; none found applies POL-000; several found apply together and the stricter value wins; 'Per DoA' resolves through POL-002; shortfalls follow POL-001. Only active, admin-approved versions drive the agent.\n");
+  const blob = await zip.generateAsync({type:"blob"});
+  try { await S.dl.save({ filename:`kuber-policies-${today()}.zip`, data: blob }); } catch(e){ if (e.code!=="declined") toast("Export failed: "+(e.code||"error")); }
+}
+
+// ---------- view switching & events
+function switchView(v){
+  S.view = v;
+  ["policies","events","proposals","tree"].forEach(k => { $("#view-"+k).hidden = k!==v; $("#tab-"+k).setAttribute("aria-selected", String(k===v)); });
+  renderAll();
+}
+function renderAll(){
+  renderStats();
+  if (S.view==="policies"){ renderPolicyList(); renderPolicyDetail(); }
+  if (S.view==="events") renderEvents();
+  if (S.view==="proposals"){ renderPropList(); renderPropDetail(); }
+}
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => switchView(t.dataset.view)));
+$("#polSearch").addEventListener("input", renderPolicyList);
+$("#polClass").addEventListener("change", renderPolicyList);
+$("#propFilter").addEventListener("change", renderPropList);
+function rowPick(container, attr, setter){
+  const h = e => { const r = e.target.closest(".row"); if (!r) return; if (e.type==="keydown" && e.key!=="Enter" && e.key!==" ") return; e.preventDefault?.(); setter(r.dataset[attr]); };
+  container.addEventListener("click", h); container.addEventListener("keydown", h);
+}
+rowPick($("#polRows"), "id", id => { S.selPolicy = id; renderPolicyList(); renderPolicyDetail(); });
+rowPick($("#propRows"), "pid", id => { S.selProp = id; renderPropList(); renderPropDetail(); });
+$("#polDetail").addEventListener("click", async e => {
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  const p = S.policies.find(x=>x.policy_id===S.selPolicy); if (!p) return;
+  if (a.dataset.act==="download") downloadPolicy(p);
+  if (a.dataset.act==="propose") openEditor({mode:"propose", base:p});
+  if (a.dataset.act==="edit") openEditor({mode:"publish", base:p});
+  if (a.dataset.act==="gotoprop"){ S.selProp = a.dataset.pid; $("#propFilter").value="pending"; switchView("proposals"); }
+  if (a.dataset.act==="toggle"){
+    const retire = p.status==="active";
+    a.disabled = true;
+    try { await publishVersion({...p}, retire?"Retired":"Reactivated", {kind: retire?"retire":"reactivate", proposedBy:S.me.id}); toast(retire?`Retired ${p.policy_id}`:`Reactivated ${p.policy_id}`); }
+    catch(ex){ a.disabled=false; toast(writeError(ex)); }
+  }
+});
+$("#evRows").addEventListener("click", async e => {
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  if (a.dataset.act==="openpol"){ S.selPolicy=a.dataset.id; switchView("policies"); }
+  if (a.dataset.act==="draftfor") openEditor({mode: S.isAdmin?"publish":"propose", base:null, prefillEvent:a.dataset.code});
+  if (a.dataset.act==="evtoggle"){
+    const ev = S.events.find(x=>x.code===a.dataset.code);
+    try { await S.db.doc(`events/${ev.code}`).update({ status: ev.status==="retired"?"active":"retired" }); } catch(ex){ toast(writeError(ex)); }
+  }
+});
+$("#propDetail").addEventListener("click", async e => {
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  const act = a.dataset.act;
+  if (act==="approve") reviewBox("approve");
+  if (act==="reject") reviewBox("reject");
+  if (act==="rcancel") $("#reviewBox").innerHTML = "";
+  if (act==="rconfirm-approve"){ a.disabled=true; await doApprove(); a.disabled=false; }
+  if (act==="rconfirm-reject"){ a.disabled=true; await doReject(); a.disabled=false; }
+  if (act==="withdraw"){ try { await S.db.doc(`proposals/${S.selProp}`).update({status:"withdrawn"}); toast("Proposal withdrawn"); } catch(ex){ toast(writeError(ex)); } }
+});
+$("#btnNewPolicy").addEventListener("click", () => openEditor({mode: S.isAdmin?"publish":"propose", base:null}));
+$("#btnNewEvent").addEventListener("click", openEventEditor);
+$("#btnExportAll").addEventListener("click", exportAll);
+$("#btnImport").addEventListener("click", () => $("#fileImport").click());
+$("#fileImport").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try {
+    const imp = fromMarkdown(await f.text());
+    const base = S.policies.find(p=>p.policy_id===imp.policy_id) || null;
+    delete imp.version; delete imp.status;
+    openEditor({ mode: S.isAdmin?"publish":"propose", base, imported: imp });
+    toast(base ? `Loaded amendment to ${imp.policy_id}` : `Loaded new policy ${imp.policy_id}`);
+  } catch(ex){ toast(ex.message); }
+});
+document.addEventListener("keydown", e => { if (e.key==="Escape" && !$("#overlay").hidden) closeOverlay(); });
+
+// ---------- boot
+async function boot(){
+  const use = n => (window.claude && typeof window.claude.use === "function") ? window.claude.use(n).catch(()=>null) : Promise.resolve(null);
+  const [db, user, dl] = await Promise.all([use("db"), use("user"), use("downloads")]);
+  S.db = db; S.user = user; S.dl = dl;
+  if (!dl){ $("#btnExportAll").hidden = true; }
+  if (user){
+    const me = await user.me(); S.me = me; S.isAdmin = !!me.canEdit || !!me.isOwner;
+    const cw = await user.can("data.write"); S.canWrite = cw !== false;
+    $("#roleImg").src = me.avatarUrl;
+    $("#roleText").innerHTML = `${esc(me.name || "You")} · <em>${S.isAdmin?"Admin":S.canWrite?"Contributor":"Viewer"}</em>`;
+  } else {
+    $("#roleImg").hidden = true; $("#roleText").textContent = "Viewer";
+  }
+  if (!S.canWrite){ ["#btnNewPolicy","#btnNewEvent","#btnImport"].forEach(s=>$(s).hidden=true); }
+  if (!db){
+    const b=$("#banner"); b.hidden=false; b.textContent="The registry's data can't be reached in this view. Open the artifact on claude.ai while signed in.";
+    $("#polRows").innerHTML = `<div class="empty">No data in this view.</div>`; $("#evRows").innerHTML = `<tr><td colspan="6" class="empty">No data in this view.</td></tr>`;
+    $("#propRows").innerHTML = `<div class="empty">No data in this view.</div>`;
+    return;
+  }
+  const onErr = e => { const b=$("#banner"); b.hidden=false; b.textContent = "Live updates stopped ("+e.code+"). Reload the page to reconnect."; };
+  db.collection("events").onSnapshot(s => { S.events = s.docs.map(d=>d.data()); renderAll(); }, onErr);
+  db.collection("policies").onSnapshot(s => {
+    S.policies = s.docs.map(d=>d.data());
+    if (!S.selPolicy && S.policies.length) S.selPolicy = S.policies.slice().sort((a,b)=>a.policy_id.localeCompare(b.policy_id))[0].policy_id;
+    renderAll();
+  }, onErr);
+  db.collection("proposals").onSnapshot(async s => {
+    S.proposals = s.docs.map(d=>({ ...d.data(), _id: d.id }));
+    await names(S.proposals.flatMap(p=>[p.proposedBy,p.reviewedBy]));
+    renderAll();
+  }, onErr);
+}
+boot();
+})();
+</script>

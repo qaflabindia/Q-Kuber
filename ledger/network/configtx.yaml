@@ -1,0 +1,82 @@
+# Channel "kuber" for the local ledger network: one Raft orderer, one peer organisation.
+# Paths are relative to this file's directory inside the setup container (/work).
+Organizations:
+  - &OrdererOrg
+    Name: OrdererMSP
+    ID: OrdererMSP
+    MSPDir: organizations/ordererOrganizations/kuber.ledger/msp
+    Policies:
+      Readers: { Type: Signature, Rule: "OR('OrdererMSP.member')" }
+      Writers: { Type: Signature, Rule: "OR('OrdererMSP.member')" }
+      Admins: { Type: Signature, Rule: "OR('OrdererMSP.admin')" }
+    OrdererEndpoints:
+      - orderer.kuber.ledger:7050
+  - &KuberOrg
+    Name: KuberMSP
+    ID: KuberMSP
+    MSPDir: organizations/peerOrganizations/org1.kuber.ledger/msp
+    Policies:
+      Readers: { Type: Signature, Rule: "OR('KuberMSP.admin', 'KuberMSP.peer', 'KuberMSP.client')" }
+      Writers: { Type: Signature, Rule: "OR('KuberMSP.admin', 'KuberMSP.client')" }
+      Admins: { Type: Signature, Rule: "OR('KuberMSP.admin')" }
+      Endorsement: { Type: Signature, Rule: "OR('KuberMSP.peer')" }
+
+Capabilities:
+  Channel: &ChannelCapabilities { V2_0: true }
+  Orderer: &OrdererCapabilities { V2_0: true }
+  Application: &ApplicationCapabilities { V2_5: true }
+
+Application: &ApplicationDefaults
+  Organizations:
+  Policies:
+    Readers: { Type: ImplicitMeta, Rule: "ANY Readers" }
+    Writers: { Type: ImplicitMeta, Rule: "ANY Writers" }
+    Admins: { Type: ImplicitMeta, Rule: "MAJORITY Admins" }
+    LifecycleEndorsement: { Type: ImplicitMeta, Rule: "MAJORITY Endorsement" }
+    Endorsement: { Type: ImplicitMeta, Rule: "MAJORITY Endorsement" }
+  Capabilities:
+    <<: *ApplicationCapabilities
+
+Orderer: &OrdererDefaults
+  Addresses:
+    - orderer.kuber.ledger:7050
+  BatchTimeout: 1s
+  BatchSize:
+    MaxMessageCount: 50
+    AbsoluteMaxBytes: 10 MB
+    PreferredMaxBytes: 512 KB
+  Organizations:
+  Policies:
+    Readers: { Type: ImplicitMeta, Rule: "ANY Readers" }
+    Writers: { Type: ImplicitMeta, Rule: "ANY Writers" }
+    Admins: { Type: ImplicitMeta, Rule: "MAJORITY Admins" }
+    BlockValidation: { Type: ImplicitMeta, Rule: "ANY Writers" }
+
+Channel: &ChannelDefaults
+  Policies:
+    Readers: { Type: ImplicitMeta, Rule: "ANY Readers" }
+    Writers: { Type: ImplicitMeta, Rule: "ANY Writers" }
+    Admins: { Type: ImplicitMeta, Rule: "MAJORITY Admins" }
+  Capabilities:
+    <<: *ChannelCapabilities
+
+Profiles:
+  KuberChannel:
+    <<: *ChannelDefaults
+    Orderer:
+      <<: *OrdererDefaults
+      OrdererType: etcdraft
+      EtcdRaft:
+        Consenters:
+          - Host: orderer.kuber.ledger
+            Port: 7050
+            ClientTLSCert: organizations/ordererOrganizations/kuber.ledger/orderers/orderer.kuber.ledger/tls/server.crt
+            ServerTLSCert: organizations/ordererOrganizations/kuber.ledger/orderers/orderer.kuber.ledger/tls/server.crt
+      Organizations:
+        - *OrdererOrg
+      Capabilities: *OrdererCapabilities
+    Application:
+      <<: *ApplicationDefaults
+      Organizations:
+        - *KuberOrg
+      Capabilities: *ApplicationCapabilities

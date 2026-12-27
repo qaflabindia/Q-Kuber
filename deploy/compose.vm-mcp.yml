@@ -1,0 +1,4 @@
+# Loaded by the VM installer after scoped agent MCP grants have been provisioned.
+services:
+  core:
+    ports: !override ["127.0.0.1:${KUBER_VM_MCP_PORT:-8444}:8080"]

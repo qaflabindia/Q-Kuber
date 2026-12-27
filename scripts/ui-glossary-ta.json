@@ -1,0 +1,13 @@
+{
+  "_note": "Draft for native review. Fixed renderings for product and security terms the model got wrong or varied on.",
+  "passkey": "பாஸ்கீ  (a passkey is NOT a password; never use கடவுச்சொல் for it)",
+  "password": "கடவுச்சொல்",
+  "ledger": "பேரேடு",
+  "audit": "தணிக்கை",
+  "workspace": "பணிவெளி",
+  "chat (conversation with the assistant)": "உரையாடல்",
+  "window (of the application)": "சாளரம்",
+  "bank (as in bank statement, bank account)": "வங்கி",
+  "release (a payment, a gate, a hold)": "விடுவி",
+  "approve / approval": "ஒப்புதல் (noun), ஒப்புதல் அளி (verb)"
+}

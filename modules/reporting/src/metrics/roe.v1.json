@@ -1,0 +1,86 @@
+{
+  "id": "roe",
+  "name": "Return on equity",
+  "version": 1,
+  "description": "Profit after tax divided by the average of equity at the start and at the end of the period.",
+  "unit": "percent",
+  "places": 2,
+  "inputs": {
+    "income": {
+      "measure": "flow",
+      "label": "Revenue and other income",
+      "lines": [
+        "PL.REVENUE",
+        "PL.OTHER_INCOME"
+      ]
+    },
+    "expenses": {
+      "measure": "flow",
+      "label": "All expenses and tax",
+      "lines": [
+        "PL.COGS",
+        "PL.EMPLOYEE",
+        "PL.FINANCE",
+        "PL.DEPRECIATION",
+        "PL.OTHER_EXPENSES",
+        "PL.TAX"
+      ]
+    },
+    "equity_open": {
+      "measure": "opening",
+      "label": "Equity at the start",
+      "lines": [
+        "EQ.SHARE_CAPITAL",
+        "EQ.RESERVES"
+      ]
+    },
+    "equity_close": {
+      "measure": "closing",
+      "label": "Equity at the end",
+      "lines": [
+        "EQ.SHARE_CAPITAL",
+        "EQ.RESERVES"
+      ]
+    }
+  },
+  "formula": "(income - expenses) / ((equity_open + equity_close) / 2)",
+  "unavailableWhen": [
+    {
+      "input": "equity_close",
+      "op": "<=",
+      "value": "0",
+      "reason": "equity at the end is nil or negative: return on equity is not meaningful"
+    }
+  ],
+  "grain": [
+    "book",
+    "period"
+  ],
+  "sign": "Percent of average equity; negative = a loss.",
+  "filters": {
+    "voucherTypes": "closing vouchers excluded from flows",
+    "provisional": "provisional (unconfirmed) journals included",
+    "entity": "one book"
+  },
+  "period": {
+    "type": "mixed",
+    "semantics": "profit over from..to; equity at the day before from and at to"
+  },
+  "source": [
+    "reporting.daily",
+    "reporting.lines",
+    "statement mapping (book framework)"
+  ],
+  "owner": "Financial Controller",
+  "freshness": {
+    "maxLagJournals": 0,
+    "note": "computed only from a projection that has caught up with the ledger"
+  },
+  "basis": "Equity includes profit not yet closed into reserves, so the average is not understated before year-end close.",
+  "test": {
+    "fixture": "company-small",
+    "from": "2026-04-01",
+    "to": "2027-03-31",
+    "expected": "69.19"
+  }
+}

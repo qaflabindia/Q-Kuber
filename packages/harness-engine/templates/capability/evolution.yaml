@@ -1,0 +1,56 @@
+schema_version: "1"
+status: template
+enabled: false
+method: oo_harness
+candidate_search: null # Optional Harness2 adapter; no upstream benchmark launcher.
+scope:
+  tenant: null
+  capability: template.sum_minor_units
+  basis: null
+  parent_digest: null
+  incumbent_digest: null
+authorization:
+  envelope_id: null
+  authorized_by: null
+  expires_at: null
+  automatic_activation: false
+changes:
+  editable_seams: []
+  editable_paths: []
+  permitted_tools: []
+  protected: [kernel, authority, domain_content, schemas, evaluator, acceptance_fixtures]
+execution:
+  location: isolated_worker
+  production_writes: false
+  network_destinations: []
+  max_candidates: 0
+  max_model_calls: 0
+  max_tokens: 0
+  max_wall_seconds: 0
+  max_cost_minor: "0"
+  cost_currency: null
+validation:
+  discovery_snapshot: null
+  holdout_snapshot: null
+  independent_oracle: null
+  inherited_regressions: []
+  improvement_metric: null
+  minimum_improvement: null
+  maximum_regression: null
+activation:
+  canary_scope: null
+  canary_observation_window: null
+  rollback_triggers: []
+  prior_eligible_digest: null
+  pin_inflight_tasks: true
+delivery:
+  provider: null # Existing GitHub/Docker or Harness adapter; resolved per installation.
+  release_type: null # capability | harness | operator | service | kernel | schema
+  trusted_pipeline_digest: null
+  expected_source_commit: null
+  expected_target_commit: null
+  artifact_digest: null
+  installation_scope: []
+  migration_compatibility: null
+  cancellation_deadline_seconds: null
+  telemetry_contract: null

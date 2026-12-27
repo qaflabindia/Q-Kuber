@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "narration",
+    "direction",
+    "chart"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "narration": {
+      "type": "string"
+    },
+    "direction": {
+      "enum": [
+        "in",
+        "out"
+      ]
+    },
+    "chart": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "accountId",
+          "name",
+          "nature"
+        ],
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "nature": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

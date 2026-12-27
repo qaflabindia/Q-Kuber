@@ -1,0 +1,380 @@
+{
+  "id": "uk-gaap-frs102-illustrative",
+  "version": 1,
+  "status": "illustrative",
+  "title": "UK GAAP (FRS 102, Companies Act 2006 format 2) layout: illustrative, needs review by a qualified accountant",
+  "reviewNote": "Illustrative, needs review by a qualified accountant. Balance sheet in the Companies Act 2006 Schedule 1 format 2 headings (assets; capital, reserves and liabilities) as FRS 102 Section 4 permits, profit and loss account in format 1 headings, and a statement of cash flows under FRS 102 Section 7 (interest and dividends received investing, interest paid and dividends paid financing, as paragraphs 7.14-7.16 allow; taxation operating). Entities exempt from preparing a cash flow statement (FRS 102 paragraph 1.12 or small entities under Section 1A) may omit it. Not an approved mapping.",
+  "frameworks": [
+    "UK GAAP",
+    "FRS 102",
+    "UK GAAP (FRS 102)"
+  ],
+  "standards": {
+    "territory": "United Kingdom and Ireland",
+    "presentation": "FRS 102 Section 4 and 5; Companies Act 2006 Schedule 1 formats",
+    "cashFlow": "FRS 102 Section 7 Statement of Cash Flows"
+  },
+  "lines": [
+    {
+      "key": "EQ.SHARE_CAPITAL",
+      "statement": "BS",
+      "group": "Capital, reserves and liabilities",
+      "section": "Capital and reserves",
+      "label": "Called up share capital",
+      "side": "credit",
+      "cashFlow": "financing",
+      "equity": true,
+      "current": false
+    },
+    {
+      "key": "EQ.RESERVES",
+      "statement": "BS",
+      "group": "Capital, reserves and liabilities",
+      "section": "Capital and reserves",
+      "label": "Profit and loss account and other reserves",
+      "side": "credit",
+      "cashFlow": "financing",
+      "equity": true,
+      "profit": true,
+      "current": false
+    },
+    {
+      "key": "PRV.DTL",
+      "statement": "BS",
+      "group": "Capital, reserves and liabilities",
+      "section": "Provisions for liabilities",
+      "label": "Deferred taxation",
+      "side": "credit",
+      "cashFlow": "noncash",
+      "current": false
+    },
+    {
+      "key": "PRV.OTHER",
+      "statement": "BS",
+      "group": "Capital, reserves and liabilities",
+      "section": "Provisions for liabilities",
+      "label": "Other provisions",
+      "side": "credit",
+      "cashFlow": "operating",
+      "current": false
+    },
+    {
+      "key": "CRL.LT_BORROWINGS",
+      "statement": "BS",
+      "group": "Capital, reserves and liabilities",
+      "section": "Creditors: amounts falling due after more than one year",
+      "label": "Bank loans and other borrowings",
+      "side": "credit",
+      "cashFlow": "financing",
+      "current": false
+    },
+    {
+      "key": "CRL.LT_OTHER",
+      "statement": "BS",
+      "group": "Capital, reserves and liabilities",
+      "section": "Creditors: amounts falling due after more than one year",
+      "label": "Other creditors",
+      "side": "credit",
+      "cashFlow": "operating",
+      "current": false
+    },
+    {
+      "key": "CRS.BORROWINGS",
+      "statement": "BS",
+      "group": "Capital, reserves and liabilities",
+      "section": "Creditors: amounts falling due within one year",
+      "label": "Bank loans and overdrafts",
+      "side": "credit",
+      "cashFlow": "financing",
+      "current": true
+    },
+    {
+      "key": "CRS.TRADE",
+      "statement": "BS",
+      "group": "Capital, reserves and liabilities",
+      "section": "Creditors: amounts falling due within one year",
+      "label": "Trade creditors",
+      "side": "credit",
+      "cashFlow": "operating",
+      "current": true
+    },
+    {
+      "key": "CRS.TAX",
+      "statement": "BS",
+      "group": "Capital, reserves and liabilities",
+      "section": "Creditors: amounts falling due within one year",
+      "label": "Corporation tax",
+      "side": "credit",
+      "cashFlow": "operating",
+      "current": true
+    },
+    {
+      "key": "CRS.OTHER",
+      "statement": "BS",
+      "group": "Capital, reserves and liabilities",
+      "section": "Creditors: amounts falling due within one year",
+      "label": "Other creditors including taxation and social security, accruals",
+      "side": "credit",
+      "cashFlow": "operating",
+      "current": true
+    },
+    {
+      "key": "FA.INTANGIBLE",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Fixed assets",
+      "label": "Intangible assets",
+      "side": "debit",
+      "cashFlow": "investing",
+      "current": false
+    },
+    {
+      "key": "FA.TANGIBLE",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Fixed assets",
+      "label": "Tangible assets (cost)",
+      "side": "debit",
+      "cashFlow": "investing",
+      "current": false
+    },
+    {
+      "key": "FA.ACC_DEP",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Fixed assets",
+      "label": "Less: accumulated depreciation",
+      "side": "debit",
+      "cashFlow": "noncash",
+      "current": false
+    },
+    {
+      "key": "FA.AUC",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Fixed assets",
+      "label": "Assets in the course of construction",
+      "side": "debit",
+      "cashFlow": "investing",
+      "current": false
+    },
+    {
+      "key": "FA.INVESTMENTS",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Fixed assets",
+      "label": "Investments",
+      "side": "debit",
+      "cashFlow": "investing",
+      "current": false
+    },
+    {
+      "key": "FA.LOANS",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Fixed assets",
+      "label": "Debtors: amounts falling due after more than one year",
+      "side": "debit",
+      "cashFlow": "investing",
+      "current": false
+    },
+    {
+      "key": "FA.DTA",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Fixed assets",
+      "label": "Deferred tax asset",
+      "side": "debit",
+      "cashFlow": "noncash",
+      "current": false
+    },
+    {
+      "key": "CUR.STOCKS",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Current assets",
+      "label": "Stocks",
+      "side": "debit",
+      "cashFlow": "operating",
+      "current": true,
+      "inventory": true
+    },
+    {
+      "key": "CUR.TRADE_DEBTORS",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Current assets",
+      "label": "Trade debtors",
+      "side": "debit",
+      "cashFlow": "operating",
+      "current": true
+    },
+    {
+      "key": "CUR.OTHER_DEBTORS",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Current assets",
+      "label": "Other debtors, prepayments and accrued income",
+      "side": "debit",
+      "cashFlow": "operating",
+      "current": true
+    },
+    {
+      "key": "CUR.TAX",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Current assets",
+      "label": "Corporation tax recoverable",
+      "side": "debit",
+      "cashFlow": "operating",
+      "current": true
+    },
+    {
+      "key": "CUR.INVESTMENTS",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Current assets",
+      "label": "Current asset investments",
+      "side": "debit",
+      "cashFlow": "investing",
+      "current": true
+    },
+    {
+      "key": "CUR.CASH",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Current assets",
+      "label": "Cash at bank and in hand",
+      "side": "debit",
+      "cashFlow": "cash",
+      "current": true
+    },
+    {
+      "key": "CUR.DEPOSITS",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Current assets",
+      "label": "Short-term deposits (not cash equivalents)",
+      "side": "debit",
+      "cashFlow": "investing",
+      "current": true
+    },
+    {
+      "key": "CUR.SUSPENSE",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Current assets",
+      "label": "Suspense (unresolved items)",
+      "side": "debit",
+      "cashFlow": "operating",
+      "current": true,
+      "blockIfNonZero": "the suspense account holds unresolved items (FIN-GL-05); resolve them before certification"
+    },
+    {
+      "key": "PL.REVENUE",
+      "statement": "PL",
+      "section": "Income",
+      "label": "Turnover",
+      "side": "credit"
+    },
+    {
+      "key": "PL.OTHER_INCOME",
+      "statement": "PL",
+      "section": "Income",
+      "label": "Other operating income and interest receivable",
+      "side": "credit"
+    },
+    {
+      "key": "PL.COGS",
+      "statement": "PL",
+      "section": "Expenses",
+      "label": "Cost of sales",
+      "side": "debit"
+    },
+    {
+      "key": "PL.EMPLOYEE",
+      "statement": "PL",
+      "section": "Expenses",
+      "label": "Staff costs",
+      "side": "debit"
+    },
+    {
+      "key": "PL.FINANCE",
+      "statement": "PL",
+      "section": "Expenses",
+      "label": "Interest payable and similar expenses",
+      "side": "debit",
+      "cashFlow": "financing"
+    },
+    {
+      "key": "PL.DEPRECIATION",
+      "statement": "PL",
+      "section": "Expenses",
+      "label": "Depreciation and amortisation",
+      "side": "debit"
+    },
+    {
+      "key": "PL.OTHER_EXPENSES",
+      "statement": "PL",
+      "section": "Expenses",
+      "label": "Other operating charges",
+      "side": "debit"
+    },
+    {
+      "key": "PL.TAX",
+      "statement": "PL",
+      "section": "Tax expense",
+      "label": "Tax on profit",
+      "side": "debit"
+    }
+  ],
+  "tags": {
+    "BS.share_capital": "EQ.SHARE_CAPITAL",
+    "BS.reserves": "EQ.RESERVES",
+    "BS.capital": "EQ.RESERVES",
+    "BS.long_term_borrowings": "CRL.LT_BORROWINGS",
+    "BS.other_long_term_liabilities": "CRL.LT_OTHER",
+    "BS.deferred_tax_liabilities": "PRV.DTL",
+    "BS.borrowings": "CRS.BORROWINGS",
+    "BS.short_term_borrowings": "CRS.BORROWINGS",
+    "BS.trade_payables": "CRS.TRADE",
+    "BS.statutory_dues": "CRS.OTHER",
+    "BS.other_current_liabilities": "CRS.OTHER",
+    "BS.provisions": "PRV.OTHER",
+    "BS.current_tax_liabilities": "CRS.TAX",
+    "BS.ppe": "FA.TANGIBLE",
+    "BS.accumulated_depreciation": "FA.ACC_DEP",
+    "BS.capital_wip": "FA.AUC",
+    "BS.intangible_assets": "FA.INTANGIBLE",
+    "BS.investments": "FA.INVESTMENTS",
+    "BS.long_term_loans_advances": "FA.LOANS",
+    "BS.deferred_tax_assets": "FA.DTA",
+    "BS.current_investments": "CUR.INVESTMENTS",
+    "BS.inventories": "CUR.STOCKS",
+    "BS.trade_receivables": "CUR.TRADE_DEBTORS",
+    "BS.cash": "CUR.CASH",
+    "BS.other_bank_balances": "CUR.DEPOSITS",
+    "BS.loans_advances": "CUR.OTHER_DEBTORS",
+    "BS.current_tax_assets": "CUR.TAX",
+    "BS.statutory_receivables": "CUR.OTHER_DEBTORS",
+    "BS.other_current_assets": "CUR.OTHER_DEBTORS",
+    "BS.suspense": "CUR.SUSPENSE",
+    "PL.revenue": "PL.REVENUE",
+    "ITR.business": "PL.REVENUE",
+    "PL.other_income": "PL.OTHER_INCOME",
+    "ITR.other_sources": "PL.OTHER_INCOME",
+    "PL.interest_income": "PL.OTHER_INCOME",
+    "PL.dividend_income": "PL.OTHER_INCOME",
+    "PL.cogs": "PL.COGS",
+    "PL.purchases": "PL.COGS",
+    "PL.employee_benefits": "PL.EMPLOYEE",
+    "PL.finance_costs": "PL.FINANCE",
+    "PL.depreciation": "PL.DEPRECIATION",
+    "PL.other_expenses": "PL.OTHER_EXPENSES",
+    "PL.tax": "PL.TAX"
+  },
+  "cashFlowTags": {
+    "PL.interest_income": "investing",
+    "PL.dividend_income": "investing"
+  }
+}

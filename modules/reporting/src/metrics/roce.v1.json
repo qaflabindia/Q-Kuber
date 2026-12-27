@@ -1,0 +1,77 @@
+{
+  "id": "roce",
+  "name": "Return on capital employed",
+  "version": 1,
+  "description": "Earnings before interest and tax divided by capital employed at the period end (equity plus non-current liabilities).",
+  "unit": "percent",
+  "places": 2,
+  "inputs": {
+    "income": {
+      "measure": "flow",
+      "label": "Revenue and other income",
+      "lines": [
+        "PL.REVENUE",
+        "PL.OTHER_INCOME"
+      ]
+    },
+    "opex": {
+      "measure": "flow",
+      "label": "Operating expenses",
+      "lines": [
+        "PL.COGS",
+        "PL.EMPLOYEE",
+        "PL.DEPRECIATION",
+        "PL.OTHER_EXPENSES"
+      ]
+    },
+    "capital_employed": {
+      "measure": "closing",
+      "label": "Capital employed",
+      "lines": [
+        "EQ.SHARE_CAPITAL",
+        "EQ.RESERVES",
+        "NCL.*"
+      ]
+    }
+  },
+  "formula": "(income - opex) / capital_employed",
+  "unavailableWhen": [
+    {
+      "input": "capital_employed",
+      "op": "<=",
+      "value": "0",
+      "reason": "capital employed is nil or negative: return on capital employed is not meaningful"
+    }
+  ],
+  "grain": [
+    "book",
+    "period"
+  ],
+  "sign": "Percent of capital employed; negative = a loss.",
+  "filters": {
+    "voucherTypes": "closing vouchers excluded from flows",
+    "provisional": "provisional (unconfirmed) journals included",
+    "entity": "one book"
+  },
+  "period": {
+    "type": "mixed",
+    "semantics": "earnings over from..to; capital employed at to"
+  },
+  "source": [
+    "reporting.daily",
+    "reporting.lines",
+    "statement mapping (book framework)"
+  ],
+  "owner": "Financial Controller",
+  "freshness": {
+    "maxLagJournals": 0,
+    "note": "computed only from a projection that has caught up with the ledger"
+  },
+  "basis": "Capital employed is taken at the period end, not averaged; it equals total assets less current liabilities.",
+  "test": {
+    "fixture": "company-small",
+    "from": "2026-04-01",
+    "to": "2027-03-31",
+    "expected": "44.44"
+  }
+}

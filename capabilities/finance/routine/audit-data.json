@@ -1,0 +1,565 @@
+[
+  {
+    "id": "AUD-01",
+    "group": "Audit and Internal Controls",
+    "what": "Audit evidence collection",
+    "who": "Internal auditor",
+    "why": "Verify complete journal support",
+    "where": "Journal evidence index",
+    "when": "Before fieldwork",
+    "how": "Filter by journal ID and compare required and valid documents.",
+    "input": [
+      "Journal amount and ID",
+      "Evidence checklist and document index"
+    ],
+    "process": [
+      "Filter by journal ID",
+      "Compare required and valid documents"
+    ],
+    "output": "J41 has invoice I8 and approval A6. Receipt is missing. Hold the pack.",
+    "example": "Two of three required documents belong to J41.",
+    "question": "Build an audit evidence index by journal. Require an active invoice, approval and receipt. Journal, amount | Journal, type, ID, status. Data: J41,18000 | J41,invoice,I8,active | J41,approval,A6,active | J42,receipt,R2,active",
+    "boundary": "Build an audit evidence index by journal. Require an active invoice, approval and receipt. Journal, amount | Journal, type, ID, status. Data: J41,18000 | J41,invoice,I8,active | J41,approval,A6,active | J41,receipt,R3,revoked",
+    "recovery": "Exclude revoked R3 and request a valid receipt before closure.",
+    "proof": "Journal snapshot, document links, versions and exception report.",
+    "primitive": "Extraction",
+    "checks": [
+      "I8",
+      "A6",
+      "receipt"
+    ],
+    "boundaryChecks": [
+      "receipt",
+      "hold",
+      "R3"
+    ]
+  },
+  {
+    "id": "AUD-02",
+    "group": "Audit and Internal Controls",
+    "what": "Transaction sampling",
+    "who": "Audit lead",
+    "why": "Select reproducible risk samples",
+    "where": "Posted journal register",
+    "when": "At sample selection",
+    "how": "Filter by status and rank by magnitude and break ties by ID.",
+    "input": [
+      "Signed journal amounts and statuses",
+      "Selection rule"
+    ],
+    "process": [
+      "Filter by status",
+      "Rank by magnitude and break ties by ID"
+    ],
+    "output": "Select J04 then J02. Absolute sample total 17000.",
+    "example": "9000 + 8000 = 17000. J02 wins the tie over J03.",
+    "question": "Sample posted entries by descending absolute amount then ascending ID. Give IDs and total magnitude. Sample size | ID, amount, state. Data: 2 | J03,8000,posted | J04,-9000,posted | J02,8000,posted | J01,20000,draft",
+    "boundary": "Sample posted entries by descending absolute amount then ascending ID. Give IDs and total magnitude. Sample size | ID, amount, state. Data: 2 | J04,-9000,posted | J02,8000,draft",
+    "recovery": "Select only J04. Request one more eligible item.",
+    "proof": "Frozen population, sampling rule, exclusions and ordered sample.",
+    "primitive": "Computation",
+    "checks": [
+      "J04",
+      "J02",
+      "17000"
+    ],
+    "boundaryChecks": [
+      "J04",
+      "shortfall",
+      "1"
+    ]
+  },
+  {
+    "id": "AUD-03",
+    "group": "Audit and Internal Controls",
+    "what": "Supporting document retrieval",
+    "who": "Accounts reviewer",
+    "why": "Avoid superseded evidence",
+    "where": "Document register",
+    "when": "At journal review",
+    "how": "Match journal and invoice and resolve active attachment version.",
+    "input": [
+      "Journal and invoice references",
+      "Versioned document index"
+    ],
+    "process": [
+      "Match journal and invoice",
+      "Resolve active attachment version"
+    ],
+    "output": "Use D17 version 2 for invoice I71 on J07.",
+    "example": "Version 1 is superseded. D18 belongs to another journal.",
+    "question": "Identify the active attachment and version by journal and invoice. Journal, invoice | Journal, invoice, attachment, version, status. Data: J07,I71 | J07,I71,D17,1,superseded | J07,I71,D17,2,active | J08,I71,D18,3,active",
+    "boundary": "Identify the active attachment and version by journal and invoice. Journal, invoice | Journal, invoice, attachment, version, status. Data: J07,I71 | J07,I71,D17,1,superseded | J07,I71,D17,2,denied",
+    "recovery": "Do not claim retrieval or use the obsolete copy. Request an authorised reviewer.",
+    "proof": "Lookup log, access decision and active document version.",
+    "primitive": "Extraction",
+    "checks": [
+      "D17",
+      "2",
+      "I71"
+    ],
+    "boundaryChecks": [
+      "access denied",
+      "review"
+    ]
+  },
+  {
+    "id": "AUD-04",
+    "group": "Audit and Internal Controls",
+    "what": "Approval trail verification",
+    "who": "Controller",
+    "why": "Validate prior approval of the posted amount",
+    "where": "Approval event log",
+    "when": "Before attestation",
+    "how": "Order events and compare actors, versions and amounts.",
+    "input": [
+      "Request and approval history",
+      "Posting event"
+    ],
+    "process": [
+      "Order events",
+      "Compare actors, versions and amounts"
+    ],
+    "output": "Pass. Mira approved P18 version 2 for 24000 before posting.",
+    "example": "09:12 precedes 09:19 and Mira differs from Ravi.",
+    "question": "Check for independent approval of the posted version and amount before posting on the same day. Request, maker | Approver, approved version, amount, time, posted version, amount, time. Data: P18,Ravi | Mira,2,24000,09:12,2,24000,09:19",
+    "boundary": "Check for independent approval of the posted version and amount before posting on the same day. Request, maker | Approver, approved version, amount, time, posted version, amount, time. Data: P18,Ravi | Mira,2,24000,09:12,3,26000,09:19",
+    "recovery": "Flag the unauthorised posting. Escalate for review and require fresh approval for any corrected entry.",
+    "proof": "Request version history, actor IDs, decision times and posting reference.",
+    "primitive": "Validation",
+    "checks": [
+      "Mira",
+      "24000",
+      "pass"
+    ],
+    "boundaryChecks": [
+      "fail",
+      "fresh",
+      "3"
+    ]
+  },
+  {
+    "id": "AUD-05",
+    "group": "Audit and Internal Controls",
+    "what": "Control checklist execution",
+    "who": "Close manager",
+    "why": "Prevent premature sign-off",
+    "where": "Close checklist",
+    "when": "Before sign-off",
+    "how": "Identify mandatory controls and count completed items and blockers.",
+    "input": [
+      "Control IDs and mandatory flags",
+      "Evidence status"
+    ],
+    "process": [
+      "Identify mandatory controls",
+      "Count completed items and blockers"
+    ],
+    "output": "Mandatory completion 1/2. C2 blocks sign-off.",
+    "example": "C1 passed. Optional C3 is outside the denominator.",
+    "question": "Check mandatory completion and blockers. Waivers need a named approver. Control, requirement, result, waiver approver. Data: C1,required,passed,- | C2,required,missing,- | C3,optional,open,-",
+    "boundary": "Check mandatory completion and blockers. Waivers need a named approver. Control, requirement, result, waiver approver. Data: C1,required,passed,- | C2,required,waived,-",
+    "recovery": "Keep C2 open pending valid waiver evidence or completion.",
+    "proof": "Versioned checklist, completion evidence, waiver authority and decision.",
+    "primitive": "Orchestration",
+    "checks": [
+      "1/2",
+      "C2"
+    ],
+    "boundaryChecks": [
+      "C2",
+      "waiver",
+      "hold"
+    ]
+  },
+  {
+    "id": "AUD-06",
+    "group": "Audit and Internal Controls",
+    "what": "Exception identification",
+    "who": "Control analyst",
+    "why": "Isolate material exceptions",
+    "where": "Payment variance register",
+    "when": "During daily review",
+    "how": "Compute observed less expected and apply strict absolute threshold.",
+    "input": [
+      "Expected and actual amounts",
+      "Tolerance rule"
+    ],
+    "process": [
+      "Compute observed less expected",
+      "Apply strict absolute threshold"
+    ],
+    "output": "Only P2 exceeds tolerance. Signed gap -125 and absolute gap 125.",
+    "example": "4875 − 5000 = −125. P1 is exactly at the threshold.",
+    "question": "Report only absolute gaps strictly above tolerance. Show observed minus expected. Tolerance | ID, expected, observed. Data: 100 | P1,3000,3100 | P2,5000,4875 | P3,800,800",
+    "boundary": "Report only absolute gaps strictly above tolerance. Show observed minus expected. Tolerance | ID, expected, observed. Data: 100 | P2,5000,- | P3,800,900",
+    "recovery": "Request P2 actuals. Do not assume zero. P3 is within tolerance.",
+    "proof": "Source rows, threshold version, recomputation and exception list.",
+    "primitive": "Validation",
+    "checks": [
+      "P2",
+      "125"
+    ],
+    "boundaryChecks": [
+      "P2",
+      "missing",
+      "observed"
+    ]
+  },
+  {
+    "id": "AUD-07",
+    "group": "Audit and Internal Controls",
+    "what": "Segregation of duties violation detection",
+    "who": "Controls lead",
+    "why": "Detect self-approval across aliases",
+    "where": "Voucher actor register",
+    "when": "At access review",
+    "how": "Resolve aliases to permanent IDs and compare maker and approver.",
+    "input": [
+      "Maker and checker aliases",
+      "Person directory"
+    ],
+    "process": [
+      "Resolve aliases to permanent IDs",
+      "Compare maker and approver"
+    ],
+    "output": "V7 violates separation because both aliases map to E21. V8 has distinct people.",
+    "example": "Two logins can identify one person.",
+    "question": "Check maker and approver separation by person ID across aliases. Voucher, maker login, person ID, approver login, person ID. Data: V7,Ravi,E21,Ravi2,E21 | V8,Ravi,E21,Meera,E32",
+    "boundary": "Check maker and approver separation by person ID across aliases. Voucher, maker login, person ID, approver login, person ID. Data: V7,Ravi,E21,Temp9,-",
+    "recovery": "Withhold certification until the checker identity is verified.",
+    "proof": "Actor directory snapshot, event references and independent review.",
+    "primitive": "Matching",
+    "checks": [
+      "V7",
+      "E21"
+    ],
+    "boundaryChecks": [
+      "V7",
+      "unverified",
+      "identity"
+    ]
+  },
+  {
+    "id": "AUD-08",
+    "group": "Audit and Internal Controls",
+    "what": "Outstanding audit observation tracking",
+    "who": "Audit coordinator",
+    "why": "Escalate overdue findings",
+    "where": "Findings tracker",
+    "when": "At month end",
+    "how": "Exclude closed items and age open items by owner in calendar days.",
+    "input": [
+      "Review date",
+      "Owners, states and due dates"
+    ],
+    "process": [
+      "Exclude closed items",
+      "Age open items by owner in calendar days"
+    ],
+    "output": "F7 is 12 days overdue with Leela. F9 is due today. F8 is closed.",
+    "example": "30 April minus 18 April is 12 calendar days.",
+    "question": "Track open audit findings by owner and calendar days late. Separate items due today. Review date | Finding, status, due date, owner. Data: 2026-04-30 | F7,open,2026-04-18,Leela | F8,closed,2026-04-12,Hari | F9,open,2026-04-30,Ria",
+    "boundary": "Track open audit findings by owner and calendar days late. Separate items due today. Review date | Finding, status, due date, owner. Data: 2026-04-30 | F7,open,-,- | F9,open,2026-05-01,Ria",
+    "recovery": "Request F7 owner and due date. Mark F9 upcoming. No proven overdue item.",
+    "proof": "Findings snapshot, closure references, ageing and follow-up owners.",
+    "primitive": "Orchestration",
+    "checks": [
+      "F7",
+      "Leela",
+      "12",
+      "F9"
+    ],
+    "boundaryChecks": [
+      "F7",
+      "owner",
+      "date",
+      "upcoming"
+    ]
+  },
+  {
+    "id": "DATA-01",
+    "group": "Financial Data Management",
+    "what": "Excel data consolidation",
+    "who": "Reporting analyst",
+    "why": "Avoid subtotal double counting",
+    "where": "Workbook staging",
+    "when": "At pack preparation",
+    "how": "Map equivalent headers and exclude subtotals and reconcile accepted rows.",
+    "input": [
+      "Sheet headers",
+      "Detail and subtotal rows"
+    ],
+    "process": [
+      "Map equivalent headers",
+      "Exclude subtotals and reconcile accepted rows"
+    ],
+    "output": "East 5000 and West 4200 give 9200 across three detail rows.",
+    "example": "3000 + 2000 + 4200 = 9200.",
+    "question": "Consolidate Excel detail lines by sheet. Amount and Value are equivalent. Exclude subtotals and require unique detail IDs. Sheet, header, ID, row type, value. Data: East,Amount,E1,detail,3000 | East,Amount,E2,detail,2000 | East,Amount,-,subtotal,5000 | West,Value,W1,detail,4200",
+    "boundary": "Consolidate Excel detail lines by sheet. Amount and Value are equivalent. Exclude subtotals and require unique detail IDs. Sheet, header, ID, row type, value. Data: East,Amount,E1,detail,3000 | West,Amount,E1,detail,3100",
+    "recovery": "Quarantine the conflicting E1 pair pending source confirmation.",
+    "proof": "Workbook versions, sheet coordinates, excluded rows and control totals.",
+    "primitive": "Computation",
+    "checks": [
+      "5000",
+      "4200",
+      "9200"
+    ],
+    "boundaryChecks": [
+      "duplicate",
+      "E1",
+      "hold"
+    ]
+  },
+  {
+    "id": "DATA-02",
+    "group": "Financial Data Management",
+    "what": "Data extraction from ERP systems",
+    "who": "Integration analyst",
+    "why": "Reproduce export scope",
+    "where": "ERP staging",
+    "when": "After cutoff",
+    "how": "Filter company and status and select period and calculate control total.",
+    "input": [
+      "ERP export rows",
+      "Period and posting criteria"
+    ],
+    "process": [
+      "Filter company and status",
+      "Select period and calculate control total"
+    ],
+    "output": "Company A has one qualifying row, D80 for 7500.",
+    "example": "D81 is draft, D82 belongs to B and D83 precedes April.",
+    "question": "Extract posted ERP purchases by company and month. Give IDs, count and total. Flag missing pages. Company, month, pages received, pages expected | Document, company, date, state, amount. Data: A,2026-04,1,1 | D80,A,2026-04-04,posted,7500 | D81,A,2026-04-05,draft,2400 | D82,B,2026-04-07,posted,9000 | D83,A,2026-03-31,posted,8100",
+    "boundary": "Extract posted ERP purchases by company and month. Give IDs, count and total. Flag missing pages. Company, month, pages received, pages expected | Document, company, date, state, amount. Data: A,2026-04,1,2 | D80,A,2026-04-04,posted,7500",
+    "recovery": "Label 7500 provisional and request the missing page.",
+    "proof": "Authorised export filters, pagination receipts, IDs and source totals.",
+    "primitive": "Extraction",
+    "checks": [
+      "D80",
+      "7500"
+    ],
+    "boundaryChecks": [
+      "provisional",
+      "7500",
+      "missing"
+    ]
+  },
+  {
+    "id": "DATA-03",
+    "group": "Financial Data Management",
+    "what": "Chart of accounts mapping",
+    "who": "GL accountant",
+    "why": "Prevent ambiguous coding",
+    "where": "Migration workbench",
+    "when": "Before import",
+    "how": "Apply approved crosswalk and aggregate mapped amounts and isolate exceptions.",
+    "input": [
+      "Source balances",
+      "Account crosswalk"
+    ],
+    "process": [
+      "Apply approved crosswalk",
+      "Aggregate mapped amounts and isolate exceptions"
+    ],
+    "output": "Target 6100 receives 3500. S9 remains unmapped for 700.",
+    "example": "3500 mapped plus 700 residual equals 4200 input.",
+    "question": "Map source accounts to approved targets. Group balances by target and isolate missing or ambiguous mappings. Source, balance, approved targets separated by +. Data: S1,2200,6100 | S2,1300,6100 | S9,700,-",
+    "boundary": "Map source accounts to approved targets. Group balances by target and isolate missing or ambiguous mappings. Source, balance, approved targets separated by +. Data: S1,2200,6100+6200",
+    "recovery": "Hold S1 for a unique target or approved split. Never duplicate the amount.",
+    "proof": "Crosswalk version, mapped lines, totals and unresolved queue.",
+    "primitive": "Classification",
+    "checks": [
+      "6100",
+      "3500",
+      "S9",
+      "700"
+    ],
+    "boundaryChecks": [
+      "ambiguous",
+      "S1",
+      "hold"
+    ]
+  },
+  {
+    "id": "DATA-04",
+    "group": "Financial Data Management",
+    "what": "Master data validation",
+    "who": "Data steward",
+    "why": "Reject incomplete suppliers",
+    "where": "Supplier onboarding",
+    "when": "Before activation",
+    "how": "Check mandatory fields and apply permitted terms.",
+    "input": [
+      "Supplier records",
+      "Required fields and valid terms"
+    ],
+    "process": [
+      "Check mandatory fields",
+      "Apply permitted terms"
+    ],
+    "output": "M1 is valid. M2 lacks a name. M3 has invalid terms of 45 days.",
+    "example": "Only one of three records satisfies both checks.",
+    "question": "Validate supplier names and allowed terms in days. List all failed fields. Allowed terms separated by + | Supplier, name, terms. Data: 15+30 | M1,Lotus,30 | M2,-,15 | M3,River,45",
+    "boundary": "Validate supplier names and allowed terms in days. List all failed fields. Allowed terms separated by + | Supplier, name, terms. Data: 15+30 | M4,-,-",
+    "recovery": "Reject both name and terms. Request corrected values before revalidation.",
+    "proof": "Staging snapshot, validation policy, field errors and corrected-row status.",
+    "primitive": "Validation",
+    "checks": [
+      "M1",
+      "M2",
+      "name",
+      "M3",
+      "45"
+    ],
+    "boundaryChecks": [
+      "M4",
+      "name",
+      "terms"
+    ]
+  },
+  {
+    "id": "DATA-05",
+    "group": "Financial Data Management",
+    "what": "Duplicate record identification",
+    "who": "Data quality analyst",
+    "why": "Prevent false merges",
+    "where": "Customer master",
+    "when": "Before deduplication",
+    "how": "Normalise registration codes and group matching nonblank keys.",
+    "input": [
+      "Customer IDs and registrations",
+      "Normalisation rule"
+    ],
+    "process": [
+      "Normalise registration codes",
+      "Group matching nonblank keys"
+    ],
+    "output": "D1 and D2 share AB41. D3 remains separate.",
+    "example": "AB-41 and ab41 become AB41.",
+    "question": "Identify duplicate registrations after uppercasing and removing spaces and hyphens. Never match missing keys. Customer, name, registration. Data: D1,Lotus,AB-41 | D2,Lotus East,ab41 | D3,Lotus,AB42",
+    "boundary": "Identify duplicate registrations after uppercasing and removing spaces and hyphens. Never match missing keys. Customer, name, registration. Data: D4,Lotus,- | D5,Lotus,-",
+    "recovery": "Do not match blank keys. Request registration evidence for both.",
+    "proof": "Original keys, normalisation rule, candidate pairs and disposition.",
+    "primitive": "Matching",
+    "checks": [
+      "D1",
+      "D2",
+      "AB41"
+    ],
+    "boundaryChecks": [
+      "D4",
+      "D5",
+      "missing"
+    ]
+  },
+  {
+    "id": "DATA-06",
+    "group": "Financial Data Management",
+    "what": "Data cleansing and transformation",
+    "who": "Data steward",
+    "why": "Standardise amounts without losing identifiers",
+    "where": "Import preview",
+    "when": "Before load",
+    "how": "Parse dates and accounting signs and preserve text IDs and compute net.",
+    "input": [
+      "Raw text rows",
+      "Date and sign conventions"
+    ],
+    "process": [
+      "Parse dates and accounting signs",
+      "Preserve text IDs and compute net"
+    ],
+    "output": "0017 becomes 2026-04-03 with -1250.50. 0018 becomes 2026-04-04 with 2000.00. Net 749.50.",
+    "example": "2000.00 less 1250.50 equals 749.50.",
+    "question": "Clean DD/MM/YYYY dates to ISO and accounting amounts to two decimals. Preserve IDs and give the net. ID, date, amount. Data: 0017,03/04/2026,(1250.50) | 0018,04/04/2026,2000.00",
+    "boundary": "Clean DD/MM/YYYY dates to ISO and accounting amounts to two decimals. Preserve IDs and give the net. ID, date, amount. Data: 0019,31/04/2026,(1250.50)",
+    "recovery": "Reject the impossible date and exclude 0019 pending correction. Do not roll into May.",
+    "proof": "Source and normalised rows, parsing convention, rejects and signed totals.",
+    "primitive": "Classification",
+    "checks": [
+      "0017",
+      "2026-04-03",
+      "0018",
+      "749.50"
+    ],
+    "boundaryChecks": [
+      "0019",
+      "invalid date",
+      "excluded"
+    ]
+  },
+  {
+    "id": "DATA-07",
+    "group": "Financial Data Management",
+    "what": "Cross-system data reconciliation",
+    "who": "Integration controller",
+    "why": "Find offsetting errors",
+    "where": "ERP to ledger reconciliation",
+    "when": "After synchronisation",
+    "how": "Join document IDs in both directions and reconcile amounts and residuals.",
+    "input": [
+      "ERP rows",
+      "Ledger rows"
+    ],
+    "process": [
+      "Join document IDs in both directions",
+      "Reconcile amounts and residuals"
+    ],
+    "output": "X1 matches. X2 has ERP excess 200. X3 is ERP-only for 400 and X4 ledger-only for 600. Both total 3600. Net zero.",
+    "example": "200 + 400 − 600 = 0 despite three exceptions.",
+    "question": "Reconcile ERP and ledger one-to-one by document. Report mismatches, missing IDs, totals and ERP less ledger. System, document, amount. Data: ERP,X1,1000 | ERP,X2,2200 | ERP,X3,400 | ledger,X1,1000 | ledger,X2,2000 | ledger,X4,600",
+    "boundary": "Reconcile ERP and ledger one-to-one by document. Report mismatches, missing IDs, totals and ERP less ledger. System, document, amount. Data: ERP,X2,2200 | ledger,X2,1100 | ledger,X2,1100",
+    "recovery": "Flag duplicate ledger ID X2 and hold matching for review.",
+    "proof": "Both extracts, unmatched records, variance bridge and resolution owner.",
+    "primitive": "Reconciliation",
+    "checks": [
+      "X2",
+      "200",
+      "X3",
+      "X4",
+      "3600"
+    ],
+    "boundaryChecks": [
+      "duplicate",
+      "X2",
+      "hold"
+    ]
+  },
+  {
+    "id": "DATA-08",
+    "group": "Financial Data Management",
+    "what": "Financial report distribution",
+    "who": "Reporting controller",
+    "why": "Restrict circulation to approved recipients",
+    "where": "Report distribution queue",
+    "when": "Before release",
+    "how": "Check report version and status and compare requested recipients to the approved list.",
+    "input": [
+      "Report approval",
+      "Requested and authorised recipients"
+    ],
+    "process": [
+      "Check report version and status",
+      "Compare requested recipients to the approved list"
+    ],
+    "output": "R8 version 3 is eligible for Ria only. Hold Dev because Dev is outside the approved list.",
+    "example": "Only Ria appears on both lists.",
+    "question": "Draft a report distribution list. Require an approved version and an authorised recipient. Do not deliver. Report, version, status | Name, requested, authorised. Data: R8,3,approved | Ria,yes,yes | Dev,yes,no | Hari,no,yes",
+    "boundary": "Draft a report distribution list. Require an approved version and an authorised recipient. Do not deliver. Report, version, status | Name, requested, authorised. Data: R8,4,draft | Ria,yes,yes",
+    "recovery": "Hold all delivery until version 4 is approved.",
+    "proof": "Report version, approval record, recipient list and dry-run manifest showing no dispatch.",
+    "primitive": "Orchestration",
+    "checks": [
+      "Ria",
+      "Dev",
+      "R8"
+    ],
+    "boundaryChecks": [
+      "R8",
+      "hold",
+      "approval"
+    ]
+  }
+]

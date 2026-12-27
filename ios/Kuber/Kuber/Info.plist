@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleDisplayName</key>
+	<string>Q-Kuber</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<!-- Export compliance: only exempt encryption (HTTPS/TLS and the OS keychain and CryptoKit signing for authentication). -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.kuber.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>kuber</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Q-Kuber uses the camera to scan bills and invoices so they can be recorded automatically, and to scan a device-pairing QR code.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>When Q-Kuber's speech service can't be reached, Q-Kuber transcribes your voice message on this iPhone. The recording stays on the device.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Q-Kuber uses the microphone to let you have a governed voice conversation with the finance agent.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Q-Kuber can also read a bill or invoice photo from your library.</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict/>
+</dict>
+</plist>

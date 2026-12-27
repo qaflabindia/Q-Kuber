@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:harness-engine:template:sum_minor_units:output:0.1.0",
+  "title": "Exact-sum example result",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total_minor", "record_count"],
+      "properties": {
+        "total_minor": {"type": "string", "pattern": "^(0|-?[1-9][0-9]*)$"},
+        "record_count": {"type": "integer", "minimum": 0, "maximum": 1000}
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code"],
+      "properties": {
+        "code": {"enum": ["INVALID_INPUT", "LIMIT_EXCEEDED", "DUPLICATE_ID"]}
+      }
+    }
+  ]
+}

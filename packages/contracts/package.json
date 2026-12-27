@@ -1,0 +1,22 @@
+{
+  "name": "@kuber/contracts",
+  "license": "CC-BY-NC-4.0",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./accounting-period": "./src/accounting-period.ts",
+    "./fiscal-calendar": "./src/fiscal-calendar.ts",
+    "./organisation": "./src/organisation.ts",
+    "./integrations": "./src/integrations.ts",
+    "./daybook": "./src/daybook.ts",
+    "./valuation": "./src/valuation.ts",
+    "./zte": "./src/zte.ts",
+    "./premium": "./src/premium.ts",
+    "./edition": "./src/edition.ts"
+  },
+  "dependencies": {
+    "zod": "^4.1.0"
+  }
+}

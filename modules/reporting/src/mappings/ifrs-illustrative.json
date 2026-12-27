@@ -1,0 +1,390 @@
+{
+  "id": "ifrs-illustrative",
+  "version": 1,
+  "status": "illustrative",
+  "title": "IFRS (IAS 1 / IAS 7) layout: illustrative, needs review by a qualified accountant",
+  "reviewNote": "Illustrative, needs review by a qualified accountant. A statement of financial position classified current / non-current (IAS 1 paragraphs 54-76) and a statement of cash flows under IAS 7. IAS 7 paragraphs 31-34 allow a choice for interest and dividends; this layout follows the classification IFRS 18 makes mandatory for an entity whose main business is not investing or lending (interest and dividends received investing, interest paid and dividends paid financing); income taxes are operating and shown separately (paragraph 35). An entity that has chosen otherwise needs its own approved mapping.",
+  "frameworks": [
+    "IFRS",
+    "IFRS (IASB)",
+    "International (IFRS)"
+  ],
+  "standards": {
+    "territory": "Global (IASB)",
+    "presentation": "IAS 1 Presentation of Financial Statements",
+    "cashFlow": "IAS 7 Statement of Cash Flows"
+  },
+  "lines": [
+    {
+      "key": "EQ.SHARE_CAPITAL",
+      "statement": "BS",
+      "group": "Equity and liabilities",
+      "section": "Equity",
+      "label": "Share capital",
+      "side": "credit",
+      "cashFlow": "financing",
+      "equity": true,
+      "current": false
+    },
+    {
+      "key": "EQ.OTHER",
+      "statement": "BS",
+      "group": "Equity and liabilities",
+      "section": "Equity",
+      "label": "Retained earnings and other reserves",
+      "side": "credit",
+      "cashFlow": "financing",
+      "equity": true,
+      "profit": true,
+      "current": false
+    },
+    {
+      "key": "NCL.BORROWINGS",
+      "statement": "BS",
+      "group": "Equity and liabilities",
+      "section": "Non-current liabilities",
+      "label": "Borrowings",
+      "side": "credit",
+      "cashFlow": "financing",
+      "current": false
+    },
+    {
+      "key": "NCL.PROVISIONS",
+      "statement": "BS",
+      "group": "Equity and liabilities",
+      "section": "Non-current liabilities",
+      "label": "Provisions and other non-current liabilities",
+      "side": "credit",
+      "cashFlow": "operating",
+      "current": false
+    },
+    {
+      "key": "NCL.DTL",
+      "statement": "BS",
+      "group": "Equity and liabilities",
+      "section": "Non-current liabilities",
+      "label": "Deferred tax liabilities",
+      "side": "credit",
+      "cashFlow": "noncash",
+      "current": false
+    },
+    {
+      "key": "CL.BORROWINGS",
+      "statement": "BS",
+      "group": "Equity and liabilities",
+      "section": "Current liabilities",
+      "label": "Borrowings",
+      "side": "credit",
+      "cashFlow": "financing",
+      "current": true
+    },
+    {
+      "key": "CL.TRADE_PAYABLES",
+      "statement": "BS",
+      "group": "Equity and liabilities",
+      "section": "Current liabilities",
+      "label": "Trade and other payables",
+      "side": "credit",
+      "cashFlow": "operating",
+      "current": true
+    },
+    {
+      "key": "CL.OTHER",
+      "statement": "BS",
+      "group": "Equity and liabilities",
+      "section": "Current liabilities",
+      "label": "Other current liabilities",
+      "side": "credit",
+      "cashFlow": "operating",
+      "current": true
+    },
+    {
+      "key": "CL.PROVISIONS",
+      "statement": "BS",
+      "group": "Equity and liabilities",
+      "section": "Current liabilities",
+      "label": "Provisions",
+      "side": "credit",
+      "cashFlow": "operating",
+      "current": true
+    },
+    {
+      "key": "CL.TAX",
+      "statement": "BS",
+      "group": "Equity and liabilities",
+      "section": "Current liabilities",
+      "label": "Current tax liabilities",
+      "side": "credit",
+      "cashFlow": "operating",
+      "current": true
+    },
+    {
+      "key": "NCA.PPE",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Non-current assets",
+      "label": "Property, plant and equipment (gross)",
+      "side": "debit",
+      "cashFlow": "investing",
+      "current": false
+    },
+    {
+      "key": "NCA.ACC_DEP",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Non-current assets",
+      "label": "Less: accumulated depreciation",
+      "side": "debit",
+      "cashFlow": "noncash",
+      "current": false
+    },
+    {
+      "key": "NCA.CWIP",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Non-current assets",
+      "label": "Assets under construction",
+      "side": "debit",
+      "cashFlow": "investing",
+      "current": false
+    },
+    {
+      "key": "NCA.INTANGIBLES",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Non-current assets",
+      "label": "Intangible assets",
+      "side": "debit",
+      "cashFlow": "investing",
+      "current": false
+    },
+    {
+      "key": "NCA.INVESTMENTS",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Non-current assets",
+      "label": "Financial assets: investments",
+      "side": "debit",
+      "cashFlow": "investing",
+      "current": false
+    },
+    {
+      "key": "NCA.LOANS",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Non-current assets",
+      "label": "Other financial assets",
+      "side": "debit",
+      "cashFlow": "investing",
+      "current": false
+    },
+    {
+      "key": "NCA.DTA",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Non-current assets",
+      "label": "Deferred tax assets",
+      "side": "debit",
+      "cashFlow": "noncash",
+      "current": false
+    },
+    {
+      "key": "CA.INVENTORIES",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Current assets",
+      "label": "Inventories",
+      "side": "debit",
+      "cashFlow": "operating",
+      "current": true,
+      "inventory": true
+    },
+    {
+      "key": "CA.INVESTMENTS",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Current assets",
+      "label": "Other financial assets: investments",
+      "side": "debit",
+      "cashFlow": "investing",
+      "current": true
+    },
+    {
+      "key": "CA.TRADE_RECEIVABLES",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Current assets",
+      "label": "Trade and other receivables",
+      "side": "debit",
+      "cashFlow": "operating",
+      "current": true
+    },
+    {
+      "key": "CA.CASH",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Current assets",
+      "label": "Cash and cash equivalents",
+      "side": "debit",
+      "cashFlow": "cash",
+      "current": true
+    },
+    {
+      "key": "CA.OTHER_BANK",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Current assets",
+      "label": "Bank deposits (not cash equivalents)",
+      "side": "debit",
+      "cashFlow": "investing",
+      "current": true
+    },
+    {
+      "key": "CA.LOANS",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Current assets",
+      "label": "Other financial assets: loans",
+      "side": "debit",
+      "cashFlow": "operating",
+      "current": true
+    },
+    {
+      "key": "CA.TAX",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Current assets",
+      "label": "Current tax assets",
+      "side": "debit",
+      "cashFlow": "operating",
+      "current": true
+    },
+    {
+      "key": "CA.OTHER",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Current assets",
+      "label": "Other current assets",
+      "side": "debit",
+      "cashFlow": "operating",
+      "current": true
+    },
+    {
+      "key": "CA.SUSPENSE",
+      "statement": "BS",
+      "group": "Assets",
+      "section": "Current assets",
+      "label": "Suspense (unresolved items)",
+      "side": "debit",
+      "cashFlow": "operating",
+      "current": true,
+      "blockIfNonZero": "the suspense account holds unresolved items (FIN-GL-05); resolve them before certification"
+    },
+    {
+      "key": "PL.REVENUE",
+      "statement": "PL",
+      "section": "Income",
+      "label": "Revenue",
+      "side": "credit"
+    },
+    {
+      "key": "PL.OTHER_INCOME",
+      "statement": "PL",
+      "section": "Income",
+      "label": "Other income",
+      "side": "credit"
+    },
+    {
+      "key": "PL.COGS",
+      "statement": "PL",
+      "section": "Expenses",
+      "label": "Cost of sales",
+      "side": "debit"
+    },
+    {
+      "key": "PL.EMPLOYEE",
+      "statement": "PL",
+      "section": "Expenses",
+      "label": "Employee benefits expense",
+      "side": "debit"
+    },
+    {
+      "key": "PL.FINANCE",
+      "statement": "PL",
+      "section": "Expenses",
+      "label": "Finance costs",
+      "side": "debit",
+      "cashFlow": "financing"
+    },
+    {
+      "key": "PL.DEPRECIATION",
+      "statement": "PL",
+      "section": "Expenses",
+      "label": "Depreciation and amortisation",
+      "side": "debit"
+    },
+    {
+      "key": "PL.OTHER_EXPENSES",
+      "statement": "PL",
+      "section": "Expenses",
+      "label": "Other expenses",
+      "side": "debit"
+    },
+    {
+      "key": "PL.TAX",
+      "statement": "PL",
+      "section": "Tax expense",
+      "label": "Income tax expense",
+      "side": "debit"
+    }
+  ],
+  "tags": {
+    "BS.share_capital": "EQ.SHARE_CAPITAL",
+    "BS.reserves": "EQ.OTHER",
+    "BS.capital": "EQ.OTHER",
+    "BS.long_term_borrowings": "NCL.BORROWINGS",
+    "BS.other_long_term_liabilities": "NCL.PROVISIONS",
+    "BS.deferred_tax_liabilities": "NCL.DTL",
+    "BS.borrowings": "CL.BORROWINGS",
+    "BS.short_term_borrowings": "CL.BORROWINGS",
+    "BS.trade_payables": "CL.TRADE_PAYABLES",
+    "BS.statutory_dues": "CL.OTHER",
+    "BS.other_current_liabilities": "CL.OTHER",
+    "BS.provisions": "CL.PROVISIONS",
+    "BS.current_tax_liabilities": "CL.TAX",
+    "BS.ppe": "NCA.PPE",
+    "BS.accumulated_depreciation": "NCA.ACC_DEP",
+    "BS.capital_wip": "NCA.CWIP",
+    "BS.intangible_assets": "NCA.INTANGIBLES",
+    "BS.investments": "NCA.INVESTMENTS",
+    "BS.long_term_loans_advances": "NCA.LOANS",
+    "BS.deferred_tax_assets": "NCA.DTA",
+    "BS.current_investments": "CA.INVESTMENTS",
+    "BS.inventories": "CA.INVENTORIES",
+    "BS.trade_receivables": "CA.TRADE_RECEIVABLES",
+    "BS.cash": "CA.CASH",
+    "BS.other_bank_balances": "CA.OTHER_BANK",
+    "BS.loans_advances": "CA.LOANS",
+    "BS.current_tax_assets": "CA.TAX",
+    "BS.statutory_receivables": "CA.OTHER",
+    "BS.other_current_assets": "CA.OTHER",
+    "BS.suspense": "CA.SUSPENSE",
+    "PL.revenue": "PL.REVENUE",
+    "ITR.business": "PL.REVENUE",
+    "PL.other_income": "PL.OTHER_INCOME",
+    "ITR.other_sources": "PL.OTHER_INCOME",
+    "PL.interest_income": "PL.OTHER_INCOME",
+    "PL.dividend_income": "PL.OTHER_INCOME",
+    "PL.cogs": "PL.COGS",
+    "PL.purchases": "PL.COGS",
+    "PL.employee_benefits": "PL.EMPLOYEE",
+    "PL.finance_costs": "PL.FINANCE",
+    "PL.depreciation": "PL.DEPRECIATION",
+    "PL.other_expenses": "PL.OTHER_EXPENSES",
+    "PL.tax": "PL.TAX"
+  },
+  "cashFlowTags": {
+    "PL.interest_income": "investing",
+    "PL.dividend_income": "investing"
+  }
+}

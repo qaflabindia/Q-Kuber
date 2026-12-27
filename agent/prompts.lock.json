@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "kind": "prompt",
+      "id": "copilot.administration",
+      "version": "1.5.2",
+      "sha256": "2c37fa8bdd66ec1ff0db8b7a878a85c8392ae13bdd8c7b70be54061665b02506",
+      "approver": "Pending — System Owner",
+      "approvedAt": "pending",
+      "file": "prompts/copilot.administration.v1.md"
+    },
+    {
+      "kind": "prompt",
+      "id": "copilot.checker",
+      "version": "1.0.1",
+      "sha256": "a7112ab22223b4505aee9190a42e435d3cbae7abbe21aa766e1e34358d0c1fac",
+      "approver": "Pending — System Owner",
+      "approvedAt": "pending",
+      "file": "prompts/copilot.checker.v1.md"
+    },
+    {
+      "kind": "prompt",
+      "id": "copilot.system",
+      "version": "1.7.2",
+      "sha256": "40f47cfca545677f1d30d5a7109a6bcc70250f22080ee26f77aa75af6a9698d4",
+      "approver": "Pending — System Owner",
+      "approvedAt": "pending",
+      "file": "prompts/copilot.system.v1.md"
+    },
+    {
+      "kind": "tool_register",
+      "id": "tool_register",
+      "version": "1.39.0",
+      "sha256": "da3a5d866bfa3da11351d92547a2e6ec7fa2f9531318d6c6cb1942d8ad2f10b4",
+      "approver": "Pending — System Owner",
+      "approvedAt": "pending",
+      "file": "tools.register.json"
+    },
+    {
+      "kind": "injection_patterns",
+      "id": "injection_patterns",
+      "version": "1.1.0",
+      "sha256": "df94d77e46a7ebdad6726b54a63d97c95e54e5eb800f30c9db9fae770519ba72",
+      "approver": "Pending — Security",
+      "approvedAt": "pending",
+      "file": "injection-patterns.json"
+    }
+  ]
+}

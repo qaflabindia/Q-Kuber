@@ -1,0 +1,308 @@
+{
+  "version": "0.1.0",
+  "capability": "platform.sdlc",
+  "expected_case_count": 19,
+  "cases": [
+    {
+      "id": "SDLC-01",
+      "operation": "advance_change",
+      "input": {
+        "state": "requested",
+        "event": "authorize"
+      },
+      "output": {
+        "state": "authorized"
+      }
+    },
+    {
+      "id": "SDLC-02",
+      "operation": "advance_change",
+      "input": {
+        "state": "authorized",
+        "event": "candidate_built"
+      },
+      "output": {
+        "state": "candidate_ready"
+      }
+    },
+    {
+      "id": "SDLC-03",
+      "operation": "advance_change",
+      "input": {
+        "state": "candidate_ready",
+        "event": "checks_passed"
+      },
+      "output": {
+        "state": "validated"
+      }
+    },
+    {
+      "id": "SDLC-04",
+      "operation": "advance_change",
+      "input": {
+        "state": "validated",
+        "event": "merge_verified"
+      },
+      "output": {
+        "state": "merged"
+      }
+    },
+    {
+      "id": "SDLC-05",
+      "operation": "advance_change",
+      "input": {
+        "state": "merged",
+        "event": "artifact_verified"
+      },
+      "output": {
+        "state": "packaged"
+      }
+    },
+    {
+      "id": "SDLC-06",
+      "operation": "advance_change",
+      "input": {
+        "state": "packaged",
+        "event": "canary_started"
+      },
+      "output": {
+        "state": "canary"
+      }
+    },
+    {
+      "id": "SDLC-07",
+      "operation": "advance_change",
+      "input": {
+        "state": "canary",
+        "event": "canary_passed"
+      },
+      "output": {
+        "state": "active"
+      }
+    },
+    {
+      "id": "SDLC-08",
+      "operation": "advance_change",
+      "input": {
+        "state": "candidate_ready",
+        "event": "artifact_verified"
+      },
+      "error": {
+        "code": "INVALID_TRANSITION"
+      }
+    },
+    {
+      "id": "SDLC-09",
+      "operation": "advance_change",
+      "input": {
+        "state": "canary",
+        "event": "cancel"
+      },
+      "output": {
+        "state": "cancelled"
+      }
+    },
+    {
+      "id": "SDLC-10",
+      "operation": "advance_change",
+      "input": {
+        "state": "cancelled",
+        "event": "checks_passed"
+      },
+      "error": {
+        "code": "INVALID_TRANSITION"
+      }
+    },
+    {
+      "id": "SDLC-11",
+      "operation": "advance_change",
+      "input": {
+        "state": "active",
+        "event": "suspend"
+      },
+      "output": {
+        "state": "suspended"
+      }
+    },
+    {
+      "id": "SDLC-12",
+      "operation": "advance_change",
+      "input": {
+        "state": "suspended",
+        "event": "restore_previous",
+        "prior_verified": false
+      },
+      "error": {
+        "code": "NO_PRIOR_RELEASE"
+      }
+    },
+    {
+      "id": "SDLC-13",
+      "operation": "advance_change",
+      "input": {
+        "state": "suspended",
+        "event": "restore_previous",
+        "prior_verified": true
+      },
+      "output": {
+        "state": "rolled_back"
+      }
+    },
+    {
+      "id": "SDLC-14",
+      "operation": "eligible_release",
+      "input": {
+        "tree": "tree-A",
+        "required": [
+          "golden",
+          "isolation"
+        ],
+        "checks": [
+          {
+            "id": "golden",
+            "tree": "tree-A",
+            "outcome": "passed"
+          },
+          {
+            "id": "isolation",
+            "tree": "tree-A",
+            "outcome": "passed"
+          }
+        ]
+      },
+      "output": {
+        "eligible": true
+      }
+    },
+    {
+      "id": "SDLC-15",
+      "operation": "eligible_release",
+      "input": {
+        "tree": "tree-A",
+        "required": [
+          "golden",
+          "isolation"
+        ],
+        "checks": [
+          {
+            "id": "golden",
+            "tree": "tree-A",
+            "outcome": "passed"
+          }
+        ]
+      },
+      "output": {
+        "eligible": false
+      }
+    },
+    {
+      "id": "SDLC-16",
+      "operation": "eligible_release",
+      "input": {
+        "tree": "tree-A",
+        "required": [
+          "golden",
+          "isolation"
+        ],
+        "checks": [
+          {
+            "id": "golden",
+            "tree": "tree-A",
+            "outcome": "passed"
+          },
+          {
+            "id": "isolation",
+            "tree": "tree-B",
+            "outcome": "passed"
+          }
+        ]
+      },
+      "output": {
+        "eligible": false
+      }
+    },
+    {
+      "id": "SDLC-17",
+      "operation": "eligible_release",
+      "input": {
+        "tree": "tree-A",
+        "required": [
+          "golden",
+          "isolation"
+        ],
+        "checks": [
+          {
+            "id": "golden",
+            "tree": "tree-A",
+            "outcome": "passed"
+          },
+          {
+            "id": "isolation",
+            "tree": "tree-A",
+            "outcome": "skipped"
+          }
+        ]
+      },
+      "output": {
+        "eligible": false
+      }
+    },
+    {
+      "id": "SDLC-18",
+      "operation": "eligible_release",
+      "input": {
+        "tree": "tree-A",
+        "required": [
+          "golden",
+          "isolation"
+        ],
+        "checks": [
+          {
+            "id": "golden",
+            "tree": "tree-A",
+            "outcome": "passed"
+          },
+          {
+            "id": "isolation",
+            "tree": "tree-A",
+            "outcome": "failed"
+          }
+        ]
+      },
+      "output": {
+        "eligible": false
+      }
+    },
+    {
+      "id": "SDLC-19",
+      "operation": "eligible_release",
+      "input": {
+        "tree": "tree-A",
+        "required": [
+          "golden",
+          "isolation"
+        ],
+        "checks": [
+          {
+            "id": "golden",
+            "tree": "tree-A",
+            "outcome": "passed"
+          },
+          {
+            "id": "isolation",
+            "tree": "tree-A",
+            "outcome": "passed"
+          },
+          {
+            "id": "isolation",
+            "tree": "tree-A",
+            "outcome": "passed"
+          }
+        ]
+      },
+      "output": {
+        "eligible": false
+      }
+    }
+  ]
+}

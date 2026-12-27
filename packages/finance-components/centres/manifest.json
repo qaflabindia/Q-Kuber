@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "sourceTree": "ff8e3827d1c6e1b6f6a24917b956ba4de6faa307b2512dc5dd249d0799e060e7",
+  "entry": "component.cjs",
+  "commit": "5172687042fbbb4fbc9f72c4052969fc5a12e2c8",
+  "model": "ollama/qwen2.5-coder:3b",
+  "requests": {
+    "cost-centres": "3d2227e6-22ef-4e2b-8772-108e6935ad30",
+    "profit-centres": "987b3e64-c6c6-4920-8f74-9ee80edb531a"
+  },
+  "contracts": {
+    "cost-centres": "c9c766d4c855cd54a11260f181c6351d371580650aeb4b5f07fb26a0298acad4",
+    "profit-centres": "22f6f30c5e87f4f180c4ef1a2f619cfdc12813b6430517cd8a207310bc9243cd"
+  },
+  "provenance": {
+    "jobRequest": "a92d4076-61b8-4818-b4c6-d30be8d3c18d",
+    "originalArtifact": "3fe300c4e4e7ab8e550eabe996f41005d7e4194d40ff1e8db8daf6c1be409e6a",
+    "evidence": "requirements/evidence/kuber-live-coding-centres-2026-10-27.json"
+  }
+}

@@ -1,0 +1,488 @@
+# Local cell: one of each stateful component plus core and web.
+# Production runs these per cell on EKS (implementation design, section 16.6).
+#
+# Hardened by default:
+#   - secrets and keys live in ~/.kuber (scripts/secure-setup.sh), never in this repository;
+#     start with ./kuber, which passes them in. Plain `docker compose up` fails with instructions.
+#   - every internal link is TLS with certificate verification (local CA in ~/.kuber/certs);
+#     PostgreSQL refuses non-TLS TCP; the core refuses to start without TLS (KUBER_REQUIRE_TLS).
+#   - data is encrypted by the core before it reaches PostgreSQL or NATS (~/.kuber/master.keys).
+#   - every published port is bound to 127.0.0.1.
+name: kuber
+
+x-secrets: &need
+  KUBER_HOME: ${KUBER_HOME:?run ./scripts/secure-setup.sh, then start with ./kuber}
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: kuber
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?run ./scripts/secure-setup.sh, then start with ./kuber}
+      POSTGRES_DB: kuber
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?missing}
+    # The server key must be owned by postgres with mode 0600: copy it in from the read-only mount.
+    entrypoint: ["sh", "-c", "install -o postgres -g postgres -m 600 /certs/server.key /var/lib/postgresql/server.key && install -o postgres -g postgres -m 644 /certs/server.crt /var/lib/postgresql/server.crt && exec docker-entrypoint.sh \"$@\"", "--"]
+    command:
+      - postgres
+      - -c
+      - ssl=on
+      - -c
+      - ssl_cert_file=/var/lib/postgresql/server.crt
+      - -c
+      - ssl_key_file=/var/lib/postgresql/server.key
+      - -c
+      - ssl_min_protocol_version=TLSv1.2
+      - -c
+      - hba_file=/etc/kuber/pg_hba.conf
+      - -c
+      - password_encryption=scram-sha-256
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/postgres-init.sh:/docker-entrypoint-initdb.d/01-app-role.sh:ro
+      - ./deploy/pg_hba.conf:/etc/kuber/pg_hba.conf:ro
+      - ${KUBER_HOME:?missing}/certs:/certs:ro
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U kuber -d kuber"], interval: 5s, retries: 20 }
+
+  nats:
+    image: nats:2.11
+    command: ["-js", "-sd", "/data", "--tls", "--tlscert", "/certs/server.crt", "--tlskey", "/certs/server.key", "--auth", "${NATS_TOKEN:?missing}"]
+    ports: ["127.0.0.1:4222:4222"]
+    volumes: [natsdata:/data, "${KUBER_HOME:?missing}/certs:/certs:ro"]
+
+  valkey:
+    image: valkey/valkey:8
+    # Copy the key in owned by valkey (the server drops to that user), then start as usual.
+    entrypoint: ["sh", "-c", "install -o valkey -g valkey -m 600 /certs/server.key /tmp/server.key && exec docker-entrypoint.sh \"$@\"", "--"]
+    command: ["valkey-server", "--port", "0", "--tls-port", "6379", "--tls-cert-file", "/certs/server.crt", "--tls-key-file", "/tmp/server.key",
+              "--tls-ca-cert-file", "/certs/ca.crt", "--tls-auth-clients", "no", "--requirepass", "${VALKEY_PASSWORD:?missing}"]
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: ["${KUBER_HOME:?missing}/certs:/certs:ro"]
+
+  # One-shot migrate step (F14): the only service that runs with the owner credentials at start.
+  # Applies migrations and grants, creates the system role, seals legacy identity columns, exits.
+  migrate:
+    build:
+      context: .
+      additional_contexts:
+        amc: ${KUBER_AMC_SRC:-./deploy/amc-none}
+    command: ["npx", "tsx", "apps/core/src/migrate-cli.ts"]
+    environment:
+      <<: *need
+      MIGRATION_URL: postgres://kuber:${PG_PASSWORD:?missing}@postgres:5432/kuber?sslmode=verify-full
+      APP_ROLE: kuber_app
+      SYSTEM_ROLE: kuber_system
+      SYSTEM_DB_PASSWORD: ${SYSTEM_DB_PASSWORD:?run ./scripts/secure-setup.sh to add it}
+      NODE_EXTRA_CA_CERTS: /certs/ca.crt
+      KUBER_REQUIRE_TLS: "true"
+      KUBER_MASTER_KEY_FILE: /run/kuber/master.keys
+      NODE_ENV: production
+    volumes:
+      - ${KUBER_HOME:?missing}/master.keys:/kuber/master.keys:ro
+      - ${KUBER_HOME:?missing}/certs:/certs:ro
+    tmpfs: ["/run/kuber:size=1m,mode=0700"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+
+  core:
+    build:
+      context: .
+      additional_contexts:
+        amc: ${KUBER_AMC_SRC:-./deploy/amc-none}
+    # No owner credentials here (F14): the core connects as kuber_app and kuber_system, checks that
+    # the migrate step applied every migration, and refuses to start otherwise.
+    environment: &core-env
+      <<: *need
+      DATABASE_URL: postgres://kuber_app:${APP_DB_PASSWORD:?missing}@postgres:5432/kuber?sslmode=verify-full
+      # System connection (outbox relay, catch-up reads): the only role that sees every tenant.
+      # The migrate service creates it and sets its password.
+      SYSTEM_DATABASE_URL: postgres://kuber_system:${SYSTEM_DB_PASSWORD:?run ./scripts/secure-setup.sh to add it}@postgres:5432/kuber?sslmode=verify-full
+      NATS_URL: tls://nats:4222
+      NATS_TLS_CA: /certs/ca.crt
+      NATS_TOKEN: ${NATS_TOKEN:?missing}
+      # Replay protection shared by every core instance: accepted request nonces live in Valkey (TLS,
+      # verified against the local CA via NODE_EXTRA_CA_CERTS). Unset = in-process, one instance only.
+      VALKEY_URL: rediss://valkey:6379
+      VALKEY_PASSWORD: ${VALKEY_PASSWORD:?missing}
+      NODE_EXTRA_CA_CERTS: /certs/ca.crt
+      TLS_CERT_FILE: /certs/server.crt
+      TLS_KEY_FILE: /run/kuber/server.key          # copied in by deploy/core-entrypoint.sh
+      KUBER_REQUIRE_TLS: "true"
+      KUBER_MASTER_KEY_FILE: /run/kuber/master.keys
+      CELL_ID: local-1
+      PORT: "8080"
+      # ORG-08: each workspace enters its own model provider and key on Settings → Admin. The keys below are the
+      # platform's own and serve a workspace that has none only when KUBER_LLM_PLATFORM_FALLBACK=on.
+      KUBER_ZTE_TENANTS: ${KUBER_ZTE_TENANTS:-}
+      KUBER_LLM_PLATFORM_FALLBACK: ${KUBER_LLM_PLATFORM_FALLBACK:-off}
+      # Each workspace's own provider runs under that workspace's own processing approval (Settings → Admin);
+      # KUBER_LLM_PROCESSING_APPROVED below governs only the platform's model. "off" forbids workspace providers.
+      KUBER_LLM_TENANT_PROVIDERS: ${KUBER_LLM_TENANT_PROVIDERS:-on}
+      # ORG-08/09: allow a workspace to point at a private address (self-hosted Ollama, a LAN mail relay). Off.
+      KUBER_INTEGRATIONS_ALLOW_PRIVATE: ${KUBER_INTEGRATIONS_ALLOW_PRIVATE:-false}
+      # Copilot model (optional). Without both, the canvas uses Kuber's deterministic router.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      KUBER_LLM_MODEL: ${KUBER_LLM_MODEL:-}
+      KUBER_LLM_CLASSIFY: ${KUBER_LLM_CLASSIFY:-off}
+      KUBER_LLM_CLASSIFY_MODEL: ${KUBER_LLM_CLASSIFY_MODEL:-}
+      # Document understanding (design 13.10): off by default — sends a whole document image, not masked text.
+      KUBER_LLM_DOCUMENTS: ${KUBER_LLM_DOCUMENTS:-off}
+      KUBER_LLM_DOCUMENTS_MODEL: ${KUBER_LLM_DOCUMENTS_MODEL:-}
+      # TAGOF Domain 12: model processing needs a recorded decision, <approver>:<YYYY-MM-DD>:<data-location>
+      # (e.g. system_owner:asha:2026-09-25:us). Without it no book data is sent to a model. See agent/dependencies.md.
+      KUBER_LLM_PROCESSING_APPROVED: ${KUBER_LLM_PROCESSING_APPROVED:-}
+      # Speech is independently opt-in. These keys are separate from agent-mw's model credentials.
+      OPENAI_API_KEY: ${KUBER_VOICE_OPENAI_API_KEY:-}
+      SARVAM_API_KEY: ${KUBER_VOICE_SARVAM_API_KEY:-}
+      KUBER_VOICE_OPENAI_DATA_LOCATION: ${KUBER_VOICE_OPENAI_DATA_LOCATION:-}
+      KUBER_VOICE_SARVAM_DATA_LOCATION: ${KUBER_VOICE_SARVAM_DATA_LOCATION:-}
+      # Agent middleware (services/agent-mw): the copilot's model steps go here, signed with AGENT_MW_SECRET
+      # over TLS verified against the local CA. The core holds no model key on this path (agent design 7.1).
+      INSTANCE_ADMIN_URL: ${INSTANCE_ADMIN_URL:-}
+      INSTANCE_ADMIN_SECRET: ${INSTANCE_ADMIN_SECRET:-}
+      KUBER_INSTANCE_OPERATORS: ${KUBER_INSTANCE_OPERATORS:-[]}
+      KUBER_PLATFORM_OPERATORS: ${KUBER_PLATFORM_OPERATORS:-[]}
+      KUBER_LICENCE_PUBLIC_KEYS: ${KUBER_LICENCE_PUBLIC_KEYS:-}
+      # Community and Premium editions: on refuses Premium work to a workspace without a Premium licence.
+      KUBER_COMMUNITY_EDITION: ${KUBER_COMMUNITY_EDITION:-off}
+      # Fresh tokens one agent task may use before it asks its person to continue (Yes, No or Auto). Empty (the default) sets no limit.
+      KUBER_TASK_TOKEN_BUDGET: ${KUBER_TASK_TOKEN_BUDGET:-}
+      # Subscription checkout (Razorpay). Both keys or neither: without them only enquiries are taken. Never commit them.
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      USD_TO_INR_RATE: ${USD_TO_INR_RATE:-83}
+      CODING_EXECUTOR_URL: http://coding-executor:8090
+      CODING_EXECUTOR_SECRET: ${CODING_EXECUTOR_SECRET:?missing}
+      AGENT_MW_URL: https://agent-mw:8443
+      AGENT_MW_TIMEOUT_MS: ${AGENT_MW_TIMEOUT_MS:-160000}
+      AGENT_MW_SECRET: ${AGENT_MW_SECRET:?run ./scripts/secure-setup.sh to add it}
+      AGENT_MW_CA_FILE: /certs/ca.crt
+      # MCP server for external agents (optional): {"<token>": {"tenant": "...", "book": "main", "principal": "agent:<name>"}}
+      KUBER_MCP_TOKENS: ${KUBER_MCP_TOKENS:-}
+      # External MCP servers the copilot may read from (optional): [{"name": "...", "url": "...", "allow": [...]}]
+      KUBER_MCP_SERVERS: ${KUBER_MCP_SERVERS:-}
+      # The web tier signs every request with this secret; the core refuses unsigned requests (F01).
+      CORE_AUTH_SECRET: ${CORE_AUTH_SECRET:?run ./scripts/secure-setup.sh to add it}
+      # Passkeys: the relying party is the web origin the browser sees.
+      WEBAUTHN_ORIGIN: ${WEBAUTHN_ORIGIN:-http://localhost:3000}
+      WEBAUTHN_RP_ID: ${WEBAUTHN_RP_ID:-localhost}
+      # Development sign-in without a passkey: off unless set to "true" (and refused in production).
+      KUBER_DEV_SIGNIN: ${KUBER_DEV_SIGNIN:-false}
+      # Demo workspaces anyone may explore as the shared guest Superuser, no passkey: "<tenant>=<label>,..." (same value for web). Empty: off.
+      KUBER_GUEST_WORKSPACES: ${KUBER_GUEST_WORKSPACES:-}
+      # ORG-07/09 account mail. Each workspace sets its own MSG91 or SMTP on Settings → Admin; these are the platform's
+      # own service, used for a workspace without one unless KUBER_MAIL_PLATFORM_FALLBACK=off. Neither: the sign-in
+      # page says reset by email is not set up, and identity-cli recover still works.
+      KUBER_MAIL_PLATFORM_FALLBACK: ${KUBER_MAIL_PLATFORM_FALLBACK:-on}
+      # ORG-14: with platform mail, self sign-up starts with an emailed link, so one address does not silently get
+      # a second workspace. "off" keeps the direct sign-up (use it until mail delivery has been checked).
+      KUBER_SIGNUP_EMAIL_FIRST: ${KUBER_SIGNUP_EMAIL_FIRST:-on}
+      # Demo organisations ask for contact details and an emailed code first; confirmed visitors are reported to this address.
+      KUBER_DEMO_CONTACT: ${KUBER_DEMO_CONTACT:-on}
+      # WhatsApp for the demo code (apps/core/src/whatsapp.ts): the integrated number and the approved Authentication template.
+      KUBER_MSG91_WA_NUMBER: ${KUBER_MSG91_WA_NUMBER:-}
+      KUBER_MSG91_WA_TEMPLATE: ${KUBER_MSG91_WA_TEMPLATE:-}
+      KUBER_MSG91_WA_LANGUAGE: ${KUBER_MSG91_WA_LANGUAGE:-en}
+      KUBER_MSG91_WA_NAMESPACE: ${KUBER_MSG91_WA_NAMESPACE:-}
+      KUBER_CONTACT_EMAIL: ${KUBER_CONTACT_EMAIL:-crew@qkuber.com}
+      # ORG-10: minutes between reads of each workspace's approved mailbox for bank alerts (0 switches the timer off).
+      KUBER_MAILBOX_POLL_MINUTES: ${KUBER_MAILBOX_POLL_MINUTES:-15}
+      KUBER_MSG91_API_KEY: ${KUBER_MSG91_API_KEY:-}
+      KUBER_MSG91_EMAIL_FROM: ${KUBER_MSG91_EMAIL_FROM:-}
+      KUBER_MSG91_EMAIL_TEMPLATE_ID: ${KUBER_MSG91_EMAIL_TEMPLATE_ID:-}
+      KUBER_SMTP_URL: ${KUBER_SMTP_URL:-}
+      KUBER_MAIL_FROM: ${KUBER_MAIL_FROM:-}
+      # Where emailed links point (default: WEBAUTHN_ORIGIN).
+      KUBER_PUBLIC_URL: ${KUBER_PUBLIC_URL:-}
+      # AGT-40 work memory (Agent Memory Core): off unless the engine was built and engine.json provisioned.
+      KUBER_MEMORY_ENGINE_BIN: /opt/memory-engine/memories-engine
+      KUBER_MEMORY_CONFIG: /run/kuber/memory/engine.json
+      KUBER_MEMORY_TOKEN_FILE: /run/kuber/memory/workload.token
+      NODE_ENV: production
+      KUBER_REVIEW_QUEUE: /review-queue
+    volumes:
+      - ${KUBER_HOME:?missing}/master.keys:/kuber/master.keys:ro
+      - ${KUBER_HOME:?missing}/certs:/certs:ro
+      # AGT-40 work memory: the engine's configuration and workload token (absent: work memory is off).
+      - ${KUBER_HOME:?missing}/memory:/kuber/memory:ro
+      # AGT-22: proposed changes' test runs go to the review runner through this folder.
+      - review-queue:/review-queue
+    tmpfs: ["/run/kuber:size=1m,mode=0700"]    # keys live in memory only
+    ports: ["127.0.0.1:8080:8080"]      # HTTPS; the browser talks only to web
+    depends_on:
+      postgres: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+      nats: { condition: service_started }
+      valkey: { condition: service_started }
+    networks: [default, agent, coding, instance]
+    restart: unless-stopped
+
+  # Agent middleware: DSPy reasoning programs and the only holder of model keys (agent design 7.1).
+  # Reasoning only: no database, broker, cache or tool credentials are given to it. Reachable only from
+  # the core on the internal `agent` network; no published port. Outbound only to the model provider
+  # (llm-egress). Every call must carry a KH1 assertion signed with AGENT_MW_SECRET, and no model is
+  # called until KUBER_LLM_PROCESSING_APPROVED records a processing decision (TAGOF Domain 12).
+  agent-mw:
+    build: { context: ., dockerfile: services/agent-mw/Dockerfile }
+    environment:
+      <<: *need
+      AGENT_MW_SECRET: ${AGENT_MW_SECRET:?run ./scripts/secure-setup.sh to add it}
+      AGENT_MW_TLS_CERT: /certs/agent-mw.crt
+      AGENT_MW_TLS_KEY: /run/agent-mw/tls.key       # copied in by deploy/agent-mw-entrypoint.sh
+      # Provider-agnostic DSPy model string (anthropic/..., openai/..., ollama_chat/...). Unset = 503 model_not_configured.
+      AGENT_MW_MODEL: ${AGENT_MW_MODEL:-openai/gpt-6.2-sol}
+      AGENT_MW_FALLBACK_MODEL: ${AGENT_MW_FALLBACK_MODEL:-anthropic/claude-sonnet-5-5}
+      KUBER_LLM_PROCESSING_APPROVED: ${KUBER_LLM_PROCESSING_APPROVED:-}
+      KUBER_ZTE_TENANTS: ${KUBER_ZTE_TENANTS:-}
+      AGENT_MW_REQUIRE_ARTIFACTS: ${AGENT_MW_REQUIRE_ARTIFACTS:-false}
+      # ORG-08: true = serve only calls that carry the workspace's own provider (no platform model for anyone).
+      AGENT_MW_TENANT_PROVIDERS_ONLY: ${AGENT_MW_TENANT_PROVIDERS_ONLY:-false}
+      KUBER_LLM_TENANT_PROVIDERS: ${KUBER_LLM_TENANT_PROVIDERS:-on}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      # One model step; a large planning step on a long task can take 20-40 s. The core client waits a little longer.
+      AGENT_MW_TIMEOUT_S: ${AGENT_MW_TIMEOUT_S:-150}
+      AGENT_MW_MAX_TOKENS: "16000"
+      # Effort of step calls: low, medium or high. Empty (the default) sends none.
+      AGENT_MW_STEP_EFFORT: ${AGENT_MW_STEP_EFFORT:-}
+      # Both are off unless set: 0 or empty means no limit. A workspace Admin sets that workspace's daily allowance.
+      AGENT_MW_RATE_PER_MINUTE: ${AGENT_MW_RATE_PER_MINUTE:-0}
+      AGENT_MW_BUDGET_DB: /var/lib/kuber-agent-mw/budget.sqlite3
+      AGENT_MW_TOKENS_PER_DAY: ${AGENT_MW_TOKENS_PER_DAY:-0}
+    volumes:
+      - ${KUBER_HOME:?missing}/certs/ca.crt:/certs/ca.crt:ro
+      - ${KUBER_HOME:?missing}/certs/agent-mw.crt:/certs/agent-mw.crt:ro
+      - ${KUBER_HOME:?missing}/certs/agent-mw.key:/certs/agent-mw.key:ro
+      - agent-mw-budget:/var/lib/kuber-agent-mw
+    read_only: true
+    tmpfs: ["/run/agent-mw:size=1m,mode=0700", "/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, FOWNER, SETUID, SETGID, DAC_OVERRIDE]   # entrypoint only: copy and chmod the key, then setpriv drops all
+    security_opt: ["no-new-privileges:true"]
+    networks: [agent, llm-egress]
+    restart: unless-stopped
+
+  instance-admin:
+    image: kuber-coding-runtime
+    profiles: ["instance-admin"]
+    command: ["node", "services/coding/instance-admin.mjs"]
+    environment:
+      INSTANCE_ADMIN_SECRET: ${INSTANCE_ADMIN_SECRET:-}
+      # Instance administration acts only on this Compose project's containers (Kuber itself, never other stacks on the host).
+      INSTANCE_PROJECT: ${INSTANCE_PROJECT:-kuber}
+      KUBER_INSTANCE_OPERATORS: ${KUBER_INSTANCE_OPERATORS:-[]}
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock", "instance-control:/data"]
+    networks: [instance]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    healthcheck: {test: ["CMD", "node", "-e", "fetch('http://localhost:8091/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"], interval: 10s, timeout: 5s, retries: 10}
+
+  coding-tests:
+    image: kuber-core
+    profiles: ["tools"]
+    entrypoint: ["npx", "vitest", "run", "tests/live/coding-executor.live.test.ts"]
+    environment:
+      <<: *core-env
+      OPENAI_API_KEY: ""
+      SARVAM_API_KEY: ""
+      CODING_EXECUTOR_URL: http://coding-executor:8090
+      KUBER_CODING_INTEGRATION: "1"
+      KUBER_LIVE_LLM_APPROVED: ${KUBER_LIVE_LLM_APPROVED:-0}
+      TEST_DATABASE_ADMIN_URL: postgres://kuber:${PG_PASSWORD:?missing}@postgres:5432/postgres?sslmode=verify-full
+      TEST_APP_DB_PASSWORD: ${APP_DB_PASSWORD:?missing}
+      TEST_SYSTEM_DB_PASSWORD: ${SYSTEM_DB_PASSWORD:?missing}
+    volumes: ["${KUBER_HOME:?missing}/certs/ca.crt:/certs/ca.crt:ro", "./requirements/evidence:/app/requirements/evidence"]
+    networks: [default, coding]
+    depends_on: {coding-executor: {condition: service_healthy}, postgres: {condition: service_healthy}}
+
+  # AGT-22 review runner: runs a proposed change's test command against this instance's source with the change
+  # applied, the installed packages and a throwaway database. Same image as core, but no secrets, no keys and no
+  # network except its own test database; the test runs as an unprivileged user that cannot read the queue.
+  review-runner:
+    build:
+      context: .
+      additional_contexts:
+        amc: ${KUBER_AMC_SRC:-./deploy/amc-none}
+    entrypoint: ["node", "services/review/runner.mjs"]
+    command: []
+    user: "0:0"
+    environment:
+      REVIEW_QUEUE: /queue
+      REVIEW_JOB_UID: "65534"
+      TEST_DATABASE_ADMIN_URL: postgres://kuber@review-db:5432/postgres
+      KUBER_REPORT_PYTHON: /usr/bin/python3
+    volumes: ["review-queue:/queue"]
+    networks: [review]
+    read_only: true
+    tmpfs: ["/tmp:size=2g,mode=1777"]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID, KILL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 512
+    mem_limit: 3g
+    cpus: 2
+    healthcheck: {disable: true}
+    depends_on: {review-db: {condition: service_healthy}}
+    restart: unless-stopped
+
+  # Throwaway PostgreSQL for review test runs only: data in memory, reachable only from the review runner.
+  review-db:
+    image: postgres:16
+    environment: {POSTGRES_USER: kuber, POSTGRES_HOST_AUTH_METHOD: trust}
+    tmpfs: ["/var/lib/postgresql/data:size=1g"]
+    networks: [review]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U kuber"], interval: 5s, retries: 20}
+    restart: unless-stopped
+
+  dependency-installer:
+    build: {context: ., dockerfile: services/coding/Dockerfile, target: dependency-tools}
+    image: kuber-dependency-tools
+    volumes: ["coding-tools:/opt/kuber-tools"]
+    networks: [package-egress]
+    read_only: true
+    tmpfs: ["/tmp:size=128m,mode=1777", "/root:size=32m,mode=0700"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    healthcheck: {test: ["CMD", "node", "--version"], interval: 30s, timeout: 5s, retries: 5}
+
+  coding-web:
+    image: kuber-coding-runtime
+    command: ["node", "services/coding/web.mjs"]
+    environment:
+      CODING_EXECUTOR_SECRET: ${CODING_EXECUTOR_SECRET:?run ./scripts/secure-setup.sh}
+    networks: [coding, web-egress]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    restart: unless-stopped
+    healthcheck: {test: ["CMD", "node", "-e", "fetch('http://localhost:8091/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"], interval: 10s, timeout: 5s, retries: 5}
+
+  coding-model-init:
+    image: ollama/ollama@sha256:dea72d1e22270fe095b68fdf756d2b489d615643c5a2eaebbc5f569181e322d8
+    entrypoint: ["/bin/sh", "-ec"]
+    command: ["ollama serve >/tmp/ollama.log 2>&1 & server=$$!; trap 'kill $$server' EXIT; until ollama list >/dev/null 2>&1; do sleep 1; done; ollama pull qwen2.5-coder:3b"]
+    volumes: ["coding-models:/root/.ollama"]
+    restart: "no"
+
+  coding-model:
+    image: ollama/ollama@sha256:dea72d1e22270fe095b68fdf756d2b489d615643c5a2eaebbc5f569181e322d8
+    environment: {OLLAMA_NUM_PARALLEL: "1", OLLAMA_MAX_LOADED_MODELS: "1"}
+    volumes: ["coding-models:/root/.ollama"]
+    networks: [coding]
+    mem_limit: 4g
+    cpus: 3
+    depends_on: {coding-model-init: {condition: service_completed_successfully}}
+    healthcheck: {test: ["CMD", "ollama", "list"], interval: 10s, timeout: 5s, retries: 20}
+    restart: unless-stopped
+
+  coding-sandbox:
+    build: {context: ., dockerfile: services/coding/Dockerfile}
+    image: kuber-coding-runtime
+    command: ["node", "services/coding/sandbox.mjs"]
+    network_mode: none
+    # Plugin store: sidecars Kuber develops, kept on the host in the project's plugins/ folder (gitignored), owned by the
+    # host user who owns that folder. Only this worker mounts it; job users cannot read it (services/coding/plugins.mjs).
+    volumes: ["coding-queue:/queue", "coding-tools:/opt/kuber-tools:ro", "${KUBER_PLUGINS_DIR:-./plugins}:/plugins"]
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    shm_size: 256m
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, SETUID, SETGID, KILL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 100
+    mem_limit: 1g
+    cpus: 2
+    restart: unless-stopped
+
+  coding-executor:
+    image: kuber-coding-runtime
+    command: ["node", "--experimental-strip-types", "services/coding/executor.mjs"]
+    environment:
+      CODING_EXECUTOR_SECRET: ${CODING_EXECUTOR_SECRET:?run ./scripts/secure-setup.sh}
+      CODING_MODEL_URL: http://coding-model:11434
+      CODING_MODEL: qwen2.5-coder:3b
+    volumes: ["coding-queue:/queue", "coding-data:/data"]
+    networks: [coding]
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on: {coding-model: {condition: service_healthy}, coding-sandbox: {condition: service_started}}
+    healthcheck: {test: ["CMD", "node", "-e", "fetch('http://localhost:8090/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"], interval: 10s, timeout: 5s, retries: 20}
+    restart: unless-stopped
+
+  web:
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    environment:
+      CORE_URL: https://core:8080
+      NODE_EXTRA_CA_CERTS: /certs/ca.crt
+      ORIGIN: http://localhost:3000
+      SESSION_SECRET: ${SESSION_SECRET:?missing}
+      CORE_AUTH_SECRET: ${CORE_AUTH_SECRET:?run ./scripts/secure-setup.sh to add it}
+      KUBER_DEV_SIGNIN: "false"
+      KUBER_GUEST_WORKSPACES: ${KUBER_GUEST_WORKSPACES:-}
+    volumes: ["${KUBER_HOME:?missing}/certs/ca.crt:/certs/ca.crt:ro"]
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      core: { condition: service_started }
+    restart: unless-stopped
+
+  # Operator commands: ./kuber run --rm tools <command>   (see apps/core/src/keys-cli.ts)
+  tools:
+    build:
+      context: .
+      additional_contexts:
+        amc: ${KUBER_AMC_SRC:-./deploy/amc-none}
+      args:
+        INSTALL_PG_CLIENT: "true"
+    profiles: ["tools"]
+    entrypoint: ["npx", "tsx", "apps/core/src/keys-cli.ts"]
+    user: "0:0"                                     # operator tool: reads and rewrites the mounted key file
+    environment:
+      <<: *core-env
+      OPENAI_API_KEY: ""
+      SARVAM_API_KEY: ""
+      # Operator tool: runs with the owner connection (not given to the core).
+      MIGRATION_URL: postgres://kuber:${PG_PASSWORD:?missing}@postgres:5432/kuber?sslmode=verify-full
+      APP_ROLE: kuber_app
+      KUBER_MASTER_KEY_FILE: /kuber/master.keys
+      # Work memory (AGT-40) is sealed with the engine's own keys, so shred, purge-shredded, reapply-shreds and
+      # verify reach into its database, named in engine.json.
+      KUBER_MEMORY_CONFIG: /kuber/memory/engine.json
+    volumes:
+      - ${KUBER_HOME:?missing}:/kuber              # read-write: rotate-master rewrites master.keys
+      - ${KUBER_HOME:?missing}/certs:/certs:ro
+    depends_on:
+      postgres: { condition: service_healthy }
+
+networks:
+  default: {}
+  coding: { internal: true }
+  instance: { internal: true }
+  # review runner <-> its test database only: no route out, no other service.
+  review: { internal: true }
+  # core <-> agent-mw only; internal: no route out of it.
+  agent: { internal: true }
+  # agent-mw's outbound path to the model provider; nothing else joins it.
+  llm-egress: {}
+  package-egress: {}
+  web-egress: {}
+
+volumes:
+  review-queue: {}
+  agent-mw-budget: {}
+  coding-tools: {}
+  instance-control: {}
+  coding-models: {}
+  coding-queue: {}
+  coding-data: {}
+  pgdata: {}
+  natsdata: {}

@@ -1,0 +1,9 @@
+{
+  "name": "@kuber/tally-connector",
+  "license": "CC-BY-NC-4.0",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reads Tally on this PC (export requests only) and sends it to Kuber over outbound HTTPS. No dependencies beyond Node.",
+  "bin": { "tally-connector": "./src/cli.ts" }
+}

@@ -1,0 +1,19 @@
+# VM only: publish Kuber at https://qkuber.com through the VM's Caddy (Let's Encrypt).
+# Web and core listen only on the Caddy network's gateway 172.18.0.1 (not routable from outside);
+# Caddy sends /v1/* and /device/* (the iPhone's calls) to core and everything else to web.
+services:
+  core:
+    ports: !override ["172.18.0.1:8080:8080"]
+    environment:
+      WEBAUTHN_ORIGIN: https://qkuber.com
+      WEBAUTHN_RP_ID: qkuber.com
+      # Rate limits: the client address comes from Caddy's X-Forwarded-For (Docker bridge networks only).
+      KUBER_TRUST_PROXY: 127.0.0.1,172.16.0.0/12
+  web:
+    ports: !override ["172.18.0.1:3000:3000"]
+    environment:
+      ORIGIN: https://qkuber.com
+      KUBER_DEVICE_CORE_URL: https://qkuber.com
+      # Rate limits per visitor: Caddy puts the client address last in X-Forwarded-For.
+      ADDRESS_HEADER: X-Forwarded-For
+      XFF_DEPTH: "1"

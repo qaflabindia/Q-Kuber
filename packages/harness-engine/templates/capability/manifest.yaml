@@ -1,0 +1,50 @@
+schema_version: "1"
+id: template.sum_minor_units
+version: "0.1.0"
+status: template
+owner: null
+purpose: Example exact aggregation contract; replace before installation
+requirements: []
+artifacts:
+  specification: SPEC.md
+  schemas:
+    - schemas/input.schema.json
+    - schemas/output.schema.json
+  fixtures: tests.yaml
+  instructions: INSTRUCTIONS.md
+  generation: INSTALL.md
+  verification: VERIFY.md
+  evolution: evolution.yaml
+execution:
+  planning: llm_orchestrated
+  implementation: generated # declarative | generated | existing | external
+  generation_location: isolated_build
+  runtime_code_generation: isolated_candidate # Only after an enabled evolution envelope is authorized.
+  model_required: false # Exact-sum example needs no runtime model.
+  on_model_unavailable: deterministic_tools_only
+dependencies:
+  kernel_contract: null # Pin exact compatible release at resolution.
+  capabilities: []
+  tools: []
+  content: []
+authority:
+  class: read
+  operations: []
+  effects: []
+  network_destinations: []
+  data_scope: caller_authorized_context
+limits:
+  max_records: 1000
+  max_model_steps: 0
+  timeout_ms: 1000
+release:
+  source_commit: null
+  lockfile: null # Exact dependency and artifact digests, produced during build.
+  evidence: null
+  approved_by: []
+harness:
+  interface_version: "1"
+  parent: null # Exact parent ID/version/digest for a specialist.
+  lineage_lock: null
+  editable_seams: []
+  selection: installed_catalogue

@@ -1,0 +1,23 @@
+# SFTP drop for customers who cannot install the Tally connector (S6). Key login only, no shell, no password, no forwarding.
+# Each customer drop account is chrooted to its own project folder (see README.md). DRAFT: not deployed; nothing here opens a port.
+Port 22
+Protocol 2
+HostKey /etc/ssh/keys/ssh_host_ed25519_key
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+AllowTcpForwarding no
+X11Forwarding no
+PermitTunnel no
+AllowAgentForwarding no
+MaxAuthTries 3
+LoginGraceTime 20
+ClientAliveInterval 60
+LogLevel VERBOSE
+
+Match Group kuberdrop
+    ChrootDirectory /drop/%u
+    ForceCommand internal-sftp -u 0027 -P remove,rmdir,rename,symlink,link,setstat,fsetstat,mkdir
+    AuthorizedKeysFile /etc/ssh/authorized/%u

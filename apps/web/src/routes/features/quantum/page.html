@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Q-Kuber: AI accounting software, with you in charge</title>
+<meta name="description" content="Q-Kuber is AI accounting software. It reads statements and bills, drafts double-entry books in any currency, reports under IFRS, US GAAP or Ind AS, and handles India's GST and TDS.">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://qkuber.com/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/quantum-landing/landing.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="tags" aria-hidden="true">
+  <div class="tag best" id="tagBest"><b>Best run</b><span id="tagCost"></span></div>
+  <div class="tag axis" id="tagX">More cash used →</div>
+  <div class="tag axis" id="tagY">↑ Less cost left</div>
+  <div class="tag axis rose" id="tagWall">Your cash limit</div>
+  <div class="tag peek" id="tagHover"></div>
+  <div class="qtags" id="qtags"></div>
+</div>
+
+<header class="bar">
+  <a class="brand" href="/"><img class="logo" src="/mark-dark.png" width="38" height="38" alt="">Q-Kuber <em>Quantum</em></a>
+  <nav aria-label="Site">
+    <a class="more" href="#covers">What it covers</a>
+    <a class="more" href="#india">India</a>
+    <a href="/blog">Blog</a>
+    <a class="more" href="/help">Help</a>
+    <a class="ghost" href="#start" data-auth="signin">Sign in</a>
+    <a class="btn more" href="#start" data-auth="register">Create your workspace</a>
+  </nav>
+</header>
+
+<nav class="dots" aria-label="Sections">
+  <a href="#s0" aria-label="Start"></a><a href="#s1" aria-label="Encoding"></a><a href="#sw" aria-label="The circuit"></a><a href="#s2" aria-label="Live example"></a><a href="#s3" aria-label="Guardrails"></a><a href="#s4" aria-label="Status"></a>
+</nav>
+
+<main id="main">
+  <section class="scene hero" id="s0">
+    <div class="copy">
+      <p class="eyebrow">The quantum accountant</p>
+      <h1>Every way to pay.<br><span>Weighed.</span></h1>
+      <p class="lead">Q-Kuber is AI accounting: it reads your statements and bills and drafts the books, and you decide what posts.</p>
+      <p class="lead">Twelve bills can be paid in 4,096 different ways. Fifty bills, in more than a thousand million million. Q-Kuber Quantum turns that choice into one recommendation you can read, check and approve.</p>
+      <p class="actions"><a class="btn" href="#start" data-auth="register">Create your workspace</a><a class="ghost" href="#how">See how it works</a><a class="ghost" href="#s2">Watch 4,096 choices resolve</a></p>
+    </div>
+    <!--auth-->
+  </section>
+
+  <section class="scene" id="s1">
+    <div class="copy">
+      <p class="eyebrow">Angle embedding</p>
+      <h2>A fact from your books becomes a direction.</h2>
+      <p>Each value turns one qubit. A bill paid early points one way; a bill months overdue points the other; everything between is a blend of the two. That blend is what physicists call superposition.</p>
+      <div class="panel">
+        <label for="days">Days overdue <output id="daysOut">30</output></label>
+        <input id="days" type="range" min="-30" max="180" value="30">
+        <dl class="readout">
+          <div><dt>Angle θ</dt><dd id="theta">0.90 rad</dd></div>
+          <div><dt>Chance of reading “1”</dt><dd id="prob">19%</dd></div>
+        </dl>
+        <p class="fine">θ = π × (days + 30) ÷ 210. The scale is fixed, so the same bill gets the same angle every day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="sw">
+    <div class="copy">
+      <p class="eyebrow">Eight qubits</p>
+      <h2>Eight facts, woven together.</h2>
+      <p>Each fact about a bill turns one qubit. Then each qubit is linked to its neighbour, so the model can weigh facts in pairs, and each is turned once more. This is the circuit behind our candidate late-payment model.</p>
+      <div class="panel">
+        <div class="picks" role="group" aria-label="Sample bill" id="picks"></div>
+        <ul class="facts" id="facts"></ul>
+        <p class="fine">Sample bills. In our tests this circuit has not yet beaten a well-tuned classical model, so its scores are recorded, not shown to you as advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene demo" id="s2">
+    <div class="copy">
+      <p class="eyebrow">Live in your browser</p>
+      <h2>4,096 payment runs. One stands out.</h2>
+      <p>Each point is one way to pay these sample bills. Move the cash, hold a bill back, or point at any dot to see what it pays.</p>
+      <div class="panel">
+        <label for="cash">Cash you can use <output id="cashOut"></output></label>
+        <input id="cash" type="range" min="150000" max="1250000" step="5000" value="600000">
+        <ul class="bills" id="bills"></ul>
+        <div class="weigh"><button type="button" id="weigh">Weigh all 4,096</button><span id="count"></span></div>
+        <div class="verdict" aria-live="polite">
+          <div class="pick"><span>Best of all runs</span><strong id="bestCost"></strong><small id="bestPaid"></small></div>
+          <div class="rule"><span>MSME first, then due date</span><strong id="ruleCost"></strong><small id="rulePaid"></small></div>
+          <p id="say"></p>
+        </div>
+        <ul class="legend"><li class="gold">Best run</li><li class="white">Usual rule</li><li class="cyan">Allowed</li><li class="rose">Over your cash</li><li class="violet">Breaks a rule</li></ul>
+        <p class="fine">Invented bills. “Cost” is late fees and lost discounts from leaving a bill unpaid this week, plus ₹1,500 when two bills of one supplier both wait. An ordinary computer checks every run; no quantum computer is involved.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="s3">
+    <div class="copy">
+      <p class="eyebrow">Guardrails</p>
+      <h2>An engine proposes. It never pays.</h2>
+      <p>How the module is designed to work.</p>
+      <ol class="rings">
+        <li><b>Checked to the paisa.</b> A separate exact check rejects any answer that breaks a rule, whichever engine produced it.</li>
+        <li><b>Approved by a person.</b> The result becomes a draft. Someone else approves it, as today.</li>
+        <li><b>Private by default.</b> Nothing leaves your workspace without your yes. Outside engines see numbered items and rounded amounts, never names or GSTINs.</li>
+        <li><b>No engine is assumed.</b> Classical first. Simulators next. Quantum processors from any provider, only when you ask.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="scene" id="s4">
+    <div class="copy">
+      <p class="eyebrow">Where it stands</p>
+      <h2>Quantum has to earn its place.</h2>
+      <p>In our first tests on synthetic data, well-tuned classical models did as well or better. So quantum models run beside them, scored and recorded, until the evidence says otherwise.</p>
+      <div class="status">
+        <div><h3>Working today</h3><ul><li>Payment run planner</li><li>Exact search on ordinary computers</li><li>Exact check of the result</li><li>Premium access</li></ul></div>
+        <div><h3>Still being built</h3><ul><li>Audit sample and collections</li><li>Quantum simulators and providers</li><li>Late-payment and anomaly models</li></ul></div>
+      </div>
+      <p class="actions"><a class="btn" href="#start" data-auth="register">Create your workspace</a><a class="ghost" href="/help/quantum">Getting started and documentation</a></p>
+      <p class="fine">Q-Kuber, by QAF Lab India. Nothing on this page is an offer of performance.</p>
+    </div>
+  </section>
+  <!--featured-->
+  <section class="plain" id="how">
+    <h2>From paperwork to finished books</h2>
+    <div class="grid"><div><h4>Bring in the paperwork</h4><p>Upload a bank statement, or photograph a bill. Q-Kuber checks that the totals agree and skips anything it has already seen.</p></div><div><h4>Q-Kuber drafts the entries</h4><p>Each line becomes a double-entry draft against your own accounts. Correct one and Q-Kuber learns the rule for next time.</p></div><div><h4>You decide what posts</h4><p>Your policy says which routine entries Q-Kuber may post by itself. Everything else waits for a person, with the balances before and after.</p></div></div>
+    <figure class="panel entry"><figcaption>Example: a supplier bill in euros, for books kept in US dollars</figcaption><table><thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th></tr></thead><tbody><tr><th scope="row">Cloud hosting (€2,000.00 at 1.0800)</th><td>$2,160.00</td><td></td></tr><tr><th scope="row">Supplier, Berlin (€2,000.00 at 1.0800)</th><td></td><td>$2,160.00</td></tr></tbody><tfoot><tr><th scope="row">Balanced to the cent</th><td>$2,160.00</td><td>$2,160.00</td></tr></tfoot></table><p class="fine">Nothing posts until you approve it.</p></figure>
+  </section>
+
+  <section class="plain" id="covers">
+    <h2>What Q-Kuber covers</h2>
+    <div class="grid"><div><h4>Any currency</h4><p>Foreign-currency transactions at the rate in force, from a rates table with sources and approvals, and statements presented in another currency when you need them.</p></div><div><h4>Your reporting standard</h4><p>Financial statements laid out under IFRS, US GAAP, UK GAAP (FRS 102) or Indian AS and Ind AS, with a cash flow statement.</p></div><div><h4>Money in and out</h4><p>Customer invoices and supplier bills aged by due date, payments in approved batches, and purchase orders matched to receipts and invoices.</p></div><div><h4>Cash and budgets</h4><p>Today's cash by account, a 13-week forecast, and your budget against what you have actually spent.</p></div><div><h4>Stock, assets and loans</h4><p>Stock at FIFO or weighted average, a fixed asset register with depreciation, and loans with their covenants.</p></div><div><h4>Close and report</h4><p>Bank reconciliation, a month-end checklist, then profit and loss, balance sheet and trial balance. Group companies consolidate.</p></div><div><h4>Ask in plain words</h4><p>“What did we spend on rent this quarter?” Q-Kuber answers from your books. Chat can prepare a change, never post one.</p></div></div>
+  </section>
+
+  <section class="plain" id="india">
+    <p class="eyebrow">Made in India</p>
+    <h2>Special features for India</h2>
+    <div class="grid"><div><h4>GST, the way it is filed</h4><p>Tax invoices numbered without gaps in each financial year. CGST and SGST within a state, IGST between states, and exports and SEZ supplies with or without a letter of undertaking.</p></div><div><h4>Input credit you can prove</h4><p>Purchases reconciled to GSTR-2B, so missing and mismatched credit is set aside for follow-up.</p></div><div><h4>TDS from deduction to deposit</h4><p>Tax deducted on the bill, deposited with its challan, and returns tracked to acknowledgement.</p></div><div><h4>Indian books, Indian numbers</h4><p>AS or Ind AS statements, PAN, GSTIN and CIN at setup, and amounts in lakh and crore, exact to the paisa.</p></div></div>
+    <figure class="panel entry"><figcaption>Example: office rent invoice with GST and TDS</figcaption><table><thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th></tr></thead><tbody><tr><th scope="row">Office rent</th><td>₹1,00,000.00</td><td></td></tr><tr><th scope="row">Input CGST 9%</th><td>₹9,000.00</td><td></td></tr><tr><th scope="row">Input SGST 9%</th><td>₹9,000.00</td><td></td></tr><tr><th scope="row">TDS payable on rent (10%)</th><td></td><td>₹10,000.00</td></tr><tr><th scope="row">Rent payable to landlord</th><td></td><td>₹1,08,000.00</td></tr></tbody><tfoot><tr><th scope="row">Balanced to the paisa</th><td>₹1,18,000.00</td><td>₹1,18,000.00</td></tr></tfoot></table><p class="fine">The landlord is owed ₹1,08,000 after ₹10,000 of TDS is withheld.</p></figure>
+  </section>
+
+  <section class="plain" id="questions">
+    <h2>Common questions</h2>
+    <div class="faq"><details><summary>Which countries can use Q-Kuber?</summary><p>Setup knows the registration and tax numbers for India, the United Kingdom, the United States, Singapore, the UAE, Australia, Canada, and any other country can be set up with its own. Reporting follows IFRS, US GAAP, UK GAAP or Indian standards.</p></details><details><summary>Can the AI post entries without me?</summary><p>Only the routine ones your policy allows, and you can confirm or correct those afterwards. Anything outside the policy waits for a person to approve it.</p></details><details><summary>Can someone quietly change past entries?</summary><p>No. Every posted entry is chained to the one before it with a SHA-256 hash, and corrections are recorded as new entries. If anything is altered, the ledger check shows it.</p></details><details><summary>Do I need a password?</summary><p>No. You sign in with a passkey: your device's fingerprint, face or screen lock. There is no password to leak or reuse.</p></details><details><summary>Where does my data go when Q-Kuber uses AI?</summary><p>Nowhere until an administrator approves it. Your workspace chooses its own AI provider and the countries where data may be processed.</p></details></div>
+    <p>More answers in the <a href="/help">Help centre</a>.</p>
+  </section>
+
+  <section class="plain end">
+    <h2>Open your books</h2>
+    <p>Start a workspace with a passkey, then import your first statement.</p>
+    <p class="actions"><a class="btn" href="#start" data-auth="register">Create your workspace</a></p>
+  </section>
+</main>
+<footer><span class="by"><img class="logo" src="/mark-dark.png" width="26" height="26" alt="">Q-Kuber by QAF Lab India</span><nav aria-label="Footer"><a href="/blog">Blog</a><a href="/help">Help</a><a href="/privacy">Privacy</a><a href="#start" data-auth="signin">Sign in</a></nav></footer>
+<script src="/quantum-landing/bills.js"></script>
+<script src="/quantum-landing/landing.js"></script>
+<script src="/quantum-landing/signin.js"></script>
+</body>
+</html>

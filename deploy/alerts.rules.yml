@@ -1,0 +1,109 @@
+# Prometheus alert rules for a Kuber cell (design 16.9, "Alerts that wake someone").
+# Scrape GET /metrics on the core with `Authorization: Bearer $KUBER_METRICS_TOKEN`; the endpoint exists only when
+# that variable is set (16 characters or more) and carries aggregates, never tenant, book or person names.
+#
+# Hash-chain and digest verification, signature re-verification and the nightly backup run outside the core; each
+# records its outcome (es.check_status), carried by kuber_check_failing, kuber_check_last_success_timestamp_seconds
+# and kuber_check_last_failure_timestamp_seconds. `ops verify`, `keys verify` and `ops verify-signatures` record on
+# their own; scripts/backup.sh records through `keys record-check backup`.
+#
+# Not covered here, because no metric exposes them yet: a control account that differs from its sub-ledger, and a
+# PostingRejected from a system principal. Each still needs its own signal before this file matches the whole table
+# in the design.
+groups:
+  - name: kuber-cell
+    rules:
+      - alert: KuberMetricsDown
+        expr: up{job="kuber-core"} == 0
+        for: 2m
+        labels: { severity: page }
+        annotations:
+          summary: The core is not answering its metrics scrape
+          detail: Either the core is down or the metrics token is wrong. Posting may have stopped.
+
+      - alert: KuberOutboxStalled
+        expr: kuber_outbox_oldest_pending_age_seconds > 60
+        for: 1m
+        labels: { severity: page }
+        annotations:
+          summary: Recorded events are not reaching the bus
+          detail: The oldest unpublished event is older than 60 seconds, so modules are not hearing about postings.
+
+      - alert: KuberRelayFailing
+        expr: kuber_relay_ok == 0
+        for: 2m
+        labels: { severity: page }
+        annotations:
+          summary: The outbox relay is failing
+          detail: See kuber_relay_consecutive_failures; the core's /healthz shows when it started failing.
+
+      - alert: KuberReadModelStale
+        # Design: projection lag above 2 seconds for 5 minutes. The oldest unprocessed event is the lag a reader sees.
+        expr: kuber_consumer_oldest_unprocessed_age_seconds > 2
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: "A consumer ({{ $labels.consumer }}) is behind, so screens and reports show stale figures"
+          detail: Check kuber_consumer_unprocessed_events for the size of the backlog, then `ops status` for the cause. A single busy tenant is held to one lane per consumer.
+
+      - alert: KuberConsumerBacklogGrowing
+        expr: deriv(kuber_consumer_unprocessed_events[10m]) > 0 and kuber_consumer_unprocessed_events > 1000
+        for: 10m
+        labels: { severity: ticket }
+        annotations:
+          summary: "Consumer {{ $labels.consumer }} is falling further behind"
+          detail: The backlog is above 1,000 events and still growing; sustained writes from one tenant exceed what one lane can process.
+
+      - alert: KuberDeadLetters
+        expr: kuber_dead_letters_open > 0
+        for: 10m
+        labels: { severity: ticket }
+        annotations:
+          summary: "Events {{ $labels.consumer }} gave up on are waiting for a person"
+          detail: Review with `ops dead-letters`, then retry or discard each with a reason.
+
+      - alert: KuberAnchorStalled
+        expr: kuber_anchor_oldest_pending_age_seconds > 900
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: The audit trail is not reaching the distributed ledger
+          detail: An anchor batch has waited more than 15 minutes for the ledger (INT-ANCHOR-01). New events are still recorded and hash-linked, but are not yet anchored outside the database. Check the peer and orderer, then `./kuber run --rm tools anchor-status`.
+
+      - alert: KuberIntegrityCheckFailed
+        expr: kuber_check_failing{check=~"integrity|signatures|gasti"} == 1
+        labels: { severity: page }
+        annotations:
+          summary: "The {{ $labels.check }} check found a problem in the stored history"
+          detail: The last hash-chain/digest verification (integrity) or stored-signature re-verification (signatures), or the GASTI trust-receipt check against the ledger and the agents' DIDs (gasti), failed. Rerun `./kuber run --rm tools verify` or `./kuber run --rm tools ops verify-signatures` or `./kuber run --rm tools gasti-verify --full` and read its PROBLEMS; do not restore over the database until the cause is known.
+
+      - alert: KuberIntegrityCheckNotRun
+        expr: time() - kuber_check_last_success_timestamp_seconds{check="integrity"} > 8 * 86400
+        for: 1h
+        labels: { severity: ticket }
+        annotations:
+          summary: Chain and digest verification has not passed in over a week
+          detail: Either it is not scheduled or it has been failing. Run `./kuber run --rm tools verify` and schedule it at least weekly.
+
+      - alert: KuberGastiWatchdogStopped
+        expr: kuber_check_last_success_timestamp_seconds{check="gasti"} > 0 and time() - kuber_check_last_success_timestamp_seconds{check="gasti"} > 1800
+        for: 10m
+        labels: { severity: page }
+        annotations:
+          summary: The GASTI trust-receipt watchdog has not passed in 30 minutes
+          detail: The core checks agent trust receipts against the event store, the Fabric ledger and the agents' DIDs every 5 minutes. Either it is failing (see KuberIntegrityCheckFailed) or the ledger or the core is down; while the ledger is unreachable, irreversible agent actions are refused. Run `./kuber run --rm tools gasti-status` and `gasti-verify`.
+
+      - alert: KuberBackupFailed
+        expr: kuber_check_failing{check="backup"} == 1
+        labels: { severity: page }
+        annotations:
+          summary: The last backup failed
+          detail: scripts/backup.sh did not produce a backup that decrypts and lists; its partial file is kept as .failed. Fix the cause and run it again today.
+
+      - alert: KuberBackupMissing
+        expr: time() - kuber_check_last_success_timestamp_seconds{check="backup"} > 26 * 3600
+        for: 30m
+        labels: { severity: page }
+        annotations:
+          summary: No verified backup in the last 26 hours
+          detail: The nightly backup has not run, or ran without recording its outcome (the database was unreachable). Run scripts/backup.sh and check the schedule that starts it.

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "event"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "requested",
+            "authorized",
+            "candidate_ready",
+            "validated",
+            "merged",
+            "packaged",
+            "canary",
+            "active",
+            "suspended",
+            "rolled_back",
+            "cancelled",
+            "failed"
+          ]
+        },
+        "event": {
+          "type": "string"
+        },
+        "prior_verified": {
+          "type": "boolean"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tree",
+        "required",
+        "checks"
+      ],
+      "properties": {
+        "tree": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "tree",
+              "outcome"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "tree": {
+                "type": "string"
+              },
+              "outcome": {
+                "enum": [
+                  "passed",
+                  "failed",
+                  "skipped"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

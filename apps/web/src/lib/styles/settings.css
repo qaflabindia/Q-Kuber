@@ -1,0 +1,88 @@
+/*
+ * Settings cards: one layout for every configuration card (Admin settings, business setup).
+ * A card is .panel.sc with a .sc-head, a .sc-body, an optional .sc-facts status strip, a .sc-form whose
+ * fields flow into two columns on a wide card and one on a narrow one, and a .sc-actions footer that spans
+ * the whole card. Long values (principals, dates, approvals) wrap inside their cell; nothing sets the page
+ * wider than the window.
+ */
+.sc { scroll-margin-top: 72px; min-width: 0; }
+.sc + .sc, .sc-section + .sc, .sc + .sc-section { margin-top: var(--gap); }
+.sc-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: var(--card-pad) var(--card-pad) 0; }
+.sc-head h2 { font-size: 22px; }
+.sc-head .sc-tag { font-size: 12px; color: var(--text-3); }
+.sc-body { padding: 12px var(--card-pad) var(--card-pad); display: grid; gap: var(--gap); min-width: 0; }
+.sc-lead { margin: 0; max-width: 78ch; font-size: 13px; color: var(--text-2); line-height: 1.55; }
+
+/* Status strip: label above value; values wrap inside their own cell. */
+.sc-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 14px 24px; margin: 0;
+  padding: 14px 16px; border: 1px solid var(--line-soft); border-radius: var(--r-md); background: var(--ink-0); }
+.sc-facts > div { display: grid; gap: 5px; align-content: start; min-width: 0; }
+.sc-facts dt { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+.sc-facts dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; font-size: 13px; color: var(--text-2); line-height: 1.4; }
+.sc-facts .pill { max-width: 100%; height: auto; min-height: 22px; padding: 2px 9px; white-space: normal; line-height: 1.3; }
+.sc-detail { min-width: 0; overflow-wrap: anywhere; font-size: 12.5px; color: var(--text-2); }
+.sc-detail.faint { color: var(--text-3); }
+.sc .mono, .sc-section .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; overflow-wrap: anywhere; }
+
+/* Form: fields in two columns when the card is wide, one when it is narrow. */
+.sc-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--gap) var(--card-pad); align-items: start; min-width: 0; }
+.sc-form > * { min-width: 0; }
+.sc-full { grid-column: 1 / -1; }
+.sc-form .field { gap: 6px; }
+.sc-form .field label { font-size: 12.5px; }
+.sc-form .field input, .sc-form .field select, .sc-form .field textarea { min-width: 0; }
+.sc-form .field label + input, .sc-form .field input + label, .sc-form .field select + label { margin-top: 0; }
+.sc .hint { font-size: 11.5px; line-height: 1.5; color: var(--text-3); max-width: 78ch; }
+.sc-indent { padding-left: 26px; }
+.sc-key-row { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.sc-key-row input { flex: 1; min-width: 0; }
+.sc-key-row .btn { flex: none; }
+
+/* Groups of switches. */
+.sc-group { margin: 0; min-width: 0; border: 1px solid var(--line-soft); border-radius: var(--r-md); padding: 12px 16px 14px; display: grid; gap: 10px; align-content: start; }
+.sc-group legend { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); padding: 0 6px; margin-left: -6px; }
+.sc-opt { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.45; cursor: pointer; }
+.sc-opt input[type="checkbox"] { margin-top: 1px; }
+.sc-opt.small { font-size: 12.5px; color: var(--text-2); }
+
+/* Footer: the card's actions, right-aligned to the card, with an optional note on the left. */
+.sc-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px;
+  padding-top: 16px; border-top: 1px solid var(--line-soft); }
+.sc-actions .sc-note { flex: 1 1 300px; margin: 0 auto 0 0; font-size: 11.5px; line-height: 1.5; color: var(--text-3); max-width: 70ch; }
+.sc-actions .btn.danger { color: var(--clay); }
+.sc-msg { margin: 0; font-size: 12.5px; overflow-wrap: anywhere; }
+.sc-msg.error { color: var(--clay); }
+
+.sc-banner { margin: 0; padding: 10px 14px; border-radius: var(--r-sm); background: var(--ink-2); font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.sc-banner.clay { background: var(--clay-wash); color: var(--clay); }
+.sc-banner.sage { background: var(--sage-wash); color: var(--sage); }
+
+/* On-this-page navigation for a long settings page: sticky under the top of the window. */
+.sc-toc { position: sticky; top: 0; z-index: 20; margin: 0 0 20px; padding: 10px 0; background: color-mix(in srgb, var(--ink-0) 92%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line-soft); }
+.sc-toc ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.sc-toc ul::-webkit-scrollbar { display: none; }
+.sc-toc a { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line);
+  font-size: 12.5px; font-weight: 600; color: var(--text-2); white-space: nowrap; transition: background .12s var(--ease), color .12s var(--ease), border-color .12s var(--ease); }
+.sc-toc a:hover { background: var(--ink-2); color: var(--text); }
+.sc-toc a[aria-current="true"] { background: var(--brass-wash); border-color: rgb(var(--brass-rgb) / 0.4); color: var(--brass-2); }
+
+@media (max-width: 900px) {
+  .sc-toc { top: calc(56px + env(safe-area-inset-top, 0px)); }
+  .sc { scroll-margin-top: 120px; }
+}
+@media (max-width: 560px) {
+  .sc-head { padding: 16px 16px 0; }
+  .sc-body { padding: 10px 16px 18px; }
+  .sc-facts { padding: 12px; }
+  .sc-actions { justify-content: stretch; }
+  .sc-actions .btn { flex: 1 1 auto; }
+  .sc-indent { padding-left: 0; }
+}
+
+/* Phones: every section link shows (wrapped) instead of hiding off the side; a wrapped menu would cover the page if it stayed pinned. */
+@media (max-width: 600px) {
+  .sc-toc { position: static; }
+  .sc-toc ul { flex-wrap: wrap; overflow: visible; }
+  .sc { scroll-margin-top: 72px; }
+}

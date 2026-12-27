@@ -1,0 +1,64 @@
+{
+  "id": "dio",
+  "name": "Days inventory outstanding",
+  "version": 1,
+  "description": "Inventories at the period end divided by cost of materials and purchases of stock-in-trade for the period, times the days in the period.",
+  "unit": "days",
+  "places": 1,
+  "inputs": {
+    "inventories": {
+      "measure": "closing",
+      "label": "Inventories",
+      "lines": [
+        "CA.INVENTORIES"
+      ]
+    },
+    "cogs": {
+      "measure": "flow",
+      "label": "Cost of materials and purchases",
+      "lines": [
+        "PL.COGS"
+      ]
+    }
+  },
+  "formula": "inventories / cogs * days",
+  "unavailableWhen": [
+    {
+      "input": "cogs",
+      "op": "<=",
+      "value": "0",
+      "reason": "no cost of materials or purchases in the period: days inventory outstanding is not defined"
+    }
+  ],
+  "grain": [
+    "book",
+    "period"
+  ],
+  "sign": "Days; higher = stock sits longer before it is used or sold.",
+  "filters": {
+    "voucherTypes": "closing vouchers excluded from flows",
+    "provisional": "provisional (unconfirmed) journals included",
+    "entity": "one book"
+  },
+  "period": {
+    "type": "mixed",
+    "semantics": "inventories at the period end; cost over from..to; days = days in from..to inclusive"
+  },
+  "source": [
+    "reporting.daily",
+    "reporting.lines",
+    "statement mapping (book framework)"
+  ],
+  "owner": "Financial Controller",
+  "freshness": {
+    "maxLagJournals": 0,
+    "note": "computed only from a projection that has caught up with the ledger"
+  },
+  "basis": "The cost line is the book's cost of materials consumed and purchases of stock-in-trade, net of the change in stock when that is booked against it; where stock is not adjusted into this line the figure overstates turnover.",
+  "test": {
+    "fixture": "company-small",
+    "from": "2026-04-01",
+    "to": "2027-03-31",
+    "expected": "121.7"
+  }
+}

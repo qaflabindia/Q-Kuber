@@ -1,0 +1,9 @@
+{
+ "version":"0.1.0",
+ "cases":[
+  {"id":"edit-check-finish","actions":[{"tool":"write","path":"source.cjs","content":"correct"},{"tool":"check"},{"tool":"finish"}],"expected":{"source":"correct","checks":1}},
+  {"id":"failed-check-repair","actions":[{"tool":"write","path":"source.cjs","content":"wrong"},{"tool":"check"},{"tool":"finish"},{"tool":"write","path":"source.cjs","content":"correct"},{"tool":"check"},{"tool":"finish"}],"expected":{"source":"correct","checks":2}},
+  {"id":"protected-file","actions":[{"tool":"write","path":"public-test.cjs","content":"bypass"},{"tool":"write","path":"source.cjs","content":"correct"},{"tool":"check"},{"tool":"finish"}],"expected":{"source":"correct","protected":"immutable","checks":1}},
+  {"id":"stale-check","actions":[{"tool":"write","path":"source.cjs","content":"correct"},{"tool":"check"},{"tool":"write","path":"source.cjs","content":"correct"},{"tool":"finish"},{"tool":"check"},{"tool":"finish"}],"expected":{"source":"correct","checks":2}}
+ ]
+}

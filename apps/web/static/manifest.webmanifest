@@ -1,0 +1,13 @@
+{
+  "name": "Q-Kuber",
+  "short_name": "Q-Kuber",
+  "description": "Q-Kuber: an event-sourced books of account.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#04060c",
+  "theme_color": "#04060c",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

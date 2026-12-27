@@ -1,0 +1,89 @@
+/*
+ * Fluid layout: sizes follow the screen continuously instead of jumping at breakpoints.
+ *  - type and spacing use clamp(): phone size at 360px, desktop size from about 1200px, in proportion between;
+ *  - grids fill as many columns as fit (auto-fit + minmax(min(100%, …))), so a form is one column on a phone
+ *    and several on a desk without a media query;
+ *  - a table that does not fit its container becomes one card per row (lib/fit-tables.ts adds .stacked and
+ *    labels each cell from its column heading), so no column is ever hidden behind a sideways scroll.
+ * Loaded after app.css. Rules wrapped in :where() have no specificity, so a page's own styles still win.
+ */
+:root {
+  --gutter: clamp(14px, 2vw, 32px);
+  --gap: clamp(10px, 1vw, 14px);
+  --card-pad: clamp(14px, 1.4vw, 20px);
+  --h1: clamp(28px, 1.15rem + 2.6vw, 36px);
+  --h2: clamp(20px, 1rem + 0.8vw, 24px);
+  --h3: clamp(16.5px, 0.95rem + 0.3vw, 18px);
+  --field-min: 13.5rem;
+}
+
+h1 { font-size: var(--h1); }
+h2 { font-size: var(--h2); }
+h3 { font-size: var(--h3); }
+h1, h2, h3, p, li, dd, label { overflow-wrap: anywhere; }
+table.stacked td, table.stacked th { overflow-wrap: anywhere; }
+img, svg, video, canvas { max-width: 100%; }
+
+.panel-head { padding: var(--card-pad) var(--card-pad) 10px; flex-wrap: wrap; gap: 8px 16px; }
+.panel-body { padding: 0 var(--card-pad) var(--card-pad); }
+
+/* Utilities the newer pages use (incidents, report runs, statements). */
+:where(.pad) { padding: var(--card-pad); }
+:where(.panel.pad, .panel.pad + .panel, section.panel) { margin-block: 0 var(--gap); }
+:where(.formgrid) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--field-min)), 1fr)); gap: var(--gap) calc(var(--gap) * 1.25); align-items: end; margin-top: var(--gap); }
+:where(.formgrid) > :where(.wide, textarea, label:has(textarea), .check, button, .btn) { grid-column: 1 / -1; }
+:where(.formgrid) > :where(button, .btn) { justify-self: start; }
+:where(.formgrid label) { display: grid; gap: 6px; font-size: 12px; color: var(--text-2); font-weight: 600; letter-spacing: 0.02em; }
+:where(.formgrid label.check, label.check) { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text); font-weight: 400; }
+:where(.filters) { display: flex; flex-wrap: wrap; align-items: end; gap: var(--gap); margin-bottom: var(--gap); }
+:where(.filters) > :where(label, .field) { display: grid; gap: 6px; flex: 1 1 min(100%, 12rem); font-size: 12px; color: var(--text-2); font-weight: 600; }
+:where(.scroll) { overflow-x: auto; }
+:where(header.top) { margin-bottom: var(--gap); }
+:where(header.top > p) { margin: 6px 0 0; max-width: 85ch; }
+:where(header.top) > :where(.eyebrow) { margin-bottom: 4px; }
+
+/* A button with no class of its own looks like a button, not loose text. */
+:where(main button:not([class]), main [type="submit"]:not([class])) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px;
+  border-radius: 999px; border: 1px solid var(--line-strong); background: var(--ink-2); color: var(--text);
+  font: 600 13.5px/1 var(--sans); cursor: pointer;
+}
+:where(main button:not([class]):hover) { background: var(--ink-3); }
+
+/* Controls inside grids and flex rows may shrink; long values wrap instead of widening the page. */
+:where(input, select, textarea) { min-width: 0; max-width: 100%; }
+:where(.field, label) { min-width: 0; }
+
+/* Touch screens: comfortable targets. */
+@media (pointer: coarse) {
+  .btn { min-height: 40px; }
+  .btn.sm { min-height: 34px; }
+}
+
+/* ------------------------------------------------------------------ tables that do not fit */
+table.stacked { display: block; width: 100%; min-width: 0 !important; border: 0; }
+table.stacked > thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+table.stacked > tbody, table.stacked > tfoot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+table.stacked > tfoot { margin-top: 10px; }
+table.stacked > caption { display: block; text-align: left; margin-bottom: 8px; }
+table.stacked tr { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 2px 12px; padding: 10px 14px; border: 1px solid var(--line-soft); border-radius: var(--r-md); background: var(--ink-2); }
+table.stacked > tfoot tr { background: var(--ink-1); border-color: var(--line); font-weight: 600; }
+table.stacked td, table.stacked th[scope="row"], table.stacked > tbody th, table.stacked > tfoot th {
+  display: grid; grid-template-columns: minmax(5.5rem, 40%) minmax(0, 1fr); align-items: baseline; gap: 12px;
+  padding: 5px 0; border: 0; text-align: left; white-space: normal; min-width: 0; font-size: 14px; letter-spacing: normal; text-transform: none;
+}
+table.stacked td::before, table.stacked > tbody th::before, table.stacked > tfoot th::before {
+  content: attr(data-label); color: var(--text-3); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+}
+/* The first cell names the row: full width, no label. Cells without a heading, or spanning columns, too. */
+table.stacked tr > :first-child, table.stacked td:not([data-label]), table.stacked td[data-label=""], table.stacked td[colspan] {
+  grid-template-columns: minmax(0, 1fr);
+}
+table.stacked tr > :first-child::before, table.stacked td:not([data-label])::before, table.stacked td[data-label=""]::before, table.stacked td[colspan]::before { content: none; }
+table.stacked tr > :first-child { font-weight: 600; font-size: 15px; padding-top: 2px; }
+/* Cards read left to right: page rules that right-align number columns (.r, .num, tfoot) do not apply here. */
+table.stacked td, table.stacked th { text-align: left !important; justify-items: start; white-space: normal !important; }
+table.stacked td > *, table.stacked th > * { min-width: 0; max-width: 100%; }
+table.stacked td.r, table.stacked td.num, table.stacked td.amt, table.stacked td[align="right"] { font-variant-numeric: tabular-nums; }
+table.stacked td:empty { display: none; }
+table.stacked tr.link:hover { background: var(--ink-3); }

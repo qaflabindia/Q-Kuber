@@ -1,0 +1,212 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {
+      "input": {
+        "lines": []
+      },
+      "output": {
+        "rows": [],
+        "totals": {
+          "income": "0",
+          "expense": "0",
+          "surplus": "0"
+        }
+      }
+    },
+    {
+      "input": {
+        "lines": [
+          {
+            "centre": null,
+            "income": "0",
+            "expense": "100"
+          }
+        ]
+      },
+      "output": {
+        "rows": [
+          {
+            "centre": "UNASSIGNED",
+            "income": "0",
+            "expense": "100",
+            "surplus": "-100"
+          }
+        ],
+        "totals": {
+          "income": "0",
+          "expense": "100",
+          "surplus": "-100"
+        }
+      }
+    },
+    {
+      "input": {
+        "lines": [
+          {
+            "centre": "SALES",
+            "income": "10000",
+            "expense": "0"
+          },
+          {
+            "centre": "SALES",
+            "income": "0",
+            "expense": "4000"
+          },
+          {
+            "centre": null,
+            "income": "0",
+            "expense": "1000"
+          }
+        ]
+      },
+      "output": {
+        "rows": [
+          {
+            "centre": "SALES",
+            "income": "10000",
+            "expense": "4000",
+            "surplus": "6000"
+          },
+          {
+            "centre": "UNASSIGNED",
+            "income": "0",
+            "expense": "1000",
+            "surplus": "-1000"
+          }
+        ],
+        "totals": {
+          "income": "10000",
+          "expense": "5000",
+          "surplus": "5000"
+        }
+      }
+    },
+    {
+      "input": {
+        "lines": [
+          {
+            "centre": "A",
+            "income": "9007199254740993999",
+            "expense": "100"
+          },
+          {
+            "centre": "A",
+            "income": "-50",
+            "expense": "-20"
+          },
+          {
+            "centre": "OTHER",
+            "income": "0",
+            "expense": "0"
+          }
+        ]
+      },
+      "output": {
+        "rows": [
+          {
+            "centre": "A",
+            "income": "9007199254740993949",
+            "expense": "80",
+            "surplus": "9007199254740993869"
+          },
+          {
+            "centre": "OTHER",
+            "income": "0",
+            "expense": "0",
+            "surplus": "0"
+          }
+        ],
+        "totals": {
+          "income": "9007199254740993949",
+          "expense": "80",
+          "surplus": "9007199254740993869"
+        }
+      }
+    },
+    {
+      "input": {
+        "lines": [
+          {
+            "centre": "NORTH",
+            "income": "9007199254740993999",
+            "expense": "100"
+          },
+          {
+            "centre": "NORTH",
+            "income": "-50",
+            "expense": "-20"
+          },
+          {
+            "centre": "OTHER",
+            "income": "0",
+            "expense": "0"
+          }
+        ]
+      },
+      "output": {
+        "rows": [
+          {
+            "centre": "NORTH",
+            "income": "9007199254740993949",
+            "expense": "80",
+            "surplus": "9007199254740993869"
+          },
+          {
+            "centre": "OTHER",
+            "income": "0",
+            "expense": "0",
+            "surplus": "0"
+          }
+        ],
+        "totals": {
+          "income": "9007199254740993949",
+          "expense": "80",
+          "surplus": "9007199254740993869"
+        }
+      }
+    },
+    {
+      "input": {
+        "lines": [
+          {
+            "centre": "SOUTH",
+            "income": "9007199254740993999",
+            "expense": "100"
+          },
+          {
+            "centre": "SOUTH",
+            "income": "-50",
+            "expense": "-20"
+          },
+          {
+            "centre": "OTHER",
+            "income": "0",
+            "expense": "0"
+          }
+        ]
+      },
+      "output": {
+        "rows": [
+          {
+            "centre": "OTHER",
+            "income": "0",
+            "expense": "0",
+            "surplus": "0"
+          },
+          {
+            "centre": "SOUTH",
+            "income": "9007199254740993949",
+            "expense": "80",
+            "surplus": "9007199254740993869"
+          }
+        ],
+        "totals": {
+          "income": "9007199254740993949",
+          "expense": "80",
+          "surplus": "9007199254740993869"
+        }
+      }
+    }
+  ]
+}

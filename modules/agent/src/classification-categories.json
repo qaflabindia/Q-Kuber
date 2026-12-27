@@ -1,0 +1,122 @@
+[
+  {
+    "kind": "software",
+    "keywords": [
+      "github",
+      "aws",
+      "amazon web services",
+      "adobe",
+      "figma",
+      "google workspace",
+      "gsuite",
+      "microsoft",
+      "atlassian",
+      "notion",
+      "slack",
+      "zoom",
+      "canva",
+      "hosting",
+      "domain",
+      "digitalocean",
+      "vercel",
+      "openai",
+      "anthropic"
+    ],
+    "account": {
+      "source": "\\b(software|subscriptions?|saas|cloud)\\b",
+      "flags": "i"
+    },
+    "nature": "expense",
+    "unless": []
+  },
+  {
+    "kind": "payroll",
+    "keywords": [
+      "salary",
+      "salaries",
+      "payroll",
+      "sal transfer",
+      "wages"
+    ],
+    "account": {
+      "source": "\\b(salar(y|ies)|wages|payroll)\\b",
+      "flags": "i"
+    },
+    "nature": "expense",
+    "unless": []
+  },
+  {
+    "kind": "bank charges",
+    "keywords": [
+      "chgs",
+      "chg",
+      "bank charges",
+      "service charge",
+      "sms charges",
+      "neft charges",
+      "rtgs charges"
+    ],
+    "account": {
+      "source": "\\bbank (charges?|fees?)\\b",
+      "flags": "i"
+    },
+    "nature": "expense",
+    "unless": []
+  },
+  {
+    "kind": "travel",
+    "keywords": [
+      "uber",
+      "ola",
+      "rapido",
+      "irctc",
+      "indigo",
+      "air india",
+      "vistara",
+      "makemytrip",
+      "cab",
+      "taxi"
+    ],
+    "account": {
+      "source": "\\b(travel|conveyance)\\b",
+      "flags": "i"
+    },
+    "nature": "expense",
+    "unless": []
+  },
+  {
+    "kind": "rent",
+    "keywords": [
+      "rent",
+      "lease rental"
+    ],
+    "account": {
+      "source": "\\b(rent|lease)\\b",
+      "flags": "i"
+    },
+    "nature": "expense",
+    "unless": []
+  },
+  {
+    "kind": "GST payment",
+    "keywords": [
+      "cpin",
+      "gst payment",
+      "gst paid",
+      "gstr 3b"
+    ],
+    "account": {
+      "source": "\\bgst output\\b|\\boutput (gst|tax)\\b",
+      "flags": "i"
+    },
+    "nature": "liability",
+    "unless": [
+      "tds",
+      "tcs",
+      "280",
+      "281",
+      "advance tax",
+      "income tax"
+    ]
+  }
+]

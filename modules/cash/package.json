@@ -1,0 +1,20 @@
+{
+  "name": "@kuber/cash",
+  "license": "CC-BY-NC-4.0",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@kuber/bank": "workspace:*",
+    "@kuber/contracts": "workspace:*",
+    "@kuber/eventstore": "workspace:*",
+    "@kuber/gl": "workspace:*",
+    "@kuber/ops": "workspace:*",
+    "@kuber/subledger": "workspace:*",
+    "@kuber/tax": "workspace:*",
+    "postgres": "^3.4.7"
+  }
+}

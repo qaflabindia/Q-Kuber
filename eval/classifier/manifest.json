@@ -1,0 +1,10 @@
+{
+  "set": "classifier",
+  "program": "classify",
+  "metric": "classify.account_accuracy.v1",
+  "description": "Statement classifier evaluation set (design 13.5 seed; labels from tests/live/classifier.live.test.ts plus common Indian narrations). Scored only by the classifier metric: never merged with the copilot set (ASDGF A3, agent design 7.3).",
+  "labelStatus": "Seed labels written by one author from common Indian bank narrations: synthetic, not drawn from real statements, and not confirmed by two reviewers. The design (16.8) asks for at least 500 labelled transactions per entity type from anonymised real statements, each label confirmed by two reviewers; that is not met, so results are a regression baseline and not evidence for the Phase 0 exit.",
+  "sizes": "110 cases: individual 35, freelancer 52, company 23; slices golden 96, lookalike 8, adversarial 6",
+  "scoring": "eval/classifier/harness.ts (own scoring function; not shared with the copilot harness). Run: pnpm eval:classifier. Baseline: eval/classifier/baseline.json (a change lowering accuracy on any entity type by more than one percentage point is blocked).",
+  "fields": "id, entity_type (individual|freelancer|company), slice (golden|lookalike|adversarial), utterance, line{narration,direction,magnitude}, party?, chart[], gold_account, acceptable[]?"
+}

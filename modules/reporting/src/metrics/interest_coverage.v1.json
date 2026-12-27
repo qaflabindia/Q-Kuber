@@ -1,0 +1,74 @@
+{
+  "id": "interest_coverage",
+  "name": "Interest coverage",
+  "version": 1,
+  "description": "Earnings before interest and tax (revenue and other income less cost of sales, employee benefits, depreciation and other expenses) divided by finance costs.",
+  "unit": "ratio",
+  "places": 2,
+  "inputs": {
+    "income": {
+      "measure": "flow",
+      "label": "Revenue and other income",
+      "lines": [
+        "PL.REVENUE",
+        "PL.OTHER_INCOME"
+      ]
+    },
+    "opex": {
+      "measure": "flow",
+      "label": "Operating expenses",
+      "lines": [
+        "PL.COGS",
+        "PL.EMPLOYEE",
+        "PL.DEPRECIATION",
+        "PL.OTHER_EXPENSES"
+      ]
+    },
+    "finance": {
+      "measure": "flow",
+      "label": "Finance costs",
+      "lines": [
+        "PL.FINANCE"
+      ]
+    }
+  },
+  "formula": "(income - opex) / finance",
+  "unavailableWhen": [
+    {
+      "input": "finance",
+      "op": "<=",
+      "value": "0",
+      "reason": "no finance costs in the period: interest coverage is not defined"
+    }
+  ],
+  "grain": [
+    "book",
+    "period"
+  ],
+  "sign": "Times; higher = more headroom to pay interest; below 1 means earnings do not cover interest.",
+  "filters": {
+    "voucherTypes": "closing vouchers excluded from flows",
+    "provisional": "provisional (unconfirmed) journals included",
+    "entity": "one book"
+  },
+  "period": {
+    "type": "flow",
+    "semantics": "flows over the period from..to"
+  },
+  "source": [
+    "reporting.daily",
+    "reporting.lines",
+    "statement mapping (book framework)"
+  ],
+  "owner": "Financial Controller",
+  "freshness": {
+    "maxLagJournals": 0,
+    "note": "computed only from a projection that has caught up with the ledger"
+  },
+  "test": {
+    "fixture": "company-small",
+    "from": "2026-04-01",
+    "to": "2027-03-31",
+    "expected": "25.33"
+  }
+}

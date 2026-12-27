@@ -1,0 +1,23 @@
+schema_version: "1"
+project_id: example-project
+status: template
+scope_namespace: null
+engine_contract: "0.1.0"
+capability_packages: []
+providers:
+  repository: null
+  workspace: null
+  runner: null
+  artifact: null
+  deployment: null
+  model: null
+  identity: null
+  storage: null
+  telemetry: null
+acceptance_contracts: []
+authority_envelopes: []
+release_environments: []
+model_profiles: []
+learning:
+  cross_project_reuse: false
+  data_use_authority: null

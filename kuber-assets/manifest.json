@@ -1,0 +1,192 @@
+[
+  {
+    "file": "finance/png/accounts.png",
+    "width": 116,
+    "height": 116
+  },
+  {
+    "file": "finance/original-background/accounts.png",
+    "width": 130,
+    "height": 126
+  },
+  {
+    "file": "finance/png/budget.png",
+    "width": 116,
+    "height": 116
+  },
+  {
+    "file": "finance/original-background/budget.png",
+    "width": 130,
+    "height": 126
+  },
+  {
+    "file": "finance/png/invest.png",
+    "width": 116,
+    "height": 116
+  },
+  {
+    "file": "finance/original-background/invest.png",
+    "width": 130,
+    "height": 126
+  },
+  {
+    "file": "finance/png/save.png",
+    "width": 116,
+    "height": 116
+  },
+  {
+    "file": "finance/original-background/save.png",
+    "width": 130,
+    "height": 126
+  },
+  {
+    "file": "finance/png/bills.png",
+    "width": 116,
+    "height": 116
+  },
+  {
+    "file": "finance/original-background/bills.png",
+    "width": 130,
+    "height": 126
+  },
+  {
+    "file": "finance/png/expenses.png",
+    "width": 116,
+    "height": 116
+  },
+  {
+    "file": "finance/original-background/expenses.png",
+    "width": 130,
+    "height": 126
+  },
+  {
+    "file": "finance/png/goals.png",
+    "width": 116,
+    "height": 116
+  },
+  {
+    "file": "finance/original-background/goals.png",
+    "width": 130,
+    "height": 126
+  },
+  {
+    "file": "finance/png/security.png",
+    "width": 116,
+    "height": 116
+  },
+  {
+    "file": "finance/original-background/security.png",
+    "width": 130,
+    "height": 126
+  },
+  {
+    "file": "finance/png/rewards.png",
+    "width": 116,
+    "height": 116
+  },
+  {
+    "file": "finance/original-background/rewards.png",
+    "width": 130,
+    "height": 126
+  },
+  {
+    "file": "app/app-icon-source.png",
+    "width": 300,
+    "height": 292
+  },
+  {
+    "file": "app/app-icon-transparent.png",
+    "width": 300,
+    "height": 300
+  },
+  {
+    "file": "app/app-icon-1024.png",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "file": "favicons/favicon-16.png",
+    "width": 16,
+    "height": 16
+  },
+  {
+    "file": "favicons/favicon-32.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "file": "favicons/favicon-48.png",
+    "width": 48,
+    "height": 48
+  },
+  {
+    "file": "favicons/favicon-64.png",
+    "width": 64,
+    "height": 64
+  },
+  {
+    "file": "favicons/favicon-128.png",
+    "width": 128,
+    "height": 128
+  },
+  {
+    "file": "favicons/favicon-180.png",
+    "width": 180,
+    "height": 180
+  },
+  {
+    "file": "favicons/favicon-192.png",
+    "width": 192,
+    "height": 192
+  },
+  {
+    "file": "favicons/favicon-256.png",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "file": "favicons/favicon-512.png",
+    "width": 512,
+    "height": 512
+  },
+  {
+    "file": "favicons/sheet-originals/favicon-example-512.png",
+    "width": 93,
+    "height": 92
+  },
+  {
+    "file": "favicons/sheet-originals/favicon-example-192.png",
+    "width": 66,
+    "height": 64
+  },
+  {
+    "file": "favicons/sheet-originals/favicon-example-64.png",
+    "width": 51,
+    "height": 49
+  },
+  {
+    "file": "favicons/sheet-originals/favicon-example-32.png",
+    "width": 35,
+    "height": 33
+  },
+  {
+    "file": "logos/primary-dark.png",
+    "width": 1014,
+    "height": 507
+  },
+  {
+    "file": "logos/full-color.png",
+    "width": 461,
+    "height": 149
+  },
+  {
+    "file": "logos/monochrome.png",
+    "width": 344,
+    "height": 137
+  },
+  {
+    "file": "logos/gold.png",
+    "width": 364,
+    "height": 138
+  }
+]

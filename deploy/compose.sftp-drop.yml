@@ -1,0 +1,26 @@
+# DRAFT, not applied. Adds the SFTP drop next to the existing stack: an OpenSSH container (key login only, chroot per drop account, no shell)
+# and the same folder mounted into core, where the watcher (KUBER_DROP_DIR) imports completed, hash-checked files.
+# It publishes NO port: see deploy/sftp-drop/README.md for what must be opened, and why, before it is reachable.
+services:
+  sftp-drop:
+    image: ${KUBER_SFTP_IMAGE:-alpine:3.20}
+    command: >
+      sh -c "apk add --no-cache openssh-server >/dev/null &&
+             ssh-keygen -A -f /etc/ssh/keys 2>/dev/null; [ -f /etc/ssh/keys/ssh_host_ed25519_key ] || ssh-keygen -t ed25519 -N '' -f /etc/ssh/keys/ssh_host_ed25519_key;
+             exec /usr/sbin/sshd -D -e -f /etc/ssh/sshd_config"
+    volumes:
+      - ./sftp-drop/sshd_config:/etc/ssh/sshd_config:ro
+      - sftp-drop-hostkeys:/etc/ssh/keys
+      - ${KUBER_SFTP_AUTHORIZED_DIR:-./sftp-drop/authorized}:/etc/ssh/authorized:ro
+      - sftp-drop-data:/drop
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, SYS_CHROOT, DAC_OVERRIDE, AUDIT_WRITE, FOWNER]
+    restart: unless-stopped
+  core:
+    environment:
+      KUBER_DROP_DIR: /drop
+    volumes:
+      - sftp-drop-data:/drop
+volumes:
+  sftp-drop-hostkeys: {}
+  sftp-drop-data: {}

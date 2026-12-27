@@ -1,0 +1,612 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1B75C89B75583CAC62859F0F /* QRScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF8A05C255364676F53CC925 /* QRScannerView.swift */; };
+		1F072D3C60B1DE774599B318 /* ConnectionSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 131295BF43A1457877A47168 /* ConnectionSettings.swift */; };
+		28DD701C8925693D7C13F4FC /* GlassUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = B51F3577E762C847B418FB28 /* GlassUI.swift */; };
+		3A0F6640DAF6CA692D0C2F06 /* VoiceConversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0C039A0BE1E230E1C304DB /* VoiceConversation.swift */; };
+		3C7EED3DAE5EE092BDB3C212 /* SharedInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC4621091903E0F864E3A95E /* SharedInbox.swift */; };
+		3D659F492279C18795EB25E1 /* SharedInboxStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3FDD1107887AC2D3B4BD5B7 /* SharedInboxStore.swift */; };
+		47FF76EEF93EDBD48849EEEE /* KuberApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C325E953615E43C45B829A7E /* KuberApp.swift */; };
+		538D53F76B79D96C7F12911E /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0DCD537873AE2615EBA7BF6 /* ShareViewController.swift */; };
+		57AEFB9C1F750B06EEE11964 /* RecurringProposalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BAD42DB57C3BF9F897B3673 /* RecurringProposalsView.swift */; };
+		58192906BDC27083D2CE522C /* CombinedReportingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBD4ADD9B4A7ACD3D05CED94 /* CombinedReportingView.swift */; };
+		5A9000C8EDE20903744F5392 /* OnDeviceSpeech.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CFB481B0939F72CF896086E /* OnDeviceSpeech.swift */; };
+		5C4DEA30340DDD4DB6F780B3 /* SharedInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC4621091903E0F864E3A95E /* SharedInbox.swift */; };
+		612F72227429D48060E77E37 /* PairingLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 699128342BBF162805AE7236 /* PairingLink.swift */; };
+		713B4E62284C568FC0811D8F /* TurnDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87BA4C1379E615A0B5D9904C /* TurnDetector.swift */; };
+		7843257FE3C02074C01DE665 /* TaskMonitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE5D5FD2F89C778EAEDFBDED /* TaskMonitorView.swift */; };
+		7ADBC5913B7FEBC6073753F1 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5117C4F4BD3FDD0B6F42A89 /* Models.swift */; };
+		7B8B81E27EC5649AAD9439FE /* GlassUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = B51F3577E762C847B418FB28 /* GlassUI.swift */; };
+		819599322E2DE21511C5A1B5 /* KuberShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 10AE0FFDA20304C09C4D1620 /* KuberShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		86E27FC85CB384E75327E994 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DA95348E99EBDE24BF9F8AD /* APIClient.swift */; };
+		8714081EF40761F41E030FE0 /* WebWorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C373FFE5D419AEB41BEE8929 /* WebWorkspaceView.swift */; };
+		8CB7EAF84F59678A20C15C97 /* RecurringProposals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7907AED4BEEC819823C95BF3 /* RecurringProposals.swift */; };
+		8E517AAC86247C97EAEEB94B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4E86694CE294B43CDA0A5FA0 /* Assets.xcassets */; };
+		9A179E18191DCB1407FB317D /* DeviceLinkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4AFB17E9F403A0D27B49234 /* DeviceLinkView.swift */; };
+		ACE1BD75DC0B4093A61014CF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 037B76DD2BD75D2C2C0EC524 /* PrivacyInfo.xcprivacy */; };
+		B1DAA7C8F2261F481343C1F5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7FD867FE45F748B33EAD9A6C /* PrivacyInfo.xcprivacy */; };
+		B609F753226443F7A589BDA2 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 634CD7B92D816982BAC1CEB4 /* KeychainStore.swift */; };
+		BA2500F0D3E901EB8F275DD4 /* VoiceRecordingFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E67A696C048D7AB14A8BB74 /* VoiceRecordingFiles.swift */; };
+		C5E2946A781C852F3510E06E /* TaskMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74BCD74FE8BBA01D451729BC /* TaskMonitor.swift */; };
+		CA85C7DCD22121DA10A5A875 /* RequestTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66950917585DE25BDDC86C24 /* RequestTarget.swift */; };
+		CF160AEF1B25119CD986E7EE /* VoiceConversationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 913E3AF03B919140CEE9801E /* VoiceConversationView.swift */; };
+		D4CA519679AAD5BF68A35C5F /* KeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BD6C906BE2246E47573E22B /* KeyManager.swift */; };
+		D77B27E51989B21A9234CFA5 /* ScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0521581B340810F723D08B15 /* ScanView.swift */; };
+		D848FE6C4886F1B123A12AF0 /* VoiceLanguageRouting.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5C029834EAC3A150515E2AD /* VoiceLanguageRouting.swift */; };
+		E0A2A62982FB8C5CC0C6B16B /* InboxModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47EC43E8B42B9388E00A265A /* InboxModels.swift */; };
+		E0A6A8A1515BE46D80E308DA /* MessageCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F96BC778A0FB36456369180F /* MessageCaptureView.swift */; };
+		E28D426E471777B6D6780DFF /* ReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC3ECBE5B6D86BD033C48570 /* ReviewView.swift */; };
+		E6111D2ED7BAC9CC7697EEE3 /* InboxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD5639B2EC89E4603577172F /* InboxView.swift */; };
+		EA6480B3AEFA30149135CBD1 /* PairingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C762F51967951456DA7B001 /* PairingView.swift */; };
+		EEE39330BD687AE8E544C1D8 /* TaskModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8AD18F33D9B6791FBFF14D8 /* TaskModels.swift */; };
+		F4833AEBC30FBF893DD3519F /* HandsFreeAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9A74D155278401FB198A818 /* HandsFreeAudio.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0324E4A4F2E9EB8EF982D42D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8A2C21AD308FEADB5394FE40 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9725DFA69EB7D1C2C45FCE43;
+			remoteInfo = KuberShare;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CFB3497A8C25927016338767 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				819599322E2DE21511C5A1B5 /* KuberShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		037B76DD2BD75D2C2C0EC524 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		0521581B340810F723D08B15 /* ScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanView.swift; sourceTree = "<group>"; };
+		0C762F51967951456DA7B001 /* PairingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingView.swift; sourceTree = "<group>"; };
+		0E67A696C048D7AB14A8BB74 /* VoiceRecordingFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceRecordingFiles.swift; sourceTree = "<group>"; };
+		10AE0FFDA20304C09C4D1620 /* KuberShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = KuberShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		131295BF43A1457877A47168 /* ConnectionSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionSettings.swift; sourceTree = "<group>"; };
+		188FE59D4C57EA3A55EB2476 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		2BD6C906BE2246E47573E22B /* KeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyManager.swift; sourceTree = "<group>"; };
+		47EC43E8B42B9388E00A265A /* InboxModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxModels.swift; sourceTree = "<group>"; };
+		4D3A4F113002A0FF4B7641C3 /* Info-Dev.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Info-Dev.plist"; sourceTree = "<group>"; };
+		4E86694CE294B43CDA0A5FA0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5BAD42DB57C3BF9F897B3673 /* RecurringProposalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecurringProposalsView.swift; sourceTree = "<group>"; };
+		634CD7B92D816982BAC1CEB4 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		66950917585DE25BDDC86C24 /* RequestTarget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestTarget.swift; sourceTree = "<group>"; };
+		699128342BBF162805AE7236 /* PairingLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingLink.swift; sourceTree = "<group>"; };
+		6CFB481B0939F72CF896086E /* OnDeviceSpeech.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceSpeech.swift; sourceTree = "<group>"; };
+		71A784339240E2D26871E119 /* KuberShare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KuberShare.entitlements; sourceTree = "<group>"; };
+		74BCD74FE8BBA01D451729BC /* TaskMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskMonitor.swift; sourceTree = "<group>"; };
+		7907AED4BEEC819823C95BF3 /* RecurringProposals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecurringProposals.swift; sourceTree = "<group>"; };
+		7FD867FE45F748B33EAD9A6C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		87BA4C1379E615A0B5D9904C /* TurnDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TurnDetector.swift; sourceTree = "<group>"; };
+		8DA95348E99EBDE24BF9F8AD /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		913E3AF03B919140CEE9801E /* VoiceConversationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceConversationView.swift; sourceTree = "<group>"; };
+		A0DCD537873AE2615EBA7BF6 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		A11B542BA432D70743A71DE7 /* Kuber.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Kuber.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A4AFB17E9F403A0D27B49234 /* DeviceLinkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceLinkView.swift; sourceTree = "<group>"; };
+		A5C029834EAC3A150515E2AD /* VoiceLanguageRouting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceLanguageRouting.swift; sourceTree = "<group>"; };
+		B5117C4F4BD3FDD0B6F42A89 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		B51F3577E762C847B418FB28 /* GlassUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassUI.swift; sourceTree = "<group>"; };
+		BD0C039A0BE1E230E1C304DB /* VoiceConversation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceConversation.swift; sourceTree = "<group>"; };
+		BE5D5FD2F89C778EAEDFBDED /* TaskMonitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskMonitorView.swift; sourceTree = "<group>"; };
+		C325E953615E43C45B829A7E /* KuberApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KuberApp.swift; sourceTree = "<group>"; };
+		C373FFE5D419AEB41BEE8929 /* WebWorkspaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebWorkspaceView.swift; sourceTree = "<group>"; };
+		C3FDD1107887AC2D3B4BD5B7 /* SharedInboxStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedInboxStore.swift; sourceTree = "<group>"; };
+		C9A74D155278401FB198A818 /* HandsFreeAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandsFreeAudio.swift; sourceTree = "<group>"; };
+		CBD4ADD9B4A7ACD3D05CED94 /* CombinedReportingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombinedReportingView.swift; sourceTree = "<group>"; };
+		CD5639B2EC89E4603577172F /* InboxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxView.swift; sourceTree = "<group>"; };
+		CF8A05C255364676F53CC925 /* QRScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRScannerView.swift; sourceTree = "<group>"; };
+		DA27FE21591EE31199D302EE /* Kuber.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Kuber.entitlements; sourceTree = "<group>"; };
+		DC3ECBE5B6D86BD033C48570 /* ReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewView.swift; sourceTree = "<group>"; };
+		E1E7DF93EE7866E31B5AB8C6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E8AD18F33D9B6791FBFF14D8 /* TaskModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskModels.swift; sourceTree = "<group>"; };
+		EC4621091903E0F864E3A95E /* SharedInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedInbox.swift; sourceTree = "<group>"; };
+		F96BC778A0FB36456369180F /* MessageCaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageCaptureView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0BB9498EA88D280EE19F8F3A = {
+			isa = PBXGroup;
+			children = (
+				85A62312483CF40589A949F1 /* Kuber */,
+				F313CE88DEE3BFD0BF31CBB0 /* KuberShare */,
+				536978FD6439AF9961796AA3 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		536978FD6439AF9961796AA3 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A11B542BA432D70743A71DE7 /* Kuber.app */,
+				10AE0FFDA20304C09C4D1620 /* KuberShare.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		85A62312483CF40589A949F1 /* Kuber */ = {
+			isa = PBXGroup;
+			children = (
+				8DA95348E99EBDE24BF9F8AD /* APIClient.swift */,
+				4E86694CE294B43CDA0A5FA0 /* Assets.xcassets */,
+				CBD4ADD9B4A7ACD3D05CED94 /* CombinedReportingView.swift */,
+				131295BF43A1457877A47168 /* ConnectionSettings.swift */,
+				A4AFB17E9F403A0D27B49234 /* DeviceLinkView.swift */,
+				B51F3577E762C847B418FB28 /* GlassUI.swift */,
+				C9A74D155278401FB198A818 /* HandsFreeAudio.swift */,
+				47EC43E8B42B9388E00A265A /* InboxModels.swift */,
+				CD5639B2EC89E4603577172F /* InboxView.swift */,
+				4D3A4F113002A0FF4B7641C3 /* Info-Dev.plist */,
+				188FE59D4C57EA3A55EB2476 /* Info.plist */,
+				634CD7B92D816982BAC1CEB4 /* KeychainStore.swift */,
+				2BD6C906BE2246E47573E22B /* KeyManager.swift */,
+				DA27FE21591EE31199D302EE /* Kuber.entitlements */,
+				C325E953615E43C45B829A7E /* KuberApp.swift */,
+				F96BC778A0FB36456369180F /* MessageCaptureView.swift */,
+				B5117C4F4BD3FDD0B6F42A89 /* Models.swift */,
+				6CFB481B0939F72CF896086E /* OnDeviceSpeech.swift */,
+				699128342BBF162805AE7236 /* PairingLink.swift */,
+				0C762F51967951456DA7B001 /* PairingView.swift */,
+				037B76DD2BD75D2C2C0EC524 /* PrivacyInfo.xcprivacy */,
+				CF8A05C255364676F53CC925 /* QRScannerView.swift */,
+				7907AED4BEEC819823C95BF3 /* RecurringProposals.swift */,
+				5BAD42DB57C3BF9F897B3673 /* RecurringProposalsView.swift */,
+				66950917585DE25BDDC86C24 /* RequestTarget.swift */,
+				DC3ECBE5B6D86BD033C48570 /* ReviewView.swift */,
+				0521581B340810F723D08B15 /* ScanView.swift */,
+				EC4621091903E0F864E3A95E /* SharedInbox.swift */,
+				C3FDD1107887AC2D3B4BD5B7 /* SharedInboxStore.swift */,
+				E8AD18F33D9B6791FBFF14D8 /* TaskModels.swift */,
+				74BCD74FE8BBA01D451729BC /* TaskMonitor.swift */,
+				BE5D5FD2F89C778EAEDFBDED /* TaskMonitorView.swift */,
+				87BA4C1379E615A0B5D9904C /* TurnDetector.swift */,
+				BD0C039A0BE1E230E1C304DB /* VoiceConversation.swift */,
+				913E3AF03B919140CEE9801E /* VoiceConversationView.swift */,
+				A5C029834EAC3A150515E2AD /* VoiceLanguageRouting.swift */,
+				0E67A696C048D7AB14A8BB74 /* VoiceRecordingFiles.swift */,
+				C373FFE5D419AEB41BEE8929 /* WebWorkspaceView.swift */,
+			);
+			path = Kuber;
+			sourceTree = "<group>";
+		};
+		F313CE88DEE3BFD0BF31CBB0 /* KuberShare */ = {
+			isa = PBXGroup;
+			children = (
+				E1E7DF93EE7866E31B5AB8C6 /* Info.plist */,
+				71A784339240E2D26871E119 /* KuberShare.entitlements */,
+				7FD867FE45F748B33EAD9A6C /* PrivacyInfo.xcprivacy */,
+				A0DCD537873AE2615EBA7BF6 /* ShareViewController.swift */,
+			);
+			path = KuberShare;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8C137B700E25BD08D101330E /* Kuber */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D3BF6D244EC3CAEFC24DD419 /* Build configuration list for PBXNativeTarget "Kuber" */;
+			buildPhases = (
+				68D003E036D49479E6834702 /* Sources */,
+				6234BB2E2191BC35C22DFAAE /* Resources */,
+				CFB3497A8C25927016338767 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EC0E5918A940D6983CBEC08F /* PBXTargetDependency */,
+			);
+			name = Kuber;
+			packageProductDependencies = (
+			);
+			productName = Kuber;
+			productReference = A11B542BA432D70743A71DE7 /* Kuber.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9725DFA69EB7D1C2C45FCE43 /* KuberShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 277383DFA4562ADE1483859C /* Build configuration list for PBXNativeTarget "KuberShare" */;
+			buildPhases = (
+				1E046E69D0DF3F38AED118AC /* Sources */,
+				F79B2F23FAE62953CFC4F3D7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KuberShare;
+			packageProductDependencies = (
+			);
+			productName = KuberShare;
+			productReference = 10AE0FFDA20304C09C4D1620 /* KuberShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8A2C21AD308FEADB5394FE40 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					8C137B700E25BD08D101330E = {
+						DevelopmentTeam = AL8QVM9R69;
+						ProvisioningStyle = Automatic;
+					};
+					9725DFA69EB7D1C2C45FCE43 = {
+						DevelopmentTeam = AL8QVM9R69;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 53BC7ED11D88EA3FD01A9D3F /* Build configuration list for PBXProject "Kuber" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 0BB9498EA88D280EE19F8F3A;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 536978FD6439AF9961796AA3 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8C137B700E25BD08D101330E /* Kuber */,
+				9725DFA69EB7D1C2C45FCE43 /* KuberShare */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6234BB2E2191BC35C22DFAAE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8E517AAC86247C97EAEEB94B /* Assets.xcassets in Resources */,
+				ACE1BD75DC0B4093A61014CF /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F79B2F23FAE62953CFC4F3D7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1DAA7C8F2261F481343C1F5 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1E046E69D0DF3F38AED118AC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				28DD701C8925693D7C13F4FC /* GlassUI.swift in Sources */,
+				538D53F76B79D96C7F12911E /* ShareViewController.swift in Sources */,
+				3C7EED3DAE5EE092BDB3C212 /* SharedInbox.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		68D003E036D49479E6834702 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				86E27FC85CB384E75327E994 /* APIClient.swift in Sources */,
+				58192906BDC27083D2CE522C /* CombinedReportingView.swift in Sources */,
+				1F072D3C60B1DE774599B318 /* ConnectionSettings.swift in Sources */,
+				9A179E18191DCB1407FB317D /* DeviceLinkView.swift in Sources */,
+				7B8B81E27EC5649AAD9439FE /* GlassUI.swift in Sources */,
+				F4833AEBC30FBF893DD3519F /* HandsFreeAudio.swift in Sources */,
+				E0A2A62982FB8C5CC0C6B16B /* InboxModels.swift in Sources */,
+				E6111D2ED7BAC9CC7697EEE3 /* InboxView.swift in Sources */,
+				D4CA519679AAD5BF68A35C5F /* KeyManager.swift in Sources */,
+				B609F753226443F7A589BDA2 /* KeychainStore.swift in Sources */,
+				47FF76EEF93EDBD48849EEEE /* KuberApp.swift in Sources */,
+				E0A6A8A1515BE46D80E308DA /* MessageCaptureView.swift in Sources */,
+				7ADBC5913B7FEBC6073753F1 /* Models.swift in Sources */,
+				5A9000C8EDE20903744F5392 /* OnDeviceSpeech.swift in Sources */,
+				612F72227429D48060E77E37 /* PairingLink.swift in Sources */,
+				EA6480B3AEFA30149135CBD1 /* PairingView.swift in Sources */,
+				1B75C89B75583CAC62859F0F /* QRScannerView.swift in Sources */,
+				8CB7EAF84F59678A20C15C97 /* RecurringProposals.swift in Sources */,
+				57AEFB9C1F750B06EEE11964 /* RecurringProposalsView.swift in Sources */,
+				CA85C7DCD22121DA10A5A875 /* RequestTarget.swift in Sources */,
+				E28D426E471777B6D6780DFF /* ReviewView.swift in Sources */,
+				D77B27E51989B21A9234CFA5 /* ScanView.swift in Sources */,
+				5C4DEA30340DDD4DB6F780B3 /* SharedInbox.swift in Sources */,
+				3D659F492279C18795EB25E1 /* SharedInboxStore.swift in Sources */,
+				EEE39330BD687AE8E544C1D8 /* TaskModels.swift in Sources */,
+				C5E2946A781C852F3510E06E /* TaskMonitor.swift in Sources */,
+				7843257FE3C02074C01DE665 /* TaskMonitorView.swift in Sources */,
+				713B4E62284C568FC0811D8F /* TurnDetector.swift in Sources */,
+				3A0F6640DAF6CA692D0C2F06 /* VoiceConversation.swift in Sources */,
+				CF160AEF1B25119CD986E7EE /* VoiceConversationView.swift in Sources */,
+				D848FE6C4886F1B123A12AF0 /* VoiceLanguageRouting.swift in Sources */,
+				BA2500F0D3E901EB8F275DD4 /* VoiceRecordingFiles.swift in Sources */,
+				8714081EF40761F41E030FE0 /* WebWorkspaceView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		EC0E5918A940D6983CBEC08F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9725DFA69EB7D1C2C45FCE43 /* KuberShare */;
+			targetProxy = 0324E4A4F2E9EB8EF982D42D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1D99890A09E0C8C669DAC83C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Kuber/Kuber.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AL8QVM9R69;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Kuber/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kuber.app;
+				PRODUCT_NAME = Kuber;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		381E316150F31B7F46F084BB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = KuberShare/KuberShare.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AL8QVM9R69;
+				INFOPLIST_FILE = KuberShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kuber.app.share;
+				PRODUCT_NAME = KuberShare;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		3E3D5B03DA12C75E8620042E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		4BE57C1EE9E1379012D95183 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Kuber/Kuber.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AL8QVM9R69;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = "Kuber/Info-Dev.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kuber.app;
+				PRODUCT_NAME = Kuber;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B42FDF272BF6BF2EEDE10D87 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = KuberShare/KuberShare.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AL8QVM9R69;
+				INFOPLIST_FILE = KuberShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kuber.app.share;
+				PRODUCT_NAME = KuberShare;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		F780412CDDE5776F21FAE614 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		277383DFA4562ADE1483859C /* Build configuration list for PBXNativeTarget "KuberShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				381E316150F31B7F46F084BB /* Debug */,
+				B42FDF272BF6BF2EEDE10D87 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		53BC7ED11D88EA3FD01A9D3F /* Build configuration list for PBXProject "Kuber" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F780412CDDE5776F21FAE614 /* Debug */,
+				3E3D5B03DA12C75E8620042E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D3BF6D244EC3CAEFC24DD419 /* Build configuration list for PBXNativeTarget "Kuber" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4BE57C1EE9E1379012D95183 /* Debug */,
+				1D99890A09E0C8C669DAC83C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8A2C21AD308FEADB5394FE40 /* Project object */;
+}

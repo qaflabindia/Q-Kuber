@@ -1,0 +1,23 @@
+schema_version: "1"
+engine: harness-engine
+version: "0.1.0"
+status: proposed
+modules:
+  - id: contracts
+    depends_on: []
+  - id: coordinator
+    depends_on: ["contracts"]
+  - id: capability_catalogue
+    depends_on: ["contracts"]
+  - id: harness_runtime
+    depends_on: ["contracts", "capability_catalogue"]
+  - id: evolution
+    depends_on: ["contracts"]
+  - id: evaluation
+    depends_on: ["contracts"]
+  - id: release
+    depends_on: ["contracts"]
+  - id: learning
+    depends_on: ["contracts"]
+  - id: providers
+    depends_on: ["contracts"]

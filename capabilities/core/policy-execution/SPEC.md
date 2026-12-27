@@ -1,0 +1,13 @@
+# Approved-policy execution boundary
+
+Version 0.1.0. Implemented for classifier autonomy, autonomous GL posting commands and agent Operations commits. It does not enable payment execution or grant new autonomy.
+
+Before an autonomous effect, require nonempty exact policy hashes, versions installed in this runtime and registered in the same tenant, intact sources, active status, an effective date no later than the current accounting date and an unexpired review date. Require Finance and Security sign-offs by distinct people who still possess their respective tenant-wide approval authority. Registration, reproduction, one sign-off and skill Auto are insufficient.
+
+Check current authority under the tenant identity transaction lock and retain that lock through the effect transaction. Fail closed if the gate is unavailable. A held classifier decision becomes a reviewable draft with an explicit reason; the original policy computation remains independently reproducible. The GL checks again when queued posting executes, including legacy requests without hashes. A refused queued request returns to review and its autonomous ratification is withdrawn. A denied Operations commit leaves its plan proposed and applies no effects.
+
+A human-reviewed manual action uses its existing authorization, signatures and segregation-of-duties controls. No policy approval is manufactured on startup, no historical source is rewritten, and a software release cannot approve a policy. General capability routing and durable external effects retain their separate contracts.
+
+Acceptance is exercised by `tests/policy-execution.test.ts`: two independent exact-version approvals; missing/expired policy rejection; held ingestion with reads available; approved bounded ingestion; revoked approver authority; denied/approved Operations commits; queued-request recheck; direct autonomous command without provenance. Existing policy-provenance, roles, signature, evidence, kill-switch and end-to-end suites remain inherited gates. Fixture approvals are synthetic test data and are never deployment approvals.
+
+Operator rollout uses the existing `pnpm ops policy register TENANT`, `pnpm ops policy history TENANT --as PRINCIPAL` and `pnpm ops policy show TENANT HASH` commands. Each designated reviewer can record their own sign-off with `pnpm ops policy approve TENANT HASH --role finance|security --as PRINCIPAL --note REVIEW_NOTE`. Review the exact source/version before signing. `provenance.approved` describes recorded sign-offs; execution separately checks current authority and validity. Never seed application tenants with fixture approvals. A single-person workspace without two independent approvers retains manual review.
